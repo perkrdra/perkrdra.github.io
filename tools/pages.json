@@ -1,0 +1,358 @@
+[
+  {
+    "id": "legg-til-prosent-på-et-beløp",
+    "slug": "legg-til-prosent",
+    "title": "Legg til prosent på et beløp – kalkulator",
+    "h1": "Legg til prosent på et beløp",
+    "description": "Regn ut hva et beløp blir når du legger til en prosent. Få nytt beløp, økningen i kroner og utregningen steg for steg – gratis og raskt.",
+    "intro": [
+      "Bruk kalkulatoren når en pris, lønn eller verdi skal øke med en bestemt prosent, for eksempel ved prisøkning, påslag eller tillegg. Svaret oppdateres mens du skriver."
+    ],
+    "formula": "Gang beløpet med vekstfaktoren 1 + prosent/100. Skal 500 kr øke med 12 %, blir det 500 × 1,12 = 560 kr."
+  },
+  {
+    "id": "trekk-fra-prosent-på-et-beløp",
+    "slug": "trekk-fra-prosent",
+    "title": "Trekk fra prosent på et beløp – kalkulator",
+    "h1": "Trekk fra prosent på et beløp",
+    "description": "Trekk en prosent fra et beløp og se det nye beløpet og trekket i kroner. Nyttig for avslag, skattetrekk og andre fradrag.",
+    "intro": [
+      "Kalkulatoren viser hva som blir igjen når du trekker en prosent fra et beløp – for eksempel et prisavslag, et trekk i lønn eller en verdinedgang."
+    ],
+    "formula": "Gang beløpet med 1 − prosent/100. 800 kr minus 25 % blir 800 × 0,75 = 600 kr."
+  },
+  {
+    "id": "prosentøkning-fra-verdi-a-til-verdi-b",
+    "slug": "prosentokning",
+    "title": "Prosentøkning – regn ut økning i prosent",
+    "h1": "Regn ut prosentøkning fra A til B",
+    "description": "Finn hvor mange prosent en verdi har økt fra A til B. Kalkulatoren viser prosentendringen og utregningen – for priser, lønn og vekst.",
+    "intro": [
+      "Skriv inn startverdien (A) og sluttverdien (B), så ser du hvor mange prosent verdien har økt. Prosentøkningen regnes alltid ut fra startverdien."
+    ],
+    "formula": "(B − A) / A × 100. Fra 200 til 250: (250 − 200) / 200 × 100 = 25 %."
+  },
+  {
+    "id": "prosentnedgang-fra-verdi-a-til-verdi-b",
+    "slug": "prosentnedgang",
+    "title": "Prosentnedgang – regn ut nedgang i prosent",
+    "h1": "Regn ut prosentnedgang fra A til B",
+    "description": "Finn hvor mange prosent en verdi har gått ned fra A til B. Nyttig for prisfall, verdifall og redusert forbruk – med utregning.",
+    "intro": [
+      "Skriv inn verdien før (A) og etter (B), så får du nedgangen i prosent. Nedgangen regnes ut fra den opprinnelige verdien."
+    ],
+    "formula": "(A − B) / A × 100. Fra 250 til 200: (250 − 200) / 250 × 100 = 20 %."
+  },
+  {
+    "id": "hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall",
+    "slug": "hente-inn-et-fall",
+    "title": "Hvor mye må verdien stige for å hente inn et fall?",
+    "h1": "Hvor mye må verdien stige for å hente inn et fall?",
+    "description": "Et fall på 20 % krever en økning på 25 % for å komme tilbake. Regn ut hvor mye en aksje, et fond eller en pris må stige for å hente inn tapet.",
+    "intro": [
+      "Når en verdi faller, må den stige mer enn fallet for å komme tilbake til start, fordi økningen regnes fra et lavere nivå. Jo større fallet er, desto større blir forskjellen."
+    ],
+    "formula": "Nødvendig økning = fall / (100 − fall) × 100. Et fall på 20 % gir 20 / 80 × 100 = 25 %."
+  },
+  {
+    "id": "finn-total-fra-prosent-omvendt-prosent",
+    "slug": "omvendt-prosent",
+    "title": "Omvendt prosent – finn opprinnelig beløp",
+    "h1": "Omvendt prosent: finn beløpet før prosent",
+    "description": "Regn baklengs og finn beløpet før en prosent ble lagt til eller trukket fra – for eksempel pris uten MVA eller pris før rabatt.",
+    "intro": [
+      "Velg om beløpet du har er etter en økning (for eksempel pris inkludert MVA) eller etter en nedgang (for eksempel pris etter rabatt). Kalkulatoren finner det opprinnelige beløpet."
+    ],
+    "formula": "Etter økning: beløp / (1 + prosent/100). 625 kr inkludert 25 % gir 625 / 1,25 = 500 kr. Etter nedgang: beløp / (1 − prosent/100)."
+  },
+  {
+    "id": "finn-prosentandel-av-totalen",
+    "slug": "hvor-mange-prosent",
+    "title": "Hvor mange prosent? Regn ut prosentandel",
+    "h1": "Hvor mange prosent utgjør delen av totalen?",
+    "description": "Regn ut hvor mange prosent et tall er av et annet. Skriv inn delen og totalen, og få prosentandelen med utregning.",
+    "intro": [
+      "Bruk kalkulatoren når du vil vite hvor stor andel noe utgjør, for eksempel hvor mange prosent av budsjettet som går til husleie, eller hvor mange prosent riktige svar du hadde på en prøve."
+    ],
+    "formula": "Del / total × 100. 45 av 180 gir 45 / 180 × 100 = 25 %."
+  },
+  {
+    "id": "finn-delen-av-tallet",
+    "slug": "prosent-av-et-tall",
+    "title": "Prosent av et tall – kalkulator",
+    "h1": "Regn ut prosent av et tall",
+    "description": "Hva er 15 % av 2 400? Regn ut prosent av et tall eller beløp på sekunder, med utregningen vist steg for steg.",
+    "intro": [
+      "Dette er den vanligste prosentutregningen: Du kjenner hele tallet og prosenten, og vil finne delen. Brukes til alt fra tips og provisjon til skatt og rabatt."
+    ],
+    "formula": "Tall × prosent / 100. 15 % av 2 400 er 2 400 × 15 / 100 = 360."
+  },
+  {
+    "id": "hvordan-regne-ut-rabatt",
+    "slug": "rabattkalkulator",
+    "title": "Rabattkalkulator – regn ut rabatt og ny pris",
+    "h1": "Rabattkalkulator: regn ut rabatt og ny pris",
+    "description": "Regn ut ny pris etter rabatt og hvor mye du sparer. Skriv inn pris før rabatt og rabatten i prosent – svaret kommer med en gang.",
+    "intro": [
+      "Perfekt på salg og Black Friday: se hva varen faktisk koster etter rabatt, og hvor mange kroner du sparer.",
+      "Har du flere rabatter etter hverandre, ganges de: 30 % og deretter 20 % gir 0,7 × 0,8 = 0,56, altså en samlet rabatt på 44 % – ikke 50 %."
+    ],
+    "formula": "Ny pris = pris × (1 − rabatt/100). 1 200 kr med 30 % rabatt: 1 200 × 0,70 = 840 kr. Du sparer 360 kr."
+  },
+  {
+    "id": "mva-kalkulator",
+    "slug": "mva-kalkulator",
+    "title": "MVA-kalkulator – legg til og trekk fra moms",
+    "h1": "MVA-kalkulator: legg til eller trekk fra moms",
+    "description": "Regn ut moms med 25 %, 15 % eller 12 % MVA, eller egen sats. Finn beløp med og uten MVA og selve MVA-beløpet.",
+    "intro": [
+      "Velg om du vil legge til MVA på et beløp, eller trekke MVA ut av et beløp som allerede inkluderer moms. Svaret viser beløp uten MVA, MVA-beløpet og beløp med MVA.",
+      "De vanligste satsene i Norge er 25 % (alminnelig sats), 15 % (mat og drikke) og 12 % (blant annet persontransport og overnatting)."
+    ],
+    "formula": "Legg til: beløp × 1,25. Trekk fra: beløp / 1,25. Av 1 250 kr inkludert 25 % MVA er 250 kr moms."
+  },
+  {
+    "id": "prosentpoeng-endring",
+    "slug": "prosentpoeng",
+    "title": "Prosentpoeng – regn ut endring i prosentpoeng",
+    "h1": "Regn ut endring i prosentpoeng og prosent",
+    "description": "Se endringen i både prosentpoeng og prosent når en andel endres, for eksempel rente fra 4 % til 5 % eller oppslutning i en måling.",
+    "intro": [
+      "Prosentpoeng er den direkte forskjellen mellom to prosenttall. Prosent er den relative endringen. Kalkulatoren viser begge, så du unngår den vanligste misforståelsen."
+    ],
+    "formula": "Fra 4 % til 5 % er en økning på 1 prosentpoeng, men (5 − 4) / 4 × 100 = 25 % relativ økning."
+  },
+  {
+    "id": "prosentfordeling",
+    "slug": "prosentfordeling",
+    "title": "Prosentfordeling – hvor mange prosent utgjør hver del?",
+    "h1": "Prosentfordeling",
+    "description": "Skriv inn flere verdier og se hvor mange prosent hver av dem utgjør av totalen. Nyttig for budsjett, stemmer, salg og regnskap.",
+    "intro": [
+      "Legg til så mange verdier du trenger. Kalkulatoren summerer dem og viser hvor stor andel hver verdi utgjør av summen."
+    ],
+    "formula": "Hver verdi / sum × 100. Verdiene 30, 50 og 20 gir 30 %, 50 % og 20 %."
+  },
+  {
+    "id": "prosent-av-prosent",
+    "slug": "prosent-av-prosent",
+    "title": "Prosent av prosent – kalkulator",
+    "h1": "Regn ut prosent av prosent",
+    "description": "Regn ut prosent av en prosent, for eksempel 20 % av 40 %. Nyttig for andeler av andeler i statistikk, undersøkelser og økonomi.",
+    "intro": [
+      "Når du skal finne en andel av en andel – for eksempel hvor mange prosent av alle kunder som både er nye og handler på nett – ganger du prosentene med hverandre."
+    ],
+    "formula": "20 % av 40 % = 0,20 × 0,40 = 0,08 = 8 %."
+  },
+  {
+    "id": "prosent-til-desimal-og-brøk",
+    "slug": "prosent-til-desimal-og-brok",
+    "title": "Prosent til desimaltall og brøk – omregning",
+    "h1": "Gjør om prosent til desimaltall og brøk",
+    "description": "Gjør om prosent til desimaltall og forkortet brøk. For eksempel er 12,5 % = 0,125 = 1/8. Med utregning.",
+    "intro": [
+      "Nyttig i matematikk på skolen og når du skal regne med vekstfaktorer. Kalkulatoren forkorter brøken automatisk."
+    ],
+    "formula": "Del på 100 for å få desimaltall. 75 % = 0,75 = 75/100 = 3/4."
+  },
+  {
+    "id": "påslag-og-marginkalkulator",
+    "slug": "paslag-og-margin",
+    "title": "Påslag og margin – kalkulator for salgspris",
+    "h1": "Påslag- og marginkalkulator",
+    "description": "Regn ut salgspris, fortjeneste, margin og påslag fra innkjøpspris. Se forskjellen på påslag og margin – nyttig for butikk og bedrift.",
+    "intro": [
+      "Påslag regnes av innkjøpsprisen, mens margin (dekningsgrad) regnes av salgsprisen. Derfor gir 25 % påslag en lavere salgspris enn 25 % margin.",
+      "Velg om du vil regne fra påslag eller margin, så viser kalkulatoren salgspris, fortjeneste og begge prosentene."
+    ],
+    "formula": "Påslag: salgspris = innkjøpspris × (1 + påslag/100). Margin: salgspris = innkjøpspris / (1 − margin/100). 100 kr med 25 % påslag gir 125 kr, mens 25 % margin gir 133,33 kr."
+  },
+  {
+    "id": "break-even-kalkulator-dekningspunkt",
+    "slug": "break-even-kalkulator",
+    "title": "Break-even-kalkulator – finn dekningspunktet",
+    "h1": "Break-even-kalkulator (dekningspunkt)",
+    "description": "Finn hvor mange enheter du må selge for å gå i null. Regn ut dekningsbidrag, break-even i antall og break-even-omsetning.",
+    "intro": [
+      "Dekningspunktet (break-even) er salget du trenger for at inntektene skal dekke både faste og variable kostnader. Alt du selger utover dette gir overskudd."
+    ],
+    "formula": "Break-even = faste kostnader / (salgspris − variabel kostnad per enhet). 50 000 / (200 − 120) = 625 enheter."
+  },
+  {
+    "id": "feriepengekalkulator",
+    "slug": "feriepengekalkulator",
+    "title": "Feriepengekalkulator – regn ut feriepenger",
+    "h1": "Feriepengekalkulator",
+    "description": "Regn ut feriepenger med 10,2 % eller 12 % (5 uker ferie), og se trekk og netto utbetaling i ferien.",
+    "intro": [
+      "Feriepenger beregnes av feriepengegrunnlaget, altså det du tjente året før. Satsen er 10,2 % etter ferieloven, og 12 % hvis du har fem ukers ferie gjennom tariffavtale eller arbeidsavtale.",
+      "Mange får trukket en månedslønn i ferien, og med fem uker ferie trekkes det ofte litt ekstra. Kryss av for trekk for å se hva du faktisk får utbetalt."
+    ],
+    "formula": "Feriepenger = grunnlag × sats. 600 000 kr × 12 % = 72 000 kr."
+  },
+  {
+    "id": "årslønn-til-månedslønn-og-timeslønn",
+    "slug": "manedslonn-og-timelonn",
+    "title": "Årslønn til månedslønn og timelønn – kalkulator",
+    "h1": "Regn om årslønn til månedslønn og timelønn",
+    "description": "Regn om årslønn til månedslønn og timelønn. Standard er 37,5 timer per uke, men du kan legge inn egen arbeidstid.",
+    "intro": [
+      "Nyttig når du sammenligner jobbtilbud, forhandler lønn eller vil vite hva du tjener per time. Kalkulatoren bruker 52 uker i året."
+    ],
+    "formula": "Månedslønn = årslønn / 12. Timelønn = årslønn / (timer per uke × 52). 600 000 kr gir 50 000 kr i måneden og 307,69 kr i timen."
+  },
+  {
+    "id": "lønnsøkning-i-kroner-og-prosent",
+    "slug": "lonnsokning",
+    "title": "Lønnsøkning i kroner og prosent – kalkulator",
+    "h1": "Regn ut lønnsøkning i kroner og prosent",
+    "description": "Se hvor mye lønnen har økt i kroner og prosent. Sammenlign lønnsoppgjøret med prisveksten.",
+    "intro": [
+      "Skriv inn gammel og ny lønn for å se økningen. Er lønnsøkningen høyere enn prisveksten, har du fått reallønnsvekst."
+    ],
+    "formula": "(Ny lønn − gammel lønn) / gammel lønn × 100. Fra 550 000 til 577 500 kr er en økning på 27 500 kr, eller 5 %."
+  },
+  {
+    "id": "brutto-til-netto",
+    "slug": "brutto-til-netto",
+    "title": "Brutto til netto – regn ut nettolønn",
+    "h1": "Brutto til netto: regn ut nettolønn",
+    "description": "Regn ut nettolønn fra bruttolønn og skatteprosent. Se skatten i kroner og hva du sitter igjen med etter skatt.",
+    "intro": [
+      "Bruttolønn er lønnen før skatt, nettolønn er det du får utbetalt. Bruk prosenten fra skattekortet ditt for et godt anslag."
+    ],
+    "formula": "Netto = brutto × (1 − skatt/100). 50 000 kr med 32 % skatt gir 34 000 kr i nettolønn."
+  },
+  {
+    "id": "skattekalkulator-forenklet",
+    "slug": "skattekalkulator",
+    "title": "Skattekalkulator (forenklet) – anslå skatten din",
+    "h1": "Forenklet skattekalkulator",
+    "description": "Få et raskt anslag på årlig skatt og netto månedslønn ut fra inntekt, fradrag og skattesats.",
+    "intro": [
+      "Kalkulatoren trekker fradrag fra inntekten og bruker én skattesats på resten. Det gir et raskt overslag. For en nøyaktig beregning med trinnskatt og alle fradrag bør du bruke skattekalkulatoren til Skatteetaten."
+    ],
+    "formula": "Skatt = (inntekt − fradrag) × skattesats. 600 000 kr − 100 000 kr i fradrag med 30 % gir 150 000 kr i skatt."
+  },
+  {
+    "id": "overtidskalkulator",
+    "slug": "overtidskalkulator",
+    "title": "Overtidskalkulator – regn ut overtidsbetaling",
+    "h1": "Overtidskalkulator",
+    "description": "Regn ut timelønn, overtidssats og overtidsbetaling ut fra månedslønn. Arbeidsmiljøloven krever minst 40 % tillegg for overtid.",
+    "intro": [
+      "Etter arbeidsmiljøloven skal overtid betales med et tillegg på minst 40 % av timelønnen. Mange tariffavtaler gir 50 % eller 100 % tillegg, for eksempel på kveld og helg."
+    ],
+    "formula": "Timelønn = månedslønn × 12 / (timer per uke × 52). Overtid = timelønn × (1 + tillegg/100) × antall timer."
+  },
+  {
+    "id": "arbeidsgiverkostnad",
+    "slug": "arbeidsgiverkostnad",
+    "title": "Arbeidsgiverkostnad – hva koster en ansatt?",
+    "h1": "Regn ut arbeidsgiverkostnad",
+    "description": "Regn ut hva en ansatt koster med arbeidsgiveravgift, OTP og andre kostnader. Nyttig for budsjett, ansettelser og prising.",
+    "intro": [
+      "En ansatt koster mer enn lønnen. Arbeidsgiveren betaler arbeidsgiveravgift (14,1 % i sone 1), obligatorisk tjenestepensjon (minst 2 %) og ofte andre kostnader som forsikring, utstyr og kurs."
+    ],
+    "formula": "Total kostnad = lønn + lønn × AGA + lønn × OTP + andre kostnader."
+  },
+  {
+    "id": "månedssparing",
+    "slug": "manedssparing",
+    "title": "Sparekalkulator for månedssparing – renters rente",
+    "h1": "Månedssparing: se hvor mye sparingen vokser",
+    "description": "Regn ut hva fast månedlig sparing kan vokse til med renters rente. Legg inn startbeløp, månedsbeløp, avkastning og antall år.",
+    "intro": [
+      "Fast sparing hver måned, for eksempel i fond eller på sparekonto, vokser raskere enn mange tror på grunn av renters rente. Kalkulatoren viser sluttbeløp, hvor mye du har satt inn og hvor mye som er avkastning."
+    ],
+    "formula": "Hvert månedsinnskudd forrentes fram til sluttdatoen. Med 1 000 kr i måneden og 5 % årlig avkastning blir det omtrent 155 000 kr etter 10 år, hvorav 120 000 kr er innskudd."
+  },
+  {
+    "id": "sparemål",
+    "slug": "sparemal",
+    "title": "Sparemål-kalkulator – hvor mye må du spare?",
+    "h1": "Sparemål: hvor mye må du spare hver måned?",
+    "description": "Finn ut hvor mye du må spare hver måned for å nå et sparemål, med startbeløp, forventet avkastning og antall år.",
+    "intro": [
+      "Skal du spare til egenkapital, bil eller ferie? Skriv inn målet, hva du har spart allerede og hvor lang tid du har. Kalkulatoren regner ut månedsbeløpet du trenger."
+    ]
+  },
+  {
+    "id": "renters-rente-kalkulator",
+    "slug": "renters-rente-kalkulator",
+    "title": "Renters rente-kalkulator",
+    "h1": "Renters rente-kalkulator",
+    "description": "Regn ut sluttbeløp og opptjent rente med renters rente. Velg rente, antall år og hvor ofte renten legges til.",
+    "intro": [
+      "Renters rente betyr at du får rente også på rentene du har fått tidligere. Over mange år gjør det stor forskjell, og jo oftere renten legges til, desto mer vokser beløpet."
+    ],
+    "formula": "Sluttbeløp = start × (1 + r/n)^(n × år). 10 000 kr med 5 % årlig rente i 10 år blir 16 288,95 kr."
+  },
+  {
+    "id": "lånekalkulator",
+    "slug": "lanekalkulator",
+    "title": "Lånekalkulator – månedlig kostnad og renter",
+    "h1": "Lånekalkulator for annuitetslån",
+    "description": "Regn ut månedlig betaling, totale rentekostnader og totalbeløp for et annuitetslån. Bytt mellom nominell og effektiv rente.",
+    "intro": [
+      "Med annuitetslån betaler du det samme beløpet hver måned. Dra i glidebryterne for lånebeløp, rente og nedbetalingstid og se hva lånet koster deg.",
+      "Vil du sammenligne lånetilbud, bør du bruke effektiv rente, fordi den tar med hvor ofte renten belastes."
+    ],
+    "formula": "Månedsbeløp = L × r(1 + r)^n / ((1 + r)^n − 1), der L er lånebeløpet, r er månedsrenten og n er antall måneder."
+  },
+  {
+    "id": "avkastning-kalkulator",
+    "slug": "avkastning-kalkulator",
+    "title": "Avkastningskalkulator – avkastning i kroner og prosent",
+    "h1": "Regn ut avkastning i kroner og prosent",
+    "description": "Regn ut avkastningen på aksjer, fond, bolig eller andre investeringer i kroner og prosent ut fra start- og sluttverdi.",
+    "intro": [
+      "Skriv inn hva investeringen var verdt da du startet og hva den er verdt nå. Vil du vite gjennomsnittlig avkastning per år, kan du bruke CAGR-kalkulatoren."
+    ],
+    "formula": "(Sluttverdi − startverdi) / startverdi × 100. Fra 80 000 til 100 000 kr er 20 000 kr, eller 25 %."
+  },
+  {
+    "id": "cagr-kalkulator-årlig-vekstrate",
+    "slug": "cagr-kalkulator",
+    "title": "CAGR-kalkulator – gjennomsnittlig årlig vekst",
+    "h1": "CAGR-kalkulator: gjennomsnittlig årlig vekstrate",
+    "description": "Regn ut CAGR, den gjennomsnittlige årlige veksten, for investeringer, omsetning eller andre verdier over flere år.",
+    "intro": [
+      "CAGR (Compound Annual Growth Rate) viser hvor mye noe i snitt har vokst per år, med renters rente. Det gjør det lettere å sammenligne investeringer over ulike perioder."
+    ],
+    "formula": "CAGR = (sluttverdi / startverdi)^(1/år) − 1. Fra 100 000 til 150 000 kr på 5 år gir om lag 8,45 % per år."
+  },
+  {
+    "id": "effektiv-rente-kalkulator",
+    "slug": "effektiv-rente-kalkulator",
+    "title": "Effektiv rente-kalkulator – fra nominell rente",
+    "h1": "Regn om nominell rente til effektiv rente",
+    "description": "Regn ut effektiv årlig rente fra nominell rente og antall renteterminer per år. Nyttig når du sammenligner lån og sparekontoer.",
+    "intro": [
+      "Nominell rente er den oppgitte årsrenten. Effektiv rente tar med at renten belastes eller legges til flere ganger i året, og viser hva det faktisk koster eller gir."
+    ],
+    "formula": "Effektiv rente = (1 + nominell/n)^n − 1. 5 % nominell rente med 12 terminer gir om lag 5,12 % effektiv rente."
+  },
+  {
+    "id": "inflasjonskalkulator",
+    "slug": "inflasjonskalkulator",
+    "title": "Inflasjonskalkulator – hva er pengene verdt?",
+    "h1": "Inflasjonskalkulator",
+    "description": "Se hvordan prisstigning påvirker pengene dine. Regn ut prisjustert beløp og kjøpekraft fram i tid.",
+    "intro": [
+      "Inflasjon gjør at pengene kjøper mindre over tid. Kalkulatoren viser hva noe som koster et gitt beløp i dag kan koste om noen år, og hva dagens beløp da er verdt."
+    ],
+    "formula": "Fremtidig pris = beløp × (1 + inflasjon)^år. 10 000 kr med 3 % årlig inflasjon i 10 år blir om lag 13 439 kr."
+  },
+  {
+    "id": "prisjustering-kpi",
+    "slug": "kpi-kalkulator",
+    "title": "KPI-kalkulator – prisjuster med konsumprisindeksen",
+    "h1": "Prisjustering med KPI",
+    "description": "Juster en pris, husleie eller lønn med konsumprisindeksen (KPI). Skriv inn gammel og ny KPI fra SSB.",
+    "intro": [
+      "Husleie og mange avtaler justeres årlig etter konsumprisindeksen. Hent KPI-tallene for de to tidspunktene fra SSB, så regner kalkulatoren ut ny pris og endring i prosent."
+    ],
+    "formula": "Justert pris = opprinnelig pris × KPI ny / KPI gammel."
+  }
+]

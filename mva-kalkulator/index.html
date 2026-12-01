@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1908514763157878"
+     crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- SEO:START (generert av tools/build.py – ikke rediger her) -->
+    <title>MVA-kalkulator – legg til og trekk fra moms | Prosentregning.no</title>
+    <meta name="description" content="Regn ut moms med 25 %, 15 % eller 12 % MVA, eller egen sats. Finn beløp med og uten MVA og selve MVA-beløpet." />
+    <link rel="canonical" href="https://prosentregning.no/mva-kalkulator/" />
+    <meta name="theme-color" content="#f9a66c" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prosentregning.no" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:title" content="MVA-kalkulator – legg til og trekk fra moms | Prosentregning.no" />
+    <meta property="og:description" content="Regn ut moms med 25 %, 15 % eller 12 % MVA, eller egen sats. Finn beløp med og uten MVA og selve MVA-beløpet." />
+    <meta property="og:url" content="https://prosentregning.no/mva-kalkulator/" />
+    <meta property="og:image" content="https://prosentregning.no/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prosentregning.no – gratis prosentkalkulatorer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MVA-kalkulator – legg til og trekk fra moms | Prosentregning.no" />
+    <meta name="twitter:description" content="Regn ut moms med 25 %, 15 % eller 12 % MVA, eller egen sats. Finn beløp med og uten MVA og selve MVA-beløpet." />
+    <meta name="twitter:image" content="https://prosentregning.no/assets/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MVA-kalkulator: legg til eller trekk fra moms",
+        "url": "https://prosentregning.no/mva-kalkulator/",
+        "description": "Regn ut moms med 25 %, 15 % eller 12 % MVA, eller egen sats. Finn beløp med og uten MVA og selve MVA-beløpet.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Alle (nettleser)",
+        "inLanguage": "nb-NO",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "NOK"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Prosentregning.no",
+            "item": "https://prosentregning.no/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MVA-kalkulator: legg til eller trekk fra moms",
+            "item": "https://prosentregning.no/mva-kalkulator/"
+          }
+        ]
+      }
+    </script>
+    <!-- SEO:END -->
+
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+
+  <body id="top" data-page-calculator="mva-kalkulator">
+    <canvas id="lamp-anim" class="lamp-anim" aria-hidden="true"></canvas>
+    <div class="search-replace">
+      <div class="search-row">
+        <div class="search-brand">
+          <a href="/" class="corner-logo" aria-label="Til forsiden">P</a>
+          <div class="search-brand-copy">
+            <h1 class="site-title" id="calculatorSearchHeading">MVA-kalkulator: legg til eller trekk fra moms</h1>
+            <button type="button" class="all-calculators-toggle" id="allCalculatorsSummary" aria-expanded="false" aria-controls="allCalculatorsMenu">Alle prosentkalkulatorer</button>
+          </div>
+        </div>
+        <div class="search-controls">
+          <div class="nav-search" role="search" aria-label="Søk i alle kalkulatorer">
+            <label for="calculatorSearch" class="sr-only">Søk i alle kalkulatorer</label>
+            <input type="search" id="calculatorSearch" placeholder="Søk" autocomplete="off" aria-controls="calculatorSearchResults">
+            <button type="button" id="calculatorSearchClear" class="nav-search-clear" hidden><h4>Tøm</h4></button>
+          </div>
+          <nav class="hub-menu" aria-label="Kalkulatorkategorier">
+            <button type="button" class="hub-button active" data-hub="prosent" aria-pressed="true"><h4>Prosent</h4></button>
+            <button type="button" class="hub-button" data-hub="lonn-skatt" aria-pressed="false"><h4>Lønn og skatt</h4></button>
+            <button type="button" class="hub-button" data-hub="sparing-renter" aria-pressed="false"><h4>Sparing og renter</h4></button>
+            <button type="button" class="hub-button" data-hub="oppgaver" aria-pressed="false"><h4>Lær prosent</h4></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Kalkulatornavigasjon">
+      <div class="search-results" id="calculatorSearchResults" hidden>
+        <p class="menu-search-status" id="calculatorSearchStatus" role="status" aria-live="polite"></p>
+        <div class="all-calculator-links" id="calculatorSearchMatches"></div>
+      </div>
+      <div class="calculator-menu-all" id="allCalculatorsMenu" hidden>
+        <div class="all-calculator-links" id="allCalculatorLinks">
+          <a href="/legg-til-prosent/" data-hub="prosent" data-search="plus legge til Legg til prosent på et beløp "><span class="menu-link-title">Legg til prosent</span></a>
+          <a href="/trekk-fra-prosent/" data-hub="prosent" data-search="minus trekk fra Trekk fra prosent på et beløp "><span class="menu-link-title">Trekk fra prosent</span></a>
+          <a href="/prosentokning/" data-hub="prosent" data-search="hvor mange prosent prosentendring fra til vekst opp Prosentøkning fra verdi A til verdi B "><span class="menu-link-title">Prosentøkning</span></a>
+          <a href="/prosentnedgang/" data-hub="prosent" data-search="hvor mange prosent prosentendring fra til reduksjon ned Prosentnedgang fra verdi A til verdi B "><span class="menu-link-title">Prosentnedgang</span></a>
+          <a href="/hente-inn-et-fall/" data-hub="prosent" data-search="hente inn tap Hvor mye må verdien stige for å hente inn et fall? "><span class="menu-link-title">Hente inn et fall</span></a>
+          <a href="/omvendt-prosent/" data-hub="prosent" data-search="finn hele tallet finn total fra prosent finn-total-fra-prosent baklengs opprinnelig pris Finn total fra prosent (omvendt prosent) "><span class="menu-link-title">Finn opprinnelig beløp</span></a>
+          <a href="/hvor-mange-prosent/" data-hub="prosent" data-search="andel total prosent Finn prosentandel av totalen "><span class="menu-link-title">Finn prosentandelen</span></a>
+          <a href="/prosent-av-et-tall/" data-hub="prosent" data-search="prosent av tall Finn delen av tallet "><span class="menu-link-title">Prosent av et tall</span></a>
+          <a href="/rabattkalkulator/" data-hub="prosent" data-search="prisavslag Hvordan regne ut rabatt "><span class="menu-link-title">Rabatt</span></a>
+          <a href="/mva-kalkulator/" data-hub="prosent" data-search="moms merverdiavgift MVA-kalkulator "><span class="menu-link-title">MVA</span></a>
+          <a href="/prosentpoeng/" data-hub="prosent" data-search="prosentpoeng forskjell Prosentpoeng endring "><span class="menu-link-title">Prosentpoeng</span></a>
+          <a href="/prosentfordeling/" data-hub="prosent" data-search="fordel prosent Prosentfordeling "><span class="menu-link-title">Prosentfordeling</span></a>
+          <a href="/prosent-av-prosent/" data-hub="prosent" data-search=" Prosent av prosent "><span class="menu-link-title">Prosent av prosent</span></a>
+          <a href="/prosent-til-desimal-og-brok/" data-hub="prosent" data-search=" Prosent til desimal og brøk "><span class="menu-link-title">Prosent til desimal og brøk</span></a>
+          <a href="/paslag-og-margin/" data-hub="prosent" data-search="margin avanse Påslag- og marginkalkulator "><span class="menu-link-title">Påslag og margin</span></a>
+          <a href="/break-even-kalkulator/" data-hub="prosent" data-search="dekningspunkt nullpunkt Break-even kalkulator (dekningspunkt) "><span class="menu-link-title">Break-even / dekningspunkt</span></a>
+          <a href="/feriepengekalkulator/" data-hub="lonn-skatt" data-search="feriepenger lønn Feriepengekalkulator "><span class="menu-link-title">Feriepenger</span></a>
+          <a href="/manedslonn-og-timelonn/" data-hub="lonn-skatt" data-search="lonn maaned time Årslønn til månedslønn og timeslønn "><span class="menu-link-title">Månedslønn og timeslønn</span></a>
+          <a href="/lonnsokning/" data-hub="lonn-skatt" data-search="lonnsjustering Lønnsøkning i kroner og prosent "><span class="menu-link-title">Lønnsøkning</span></a>
+          <a href="/brutto-til-netto/" data-hub="lonn-skatt" data-search="brutto netto skatt lonn Brutto til netto "><span class="menu-link-title">Brutto til netto</span></a>
+          <a href="/skattekalkulator/" data-hub="lonn-skatt" data-search="skattekalkulator skatt beregning Skattekalkulator (forenklet) "><span class="menu-link-title">Skatt (forenklet)</span></a>
+          <a href="/overtidskalkulator/" data-hub="lonn-skatt" data-search="overtid overtidskalkulator timelonn Overtidskalkulator "><span class="menu-link-title">Overtid</span></a>
+          <a href="/arbeidsgiverkostnad/" data-hub="lonn-skatt" data-search="arbeidsgiverkostnad aga otp Arbeidsgiverkostnad "><span class="menu-link-title">Arbeidsgiverkostnad</span></a>
+          <a href="/manedssparing/" data-hub="sparing-renter" data-search="månedssparing spare fast beløp Månedssparing "><span class="menu-link-title">Månedssparing</span></a>
+          <a href="/sparemal/" data-hub="sparing-renter" data-search="sparemål spare mål hvor mye Sparemål "><span class="menu-link-title">Sparemål</span></a>
+          <a href="/renters-rente-kalkulator/" data-hub="sparing-renter" data-search="rentes rente sparing Renters rente-kalkulator "><span class="menu-link-title">Renters rente</span></a>
+          <a href="/lanekalkulator/" data-hub="sparing-renter" data-search="annuitet finansiering Lånekalkulator "><span class="menu-link-title">Lån</span></a>
+          <a href="/avkastning-kalkulator/" data-hub="sparing-renter" data-search="avkastning investeringsavkastning gevinst tap Avkastning kalkulator "><span class="menu-link-title">Avkastning</span></a>
+          <a href="/cagr-kalkulator/" data-hub="sparing-renter" data-search="cagr annualisert avkastning vekstrate CAGR kalkulator (årlig vekstrate) "><span class="menu-link-title">Årlig vekstrate (CAGR)</span></a>
+          <a href="/effektiv-rente-kalkulator/" data-hub="sparing-renter" data-search="effektiv rente nominell rente Effektiv rente kalkulator "><span class="menu-link-title">Effektiv rente</span></a>
+          <a href="/inflasjonskalkulator/" data-hub="sparing-renter" data-search="inflasjon prisstigning kjøpekraft Inflasjonskalkulator "><span class="menu-link-title">Inflasjon</span></a>
+          <a href="/kpi-kalkulator/" data-hub="sparing-renter" data-search="kpi prisjustering konsumprisindeks Prisjustering KPI "><span class="menu-link-title">Prisjustering med KPI</span></a>
+          <a href="/#hoderegning" data-hub="oppgaver" data-search="hoderegning matte Hoderegning "><span class="menu-link-title">Hoderegning</span></a>
+          <a href="/#ofte-stilte-spørsmål" data-hub="oppgaver" data-search=" Ofte stilte spørsmål "><span class="menu-link-title">Vanlige spørsmål</span></a>
+          <a href="/#prosent-quiz" data-hub="oppgaver" data-search="prosent quiz oppgaver Prosent-quiz "><span class="menu-link-title">Prosent-quiz</span></a>
+        </div>
+      </div>
+    </nav>
+
+
+    <nav class="breadcrumbs" aria-label="Brødsmuler">
+      <a href="/">Forside</a> <span aria-hidden="true">›</span> <span>Prosent</span> <span aria-hidden="true">›</span> <span aria-current="page">MVA-kalkulator: legg til eller trekk fra moms</span>
+    </nav>
+
+    <main class="container page-main">
+      <div class="item1 page-calculator">
+        <div class="item">
+          <div class="calculator" id="mva-kalkulator">
+            <h2>MVA-kalkulator</h2>
+
+            <!-- Amount input section -->
+            <div class="tax-input-group">
+              <label class="field"><span class="field-label">Beløp</span><input
+                type="number"
+                id="baseAmount"
+              /></label>
+
+              <!-- Tax rate selector -->
+              <label class="field"><span class="field-label">MVA-sats</span><select id="taxRate" class="tax-rate-select">
+                <option value="25">25% (Standard MVA)</option>
+                <option value="15">15% (Mat og drikke)</option>
+                <option value="12">12% (Transport)</option>
+                <option value="custom">Egendefinert</option>
+              </select></label>
+
+              <!-- Custom tax rate input (hidden by default) -->
+              <label class="field"><span class="field-label">Egen MVA-sats (%)</span><input
+                type="number"
+                id="customTaxRate"
+                class="custom-rate-input hidden"
+              /></label>
+            </div>
+
+            <!-- Calculation type selector -->
+            <div class="tax-calculation-type">
+              <button
+                onclick="setTaxCalculationType('addTax')"
+                id="addTaxButton"
+                class="tax-type-button active"
+              >
+                <h4>Legg til MVA</h4>
+              </button>
+              <button
+                onclick="setTaxCalculationType('removeTax')"
+                id="removeTaxButton"
+                class="tax-type-button"
+              >
+                <h4>Trekk fra MVA</h4>
+              </button>
+            </div>
+
+            <button onclick="calculateTax()" class="calculate-button">
+              <h4>Regn ut</h4>
+            </button>
+
+            <!-- Results display -->
+            <div class="tax-results">
+              <h3>Beløp uten MVA: <span id="amountExclTax">0</span> kr</h3>
+              <h3>MVA beløp: <span id="taxAmount">0</span> kr</h3>
+              <h3>Beløp inkl. MVA: <span id="amountInclTax">0</span> kr</h3>
+              <h3>Utregning: <span id="taxCalculation"></span></h3>
+            </div>
+            <details class="example">
+              <summary>Se eksempel</summary>
+              <div class="example-body">
+                <p class="example-text">
+                  Eksempel: 1 000 kr med 25% MVA gir 1 250 kr.
+                </p>
+                <button
+                  type="button"
+                  class="example-apply"
+                  onclick="applyExample('tax')"
+                >
+                  <h4>Bruk eksempel</h4>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <section class="page-text" aria-label="Om kalkulatoren">
+        <div class="page-text-body">
+          <p>Velg om du vil legge til MVA på et beløp, eller trekke MVA ut av et beløp som allerede inkluderer moms. Svaret viser beløp uten MVA, MVA-beløpet og beløp med MVA.</p>
+          <p>De vanligste satsene i Norge er 25 % (alminnelig sats), 15 % (mat og drikke) og 12 % (blant annet persontransport og overnatting).</p>
+          <h3>Slik regner du</h3>
+          <p>Legg til: beløp × 1,25. Trekk fra: beløp / 1,25. Av 1 250 kr inkludert 25 % MVA er 250 kr moms.</p>
+        </div>
+      </section>
+
+      <section class="related-calculators" aria-labelledby="relatedHeading">
+        <h2 id="relatedHeading">Flere kalkulatorer for prosent</h2>
+        <ul>
+            <li><a href="/legg-til-prosent/">Legg til prosent på et beløp</a></li>
+            <li><a href="/trekk-fra-prosent/">Trekk fra prosent på et beløp</a></li>
+            <li><a href="/prosentokning/">Regn ut prosentøkning fra A til B</a></li>
+            <li><a href="/prosentnedgang/">Regn ut prosentnedgang fra A til B</a></li>
+            <li><a href="/hente-inn-et-fall/">Hvor mye må verdien stige for å hente inn et fall?</a></li>
+            <li><a href="/omvendt-prosent/">Omvendt prosent: finn beløpet før prosent</a></li>
+            <li><a href="/hvor-mange-prosent/">Hvor mange prosent utgjør delen av totalen?</a></li>
+            <li><a href="/prosent-av-et-tall/">Regn ut prosent av et tall</a></li>
+            <li><a href="/rabattkalkulator/">Rabattkalkulator: regn ut rabatt og ny pris</a></li>
+            <li><a href="/prosentpoeng/">Regn ut endring i prosentpoeng og prosent</a></li>
+            <li><a href="/prosentfordeling/">Prosentfordeling</a></li>
+            <li><a href="/prosent-av-prosent/">Regn ut prosent av prosent</a></li>
+            <li><a href="/prosent-til-desimal-og-brok/">Gjør om prosent til desimaltall og brøk</a></li>
+            <li><a href="/paslag-og-margin/">Påslag- og marginkalkulator</a></li>
+            <li><a href="/break-even-kalkulator/">Break-even-kalkulator (dekningspunkt)</a></li>
+        </ul>
+        <p class="all-calculators-link"><a href="/">Se alle kalkulatorene på forsiden</a></p>
+      </section>
+    </main>
+
+    <div class="bottom-ad-slot">
+      <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-1908514763157878"
+       data-ad-slot="8066375662"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+    </div>
+    <script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <footer class="site-footer">
+      <a href="/about.html">Om oss</a>
+      &nbsp;|&nbsp;
+      <a href="/contact.html">Kontakt</a>
+      &nbsp;|&nbsp;
+      <a href="/privacy-policy.html">Personvern</a>
+    </footer>
+
+    <button class="to-top" onclick="scrollToTop()">Til toppen</button>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
