@@ -351,10 +351,9 @@
 
       function setCalculatorMenuOpen(open) {
         const menu = document.getElementById("allCalculatorsMenu");
-        const toggle = document.getElementById("allCalculatorsSummary");
-        if (!menu || !toggle) return;
+        if (!menu) return;
         menu.hidden = !open;
-        toggle.setAttribute("aria-expanded", String(open));
+        menu.dataset.open = String(open);
       }
 
       function initHubMenuFilter() {
@@ -362,9 +361,8 @@
         const nav = document.querySelector(".top-nav");
         const allLinks = Array.from(document.querySelectorAll("#allCalculatorLinks a"));
         const fullMenu = document.getElementById("allCalculatorsMenu");
-        const summary = document.getElementById("allCalculatorsSummary");
         const searchInput = document.getElementById("calculatorSearch");
-        if (!buttons.length || !nav || !allLinks.length || !fullMenu || !summary || !searchInput) return;
+        if (!buttons.length || !nav || !allLinks.length || !fullMenu || !searchInput) return;
 
         const resolveBlock = (element) => element.closest(".item") || element;
         const allTargets = Array.from(document.querySelectorAll(".calculator[id], #prosent-og-prosentregning-en-enkel-innføring"));
@@ -373,7 +371,6 @@
         const applyHubFilter = (hubKey) => {
           const key = HUB_CALCULATOR_CONFIG[hubKey] ? hubKey : "prosent";
           const config = HUB_CALCULATOR_CONFIG[key];
-          const menu = HUB_MENU_CONTENT[key];
           const visibleIds = new Set(config.visibleIds);
           const visibleBlocks = new Set(allTargets.filter((target) => visibleIds.has(target.id)).map(resolveBlock));
           if (!IS_CALCULATOR_PAGE) {
@@ -385,7 +382,6 @@
             button.classList.toggle("active", active);
             button.setAttribute("aria-pressed", String(active));
           });
-          summary.textContent = menu.allLabel;
           activeHubKey = key;
           document.dispatchEvent(new CustomEvent("hubFilterChanged"));
         };
@@ -414,16 +410,10 @@
         };
 
         calculatorMenuController = { allLinks, navigate };
-        summary.addEventListener("click", () => {
-          const open = summary.getAttribute("aria-expanded") !== "true";
-          searchInput.value = "";
-          setCalculatorMenuOpen(open);
-          document.dispatchEvent(new CustomEvent("hubFilterChanged"));
-        });
         fullMenu.addEventListener("keydown", (event) => {
           if (event.key === "Escape") {
             setCalculatorMenuOpen(false);
-            summary.focus();
+            searchInput.focus();
           }
         });
         buttons.forEach((button) => {
@@ -485,7 +475,7 @@
             ? "Ingen kalkulatorer funnet. Prøv for eksempel prosent, rabatt eller lønn."
             : matches.length === 1 ? "1 kalkulator funnet" : matches.length + " kalkulatorer funnet";
           results.hidden = !searching;
-          fullMenu.hidden = searching || document.getElementById("allCalculatorsSummary").getAttribute("aria-expanded") !== "true";
+          fullMenu.hidden = searching || fullMenu.dataset.open !== "true";
           clearButton.hidden = !searching;
         };
 

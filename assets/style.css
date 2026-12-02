@@ -1850,47 +1850,6 @@
                 gap: 4px;
               }
 
-              .all-calculators-toggle {
-                display: inline-block;
-                align-self: flex-start;
-                width: auto;
-                height: auto;
-                min-height: 32px;
-                margin: 0;
-                padding: 4px 0;
-                background: transparent;
-                border: none;
-                border-radius: 0;
-                box-shadow: none;
-                color: #000;
-                font-family: "Roboto", sans-serif;
-                font-size: 14px;
-                font-weight: 400;
-                line-height: 1.4;
-                text-align: left;
-                cursor: pointer;
-              }
-
-              .all-calculators-toggle::before {
-                content: "▸";
-                display: inline-block;
-                margin-right: 6px;
-              }
-
-              .all-calculators-toggle[aria-expanded="true"]::before {
-                content: "▾";
-              }
-
-              .all-calculators-toggle:hover {
-                background: transparent;
-              }
-
-              @media (pointer: coarse) {
-                .all-calculators-toggle {
-                  min-height: 44px;
-                }
-              }
-
               @media (min-width: 1400px) {
                 .search-row {
                   align-items: start;
