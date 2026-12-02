@@ -4294,3 +4294,55 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
       }
 
       document.addEventListener("DOMContentLoaded", initQuickCalculator);
+
+      /* ---------- Søk bak et forstørrelsesglass ---------- */
+      function initSearchToggle() {
+        const toggle = document.getElementById("searchToggle");
+        const row = document.querySelector(".search-row");
+        const input = document.getElementById("calculatorSearch");
+        if (!toggle || !row || !input) return;
+
+        const setOpen = (open) => {
+          row.classList.toggle("search-open", open);
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Lukk søk" : "Søk");
+          if (open) {
+            input.focus();
+          } else if (input.value) {
+            input.value = "";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        };
+
+        toggle.addEventListener("click", () => setOpen(!row.classList.contains("search-open")));
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            setOpen(false);
+            toggle.focus();
+          } else if (event.key === "Enter") {
+            setTimeout(() => setOpen(false), 0);
+          }
+        });
+        // Når man velger et treff, lukkes søket.
+        document.getElementById("calculatorSearchMatches")?.addEventListener("click", (event) => {
+          if (event.target.closest("a")) setTimeout(() => setOpen(false), 0);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", initSearchToggle);
+
+      // Viser en myk kant når det finnes flere kategoriknapper å sveipe til.
+      function initHubFade() {
+        const menu = document.querySelector(".search-replace .hub-menu");
+        if (!menu) return;
+        const update = () => {
+          const more = menu.scrollLeft + menu.clientWidth < menu.scrollWidth - 2;
+          menu.classList.toggle("has-more", more);
+          menu.classList.toggle("has-less", menu.scrollLeft > 2);
+        };
+        menu.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      }
+
+      document.addEventListener("DOMContentLoaded", initHubFade);

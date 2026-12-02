@@ -80,25 +80,22 @@
     <canvas id="lamp-anim" class="lamp-anim" aria-hidden="true"></canvas>
     <div class="search-replace">
       <div class="search-row">
-        <div class="search-brand">
-          <a href="/" class="corner-logo" aria-label="Til forsiden">P</a>
-          <div class="search-brand-copy">
-            <a class="site-title" id="calculatorSearchHeading" href="/">Prosentregning</a>
-          </div>
+        <a href="/" class="corner-logo" aria-label="Til forsiden">P</a>
+        <nav class="hub-menu" aria-label="Kalkulatorkategorier">
+          <button type="button" class="hub-button active" data-hub="prosent" aria-pressed="true"><h4>Prosent</h4></button>
+          <button type="button" class="hub-button" data-hub="lonn-skatt" aria-pressed="false"><h4>Lønn og skatt</h4></button>
+          <button type="button" class="hub-button" data-hub="sparing-renter" aria-pressed="false"><h4>Sparing og renter</h4></button>
+          <button type="button" class="hub-button" data-hub="oppgaver" aria-pressed="false"><h4>Lær prosent</h4></button>
+        </nav>
+        <div class="nav-search" role="search" aria-label="Søk i alle kalkulatorer">
+          <label for="calculatorSearch" class="sr-only">Søk i alle kalkulatorer</label>
+          <input type="search" id="calculatorSearch" placeholder="Søk etter kalkulator" autocomplete="off" aria-controls="calculatorSearchResults">
+          <button type="button" id="calculatorSearchClear" class="nav-search-clear" hidden><h4>Tøm</h4></button>
         </div>
-        <div class="search-controls">
-          <div class="nav-search" role="search" aria-label="Søk i alle kalkulatorer">
-            <label for="calculatorSearch" class="sr-only">Søk i alle kalkulatorer</label>
-            <input type="search" id="calculatorSearch" placeholder="Søk" autocomplete="off" aria-controls="calculatorSearchResults">
-            <button type="button" id="calculatorSearchClear" class="nav-search-clear" hidden><h4>Tøm</h4></button>
-          </div>
-          <nav class="hub-menu" aria-label="Kalkulatorkategorier">
-            <button type="button" class="hub-button active" data-hub="prosent" aria-pressed="true"><h4>Prosent</h4></button>
-            <button type="button" class="hub-button" data-hub="lonn-skatt" aria-pressed="false"><h4>Lønn og skatt</h4></button>
-            <button type="button" class="hub-button" data-hub="sparing-renter" aria-pressed="false"><h4>Sparing og renter</h4></button>
-            <button type="button" class="hub-button" data-hub="oppgaver" aria-pressed="false"><h4>Lær prosent</h4></button>
-          </nav>
-        </div>
+        <button type="button" class="search-toggle" id="searchToggle" aria-expanded="false" aria-label="Søk">
+          <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </div>
 

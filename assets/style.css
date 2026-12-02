@@ -2395,111 +2395,6 @@
   gap: 10px;
 }
 
-/* ==========================================================
-   Toppen: logo, «Prosentregning» og søk på samme linje,
-   kategoriknappene under søket.
-   ========================================================== */
-.search-replace .search-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    "brand search"
-    ".     hubs";
-  align-items: center;
-  column-gap: 24px;
-  row-gap: 12px;
-}
-
-.search-replace .search-brand {
-  grid-area: brand;
-  padding-right: 0;
-  gap: 12px;
-  align-items: center;
-}
-
-.search-replace .search-brand-copy {
-  display: flex;
-  align-items: center;
-}
-
-.search-replace .search-controls {
-  display: contents;
-}
-
-.search-replace .search-row .nav-search {
-  grid-area: search;
-  grid-column: auto;
-  grid-row: auto;
-  align-self: center;
-  justify-self: stretch;
-  width: 100%;
-  max-width: 600px;
-}
-
-.search-replace .search-row .hub-menu {
-  grid-area: hubs;
-  align-self: start;
-  justify-self: stretch;
-  width: 100%;
-  max-width: 600px;
-}
-
-.search-replace .site-title {
-  font-family: "Roboto", sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.1;
-  white-space: nowrap;
-  color: #000;
-  text-decoration: none;
-}
-
-@media (max-width: 600px) {
-  .search-replace {
-    --search-control-size: 46px;
-    width: auto;
-    margin: 0 16px 8px;
-    padding: 0;
-  }
-
-  .search-replace .search-row {
-    grid-template-areas:
-      "brand search"
-      "hubs  hubs";
-    column-gap: 10px;
-    row-gap: 10px;
-  }
-
-  .search-replace .search-brand {
-    gap: 8px;
-  }
-
-  .search-replace .corner-logo {
-    font-size: 24px;
-  }
-
-  .search-replace .site-title {
-    font-size: 18px;
-  }
-
-  .search-replace #calculatorSearch {
-    font-size: 17px;
-    padding: 8px 14px;
-  }
-
-  .search-replace #calculatorSearch:not(:placeholder-shown) {
-    padding-right: 64px;
-  }
-
-  .search-replace .search-row .nav-search-clear {
-    min-width: 52px;
-    width: auto;
-    top: 6px;
-    right: 6px;
-    height: calc(var(--search-control-size) - 12px);
-  }
-}
-
 /* Kalkulatorsidene: kortets tittel er sidens h1 */
 .calculator h1.calculator-title {
   font-family: "Roboto", sans-serif;
@@ -2526,20 +2421,6 @@
   display: none;
 }
 
-@media (max-width: 600px) {
-  .search-replace .search-row .nav-search-clear {
-    min-width: 0;
-    padding: 4px 10px;
-  }
-
-  .search-replace .search-row .nav-search-clear h4 {
-    font-size: 13px;
-  }
-
-  .search-replace #calculatorSearch:not(:placeholder-shown) {
-    padding-right: 58px;
-  }
-}
 
 /* Hurtigregning: prosentfeltet trenger ikke så mye plass */
 .quick-input-percent {
@@ -2552,13 +2433,6 @@
   }
 }
 
-/* Mobil: mens man søker får søkefeltet hele bredden ved siden av logoen */
-@media (max-width: 600px) {
-  .search-row:has(#calculatorSearch:focus) .search-brand-copy,
-  .search-row:has(#calculatorSearch:not(:placeholder-shown)) .search-brand-copy {
-    display: none;
-  }
-}
 
 @media (max-width: 380px) {
   .quick-calc-sentence {
@@ -2573,4 +2447,169 @@
 
 .quick-input-base {
   min-width: 100px;
+}
+
+/* ==========================================================
+   Toppen: én rolig rad – logo, kategorier og et forstørrelsesglass.
+   Søket åpner seg over kategoriene når man trykker på glasset.
+   ========================================================== */
+.search-replace {
+  --search-control-size: 48px;
+  width: 90%;
+  max-width: 760px;
+  margin: 0 auto 8px;
+  padding: 0;
+}
+
+.search-replace .search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-replace .corner-logo {
+  flex: 0 0 auto;
+  width: var(--search-control-size);
+  height: var(--search-control-size);
+  font-size: 24px;
+}
+
+.search-replace .search-row .hub-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  align-self: center;
+}
+
+.search-replace .search-row .nav-search {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  margin: 0;
+}
+
+.search-replace .search-row.search-open .hub-menu {
+  display: none;
+}
+
+.search-replace .search-row.search-open .nav-search {
+  display: block;
+}
+
+.search-replace #calculatorSearch {
+  height: var(--search-control-size);
+  padding: 8px 16px;
+  font-size: 18px;
+}
+
+/* Lukk-knappen (×) tømmer søket – egen «Tøm»-knapp trengs ikke */
+.search-replace .nav-search-clear,
+.search-replace .search-row .nav-search-clear {
+  display: none;
+}
+
+.search-toggle,
+.search-replace .search-toggle {
+  flex: 0 0 auto;
+  width: var(--search-control-size);
+  min-width: 0;
+  height: var(--search-control-size);
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffe88b;
+  color: #000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: rgba(0, 0, 0, 0.22) 0 12px 20px -14px,
+    rgba(10, 37, 64, 0.25) 0 -2px 2px 0 inset;
+}
+
+.search-toggle .icon-close,
+.search-toggle[aria-expanded="true"] .icon-search {
+  display: none;
+}
+
+.search-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Hurtigregningens tittel er forsidens h1 */
+.quick-calc h1.quick-calc-title {
+  font-family: "Roboto", sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: normal;
+  margin: 0 0 14px;
+  animation: none;
+}
+
+@media (max-width: 600px) {
+  .search-replace {
+    --search-control-size: 44px;
+    width: auto;
+    margin: 0 16px 8px;
+  }
+
+  .search-replace .search-row {
+    gap: 8px;
+  }
+
+  .search-replace .corner-logo {
+    font-size: 22px;
+  }
+
+  .search-replace #calculatorSearch {
+    font-size: 17px;
+  }
+
+  .quick-calc h1.quick-calc-title {
+    font-size: 24px;
+  }
+}
+
+/* Like høye elementer i topplinjen */
+.search-replace {
+  --search-control-size: 42px;
+}
+
+.search-replace .search-row .hub-menu {
+  padding: 4px 4px 14px;
+  margin: 0 0 -10px;
+}
+
+.search-replace .hub-menu .hub-button {
+  height: var(--search-control-size);
+}
+
+/* Myk kant på høyre side når flere kategorier ligger utenfor skjermen */
+.search-replace .hub-menu {
+  --fade-left: 0px;
+  --fade-right: 0px;
+}
+
+.search-replace .hub-menu.has-more {
+  --fade-right: 28px;
+}
+
+.search-replace .hub-menu.has-less {
+  --fade-left: 28px;
+}
+
+.search-replace .hub-menu.has-more,
+.search-replace .hub-menu.has-less {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+}
+
+@media (max-width: 600px) {
+  .search-replace {
+    --search-control-size: 44px;
+  }
 }

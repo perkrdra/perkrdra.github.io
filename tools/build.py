@@ -243,12 +243,6 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
 
     header = slice_between(source, '    <div class="search-replace">', '    <section class="quick-calc"')
     header = header.replace('<a href="#top" class="corner-logo" aria-label="Til toppen">', '<a href="/" class="corner-logo" aria-label="Til forsiden">')
-    # Navnet øverst lenker til forsiden; kortets tittel blir sidens h1.
-    header = re.sub(
-        r'<h1 class="site-title" id="calculatorSearchHeading">([^<]*)</h1>',
-        lambda m: f'<a class="site-title" id="calculatorSearchHeading" href="/">{m.group(1)}</a>',
-        header,
-    )
 
     def rewrite_link(m: re.Match) -> str:
         target = by_id.get(m.group(1))
