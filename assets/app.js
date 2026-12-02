@@ -4394,8 +4394,9 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           const base = parseFloat(baseInput.value);
           const p = isNaN(percent) ? "…" : format(percent);
           const b = isNaN(base) ? "tallet" : format(base);
-          set("quickPlusLabel", `${b} + ${p}\u00a0%`);
-          set("quickMinusLabel", `${b} − ${p}\u00a0%`);
+          set("quickPartLabel", `${p}\u00a0% av ${b}`);
+          set("quickPlusLabel", `Legg til ${p}\u00a0%`);
+          set("quickMinusLabel", `Trekk fra ${p}\u00a0%`);
           updateRing(percent);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));

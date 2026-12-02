@@ -447,7 +447,6 @@
                   display: none;
                 }
 
-
                 .wand-cursor::after {
                   display: none;
                 }
@@ -638,7 +637,6 @@
                 align-items: stretch;
                 width: 100%;
               }
-
 
               .holiday-input {
                 height: 38px;
@@ -1068,7 +1066,6 @@
           margin-top: 20px;
         }
 
-
         /* Styles for the markup/margin calculator */
         .markup-input-group {
           display: flex;
@@ -1087,7 +1084,6 @@
           margin-top: 0;
           margin-bottom: 0;
         }
-
 
         .calculation-type {
           display: flex;
@@ -1112,7 +1108,6 @@
         .results-section {
           margin-top: 12px;
         }
-
 
         /* Styles for the MVA calculator */
 
@@ -1461,8 +1456,6 @@
                 }
               }
 
-
-
               /* Desktop layout adjustments */
               @media (min-width: 1024px) {
                 .item1,
@@ -1482,8 +1475,6 @@
                   max-width: 1600px;
                 }
 
-
-
                 .item1,
                 .item3 {
                   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1499,8 +1490,6 @@
                   font-size: 32px;
                   line-height: 1.2;
                 }
-
-
 
                 .top-nav a {
                   font-size: 14px;
@@ -1557,8 +1546,6 @@
                 .search-replace {
                   padding: 0;
                 }
-
-
 
                 .top-nav a {
                   text-align: center;
@@ -1885,157 +1872,24 @@
   }
 }
 
-/* ---------- Hurtigregning ---------- */
-.quick-calc {
-  font-family: "Roboto", sans-serif;
-  width: 90%;
-  max-width: 760px;
-  margin: 24px auto 0;
-  padding: 28px 32px 30px;
-  border-radius: 2.5em;
-  background-color: #f9a66c;
-  box-shadow: rgba(0, 0, 0, 0.22) 0 18px 30px -18px,
-    rgba(0, 0, 0, 0.16) 0 10px 18px -14px,
-    rgba(10, 37, 64, 0.3) 0 -2px 2px 0 inset;
-}
-
-.quick-calc h2 {
-  margin-bottom: 14px;
-}
-
-.quick-calc-sentence {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-size: 22px;
-  line-height: 1.2;
-}
-
-.quick-input {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.quick-calc .quick-input input {
-  width: 100%;
-  height: 52px;
-  margin: 0;
-  padding: 8px 14px;
-  font-size: 22px;
-  font-weight: 500;
-  max-width: none;
-  min-width: 0;
-}
-
-.quick-input-percent {
-  width: 110px;
-}
-
-.quick-calc .quick-input-percent input {
-  padding-right: 36px;
-}
-
-.quick-input-suffix {
-  position: absolute;
-  right: 14px;
-  font-size: 20px;
-  pointer-events: none;
-}
-
-.quick-input-base {
-  width: 170px;
-}
-
-.quick-calc-equals {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  white-space: nowrap;
-}
-
-.quick-calc-answer-value {
-  font-family: "Roboto", sans-serif;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.quick-calc-results {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.quick-calc-results > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  background: rgba(255, 232, 139, 0.55);
-  border-radius: 14px;
-  padding: 10px 14px;
-  min-width: 0;
-}
-
-.quick-calc-results dt {
-  font-size: 15px;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.quick-calc-results dd {
-  font-size: 20px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
 @media (max-width: 600px) {
-  .quick-calc {
-    width: auto;
-    margin: 16px 16px 0;
-    padding: 22px 20px 24px;
-  }
+  
 
-  .quick-calc-sentence {
-    font-size: 19px;
-    gap: 8px;
-  }
+  
 
-  .quick-calc .quick-input input {
-    height: 48px;
-    font-size: 20px;
-    padding: 8px 12px;
-  }
+  
 
-  .quick-input-percent {
-    width: 88px;
-  }
+  
 
-  .quick-calc .quick-input-percent input {
-    padding-right: 30px;
-  }
+  
 
-  .quick-input-suffix {
-    right: 11px;
-    font-size: 18px;
-  }
+  
 
-  .quick-input-base {
-    width: auto;
-    flex: 1 1 110px;
-  }
+  
 
-  .quick-calc-answer-value {
-    font-size: 26px;
-  }
+  
 
-  .quick-calc-results {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
+  
 
   .container {
     margin-top: 32px;
@@ -2408,34 +2262,6 @@
   display: none;
 }
 
-
-/* Hurtigregning: prosentfeltet trenger ikke så mye plass */
-.quick-input-percent {
-  width: 96px;
-}
-
-@media (max-width: 600px) {
-  .quick-input-percent {
-    width: 84px;
-  }
-}
-
-
-@media (max-width: 380px) {
-  .quick-calc-sentence {
-    font-size: 17px;
-    gap: 6px;
-  }
-
-  .quick-input-percent {
-    width: 76px;
-  }
-}
-
-.quick-input-base {
-  min-width: 100px;
-}
-
 /* ==========================================================
    Toppen: én rolig rad – logo, kategorier og et forstørrelsesglass.
    Søket åpner seg over kategoriene når man trykker på glasset.
@@ -2526,17 +2352,6 @@
   display: block;
 }
 
-/* Hurtigregningens tittel er forsidens h1 */
-.quick-calc h1.quick-calc-title {
-  font-family: "Roboto", sans-serif;
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: normal;
-  margin: 0 0 14px;
-  animation: none;
-}
-
 @media (max-width: 600px) {
   .search-replace {
     --search-control-size: 44px;
@@ -2556,9 +2371,7 @@
     font-size: 17px;
   }
 
-  .quick-calc h1.quick-calc-title {
-    font-size: 24px;
-  }
+  
 }
 
 /* Like høye elementer i topplinjen */
@@ -2727,7 +2540,6 @@
 }
 
 .item,
-.quick-calc,
 .guide,
 .calculator-index,
 .related-calculators {
@@ -2786,64 +2598,6 @@ details.example > summary {
 }
 
 /* ==========================================================
-   Hurtigregning – stram typografi
-   Tre størrelser: stor (tittel og svar), middels (regnestykket),
-   liten (pluss/minus-radene). Bare svarene er tykke (500).
-   ========================================================== */
-.quick-calc {
-  --qc-large: 28px;
-  --qc-medium: 22px;
-  --qc-small: 16px;
-}
-
-.quick-calc h1.quick-calc-title {
-  font-size: var(--qc-large);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.quick-calc-sentence,
-.quick-calc .quick-input input,
-.quick-input-suffix,
-.quick-calc-equals {
-  font-size: var(--qc-medium);
-  font-weight: 400;
-}
-
-.quick-calc-answer-value {
-  font-size: var(--qc-large);
-  font-weight: 500;
-}
-
-.quick-calc-results dt,
-.quick-calc-results dd {
-  font-size: var(--qc-small);
-  line-height: 1.3;
-}
-
-.quick-calc-results dt {
-  font-weight: 400;
-}
-
-.quick-calc-results dd {
-  font-weight: 500;
-}
-
-@media (max-width: 600px) {
-  .quick-calc {
-    --qc-large: 24px;
-    --qc-medium: 20px;
-  }
-}
-
-@media (max-width: 380px) {
-  .quick-calc {
-    --qc-large: 22px;
-    --qc-medium: 18px;
-  }
-}
-
-/* ==========================================================
    Ryddig rutenett: toppen flukter med kalkulatorkortene.
    Logo i venstre kant, kategoriene like brede som
    hurtigkalkulatoren i midten, søket i høyre kant.
@@ -2893,8 +2647,7 @@ details.example > summary {
   justify-self: end;
 }
 
-/* Midtspalten: hurtigkalkulatoren og guiden har samme bredde som kategoriene */
-.quick-calc,
+/* Midtspalten: guiden har samme bredde som kategoriene og hurtigkalkulatoren */
 .guide {
   width: calc(90% - 40px);
   max-width: var(--center-width, 760px);
@@ -2931,163 +2684,178 @@ body[data-page-calculator] .search-replace {
     column-gap: 8px;
   }
 
-  .quick-calc,
   .guide,
-  .calculator-index {
+.calculator-index {
     width: 90%;
     margin-left: auto;
     margin-right: auto;
   }
 }
 
-/* ==========================================================
-   Hurtigregning – kompakt: ingen død plass.
-   PC: pluss/minus står ved siden av regnestykket.
-   Mobil: to korte linjer under regnestykket.
-   ========================================================== */
-.quick-calc {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 32px;
-  padding: 22px 28px 24px;
-}
-
-.quick-calc h1.quick-calc-title {
-  grid-column: 1 / -1;
-  margin: 0 0 12px;
-}
-
-.quick-calc-sentence {
-  grid-column: 1;
-  margin: 0;
-}
-
 /* Linjene «1 200 + 25 % = 1 500» – likhetstegnene står under hverandre */
-.quick-calc-results {
-  grid-column: 2;
-  justify-self: end;
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 8px;
-  row-gap: 4px;
-  margin: 0;
-}
-
-.quick-calc-results > div {
-  display: contents;
-}
-
-.quick-calc-results dt {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.quick-calc-results dd {
-  margin: 0;
-  white-space: nowrap;
-}
-
-.quick-calc-results dd::before {
-  content: "= ";
-  font-weight: 400;
-}
 
 /* For smalt til å stå ved siden av hverandre: linjene legges under */
-@media (max-width: 860px) {
-  .quick-calc {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .quick-calc-results {
-    grid-column: 1;
-    justify-self: start;
-    margin-top: 14px;
-  }
+/* Bane og bue i samme grønne fargetone: lys bane, mørk fylt bue (3,8:1 mot kortet) */
 
-  .quick-calc-results dt {
-    text-align: left;
-  }
-}
+/* Ytre bue for det som er over 100 % (2 px luft til hovedringen) */
 
-@media (max-width: 600px) {
-  .quick-calc {
-    padding: 20px 20px 22px;
-  }
 
-  .quick-calc h1.quick-calc-title {
-    margin-bottom: 10px;
-  }
-
-  .quick-calc-results {
-    margin-top: 12px;
-  }
-}
-
-/* Fleksibel variant: pluss/minus står ved siden av regnestykket når det er
-   plass, og brytes ned på egen linje når tallene blir lange. */
+/* ==========================================================
+   Hurtigkalkulatoren
+   To soner: spørsmål (to felt) øverst, svar (tre like fliser) under.
+   Tre skriftstørrelser og tykk skrift bare på svarene.
+   ========================================================== */
 .quick-calc {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 32px;
-  row-gap: 12px;
+  --qc-large: 28px;
+  --qc-medium: 22px;
+  --qc-small: 14px;
+  font-family: "Roboto", sans-serif;
+  width: calc(90% - 40px);
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 24px 28px 28px;
+  border-radius: var(--card-radius, 40px);
+  background-color: #f9a66c;
+  box-shadow: rgba(0, 0, 0, 0.22) 0 18px 30px -18px,
+    rgba(0, 0, 0, 0.16) 0 10px 18px -14px,
+    rgba(10, 37, 64, 0.3) 0 -2px 2px 0 inset;
 }
 
 .quick-calc h1.quick-calc-title {
-  flex: 0 0 100%;
+  font-family: "Roboto", sans-serif;
+  font-size: var(--qc-large);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: normal;
+  margin: 0 0 16px;
+  animation: none;
+}
+
+/* Spørsmålet: [Prosent] av [Tall eller beløp] */
+.qc-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr);
+  align-items: end;
+  column-gap: 12px;
+}
+
+.qc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
   margin: 0;
 }
 
-.quick-calc-sentence {
-  flex: 0 1 auto;
+.qc-label {
+  font-size: var(--qc-small);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.qc-control {
+  position: relative;
+  display: block;
+}
+
+.quick-calc .qc-control input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 52px;
+  margin: 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+  background-color: #ffe88b;
+  font-family: "Roboto", sans-serif;
+  font-size: var(--qc-medium);
+  font-weight: 400;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.13),
+    inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.quick-calc .qc-field-percent input {
+  padding-right: 40px;
+}
+
+.qc-suffix {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--qc-medium);
+  pointer-events: none;
+}
+
+.qc-of {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  font-size: var(--qc-medium);
+}
+
+/* Svarene: tre like fliser, hovedsvaret først */
+.qc-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.qc-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 232, 139, 0.5);
+}
+
+.qc-tile-main {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffe88b;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.13);
+}
+
+.qc-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
-.quick-calc-results {
-  flex: 0 0 auto;
-  margin: 0 0 0 auto;
-  justify-self: auto;
+.qc-tile-label {
+  font-size: var(--qc-small);
+  font-weight: 400;
+  line-height: 1.25;
 }
 
-@media (max-width: 860px) {
-  .quick-calc-results {
-    margin: 0;
-  }
+.qc-tile-value {
+  font-size: var(--qc-medium);
+  font-weight: 500;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
-  .quick-calc {
-    row-gap: 10px;
-  }
-
-  .quick-calc h1.quick-calc-title,
-  .quick-calc-results {
-    margin: 0;
-  }
-
-  .quick-calc-sentence {
-    flex-basis: 100%;
-  }
+.qc-tile-main .qc-tile-value {
+  font-size: var(--qc-large);
 }
 
-/* ---------- Hurtigregning: ringmåler ---------- */
-.quick-calc-aside {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-left: auto;
-}
-
-.quick-calc-aside .quick-calc-results {
-  margin: 0;
-}
-
+/* Ringen i hovedsvaret: lys grønn bane, mørk grønn bue (3,8:1 mot kortet) */
 .quick-calc-ring {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   overflow: visible;
 }
 
@@ -3097,7 +2865,6 @@ body[data-page-calculator] .search-replace {
   fill: none;
 }
 
-/* Bane og bue i samme grønne fargetone: lys bane, mørk fylt bue (3,8:1 mot kortet) */
 .quick-calc-ring .ring-track {
   stroke: #c8f5d3;
   stroke-width: 7;
@@ -3117,7 +2884,6 @@ body[data-page-calculator] .search-replace {
   stroke-width: 7;
 }
 
-/* Ytre bue for det som er over 100 % (2 px luft til hovedringen) */
 .quick-calc-ring .ring-extra {
   stroke-width: 3;
 }
@@ -3129,11 +2895,10 @@ body[data-page-calculator] .search-replace {
 
 .quick-calc-ring .ring-label {
   font-family: "Roboto", sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   fill: #000;
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .quick-calc-ring .ring-fill,
@@ -3142,37 +2907,103 @@ body[data-page-calculator] .search-replace {
   }
 }
 
-@media (max-width: 860px) {
-  .quick-calc-aside {
-    margin-left: 0;
+/* Mobil: hovedsvaret over hele bredden, pluss/minus side om side */
+@media (max-width: 600px) {
+  .quick-calc {
+    --qc-large: 24px;
+    --qc-medium: 20px;
+    width: 90%;
+    margin: 16px auto 0;
+    padding: 20px 20px 22px;
   }
+
+  .quick-calc h1.quick-calc-title {
+    margin-bottom: 14px;
+  }
+
+  .qc-inputs {
+    grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.6fr);
+    column-gap: 10px;
+  }
+
+  .quick-calc .qc-control input,
+  .qc-of {
+    height: 48px;
+  }
+
+  .quick-calc .qc-control input {
+    padding: 8px 12px;
+  }
+
+  .quick-calc .qc-field-percent input {
+    padding-right: 32px;
+  }
+
+  .qc-suffix {
+    right: 12px;
+  }
+
+  .qc-results {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .qc-tile-main {
+    grid-column: 1 / -1;
+  }
+
+  .qc-tile {
+    min-height: 68px;
+    padding: 10px 14px;
+  }
+}
+
+/* Hurtigkalkulatoren: strammere mål */
+.quick-calc {
+  padding: 22px 28px 24px;
+}
+
+.quick-calc h1.quick-calc-title {
+  margin-bottom: 14px;
+}
+
+.qc-inputs {
+  grid-template-columns: minmax(0, 150px) auto minmax(0, 1fr);
+}
+
+.qc-field {
+  gap: 5px;
+}
+
+.qc-results {
+  margin-top: 16px;
+}
+
+.qc-tile {
+  min-height: 68px;
+  padding: 10px 16px;
 }
 
 @media (max-width: 600px) {
-  .quick-calc-aside {
-    gap: 14px;
+  .quick-calc {
+    padding: 18px 18px 20px;
   }
 
-  .quick-calc-ring {
-    width: 56px;
-    height: 56px;
+  .quick-calc h1.quick-calc-title {
+    margin-bottom: 12px;
   }
-}
 
-/* Ringmåleren: litt mindre, og teksten får alltid plass inni ringen */
-.quick-calc-ring {
-  width: 56px;
-  height: 56px;
-}
+  .qc-inputs {
+    grid-template-columns: minmax(0, 110px) auto minmax(0, 1fr);
+  }
 
-.quick-calc-ring .ring-label {
-  font-size: 12px;
-}
+  .qc-results {
+    margin-top: 14px;
+  }
 
-
-@media (max-width: 600px) {
-  .quick-calc-ring {
-    width: 52px;
-    height: 52px;
+  .qc-tile {
+    min-height: 62px;
+    padding: 9px 14px;
   }
 }
