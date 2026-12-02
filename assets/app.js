@@ -375,6 +375,8 @@
           const visibleBlocks = new Set(allTargets.filter((target) => visibleIds.has(target.id)).map(resolveBlock));
           if (!IS_CALCULATOR_PAGE) {
             allBlocks.forEach((block) => block.classList.toggle("hub-hidden", !visibleBlocks.has(block)));
+            // Hurtigregningen vises bare under kategorien «Prosent».
+            document.querySelector(".quick-calc")?.classList.toggle("hub-hidden", key !== "prosent");
           }
           allLinks.forEach((link) => link.classList.toggle("hub-link-hidden", link.dataset.hub !== key));
           buttons.forEach((button) => {
