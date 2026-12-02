@@ -156,12 +156,11 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="brutto-til-netto">
+          <div class="calculator" id="brutto-til-netto" data-calculate="calculateGrossToNet">
             <h2>Brutto til netto</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Bruttolønn</span><input type="number" id="grossToNetGross" /></label>
               <label class="field"><span class="field-label">Skatt (%)</span><input type="number" id="grossToNetRate" step="0.1" /></label>
-              <button onclick="calculateGrossToNet()"><h4>Regn ut</h4></button>
             </div>
             <h3>Skatt: <span id="grossToNetTax">0</span> kr</h3>
             <h3>Nettolønn: <span id="grossToNetNet">0</span> kr</h3>

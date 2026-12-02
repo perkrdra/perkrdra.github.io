@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="inflasjonskalkulator">
+          <div class="calculator" id="inflasjonskalkulator" data-calculate="calculateInflation">
             <h2>Inflasjonskalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Beløp i dag</span><input type="number" id="inflationAmount" /></label>
@@ -166,9 +166,6 @@
                 step="0.01"
               /></label>
               <label class="field"><span class="field-label">Antall år</span><input type="number" id="inflationYears" step="0.1" /></label>
-              <button onclick="calculateInflation()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Prisjustert beløp: <span id="inflationFutureValue">0</span> kr</h3>
             <h3>Kjøpekraft i dag: <span id="inflationPresentValue">0</span> kr</h3>

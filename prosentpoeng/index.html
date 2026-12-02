@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="prosentpoeng-endring">
+          <div class="calculator" id="prosentpoeng-endring" data-calculate="calculatePercentagePointChange">
             <h2>Prosentpoeng endring</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Fra prosent</span><input
@@ -169,9 +169,6 @@
                 id="finalPercentage"
                 step="0.1"
               /></label>
-              <button onclick="calculatePercentagePointChange()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Prosentpoeng endring: <span id="percentagePointResult">0</span>

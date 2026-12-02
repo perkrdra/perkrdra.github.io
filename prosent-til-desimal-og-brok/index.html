@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="prosent-til-desimal-og-brøk">
+          <div class="calculator" id="prosent-til-desimal-og-brøk" data-calculate="calculatePercentToDecimalFraction">
             <h2>Prosent til desimal og brøk</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Prosent</span><input
@@ -164,9 +164,6 @@
                 id="percentInput"
                 step="0.1"
               /></label>
-              <button onclick="calculatePercentToDecimalFraction()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Desimal: <span id="percentDecimalResult">0</span></h3>
             <h3>Brøk: <span id="percentFractionResult">0/1</span></h3>

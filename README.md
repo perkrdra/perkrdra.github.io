@@ -19,5 +19,6 @@ python3 tools/build.py
 ```
 
 Ny kalkulator: legg den inn i `index.html` (som de andre, med en lenke i menyen `#allCalculatorLinks`),
+gi kalkulator-diven `data-calculate="navnPåUtregningsfunksjonen"` (da regnes den ut automatisk mens man skriver – det trengs ingen «Regn ut»-knapp),
 og legg til en oppføring i `tools/pages.json` med `id` (kalkulatorens id), `slug`, `title`, `h1`,
 `description`, `intro` og eventuelt `formula`. Kjør så byggeskriptet.

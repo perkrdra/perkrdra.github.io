@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="effektiv-rente-kalkulator">
+          <div class="calculator" id="effektiv-rente-kalkulator" data-calculate="calculateEffectiveRateCalculator">
             <h2>Effektiv rente kalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Nominell rente (%)</span><input
@@ -169,9 +169,6 @@
                 id="effectivePeriods"
                 step="1"
               /></label>
-              <button onclick="calculateEffectiveRateCalculator()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Effektiv rente: <span id="effectiveRateResultCalc">0</span>%</h3>
             <h3>Utregning: <span id="effectiveRateCalculation"></span></h3>

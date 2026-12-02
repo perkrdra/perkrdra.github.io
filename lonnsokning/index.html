@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="lønnsøkning-i-kroner-og-prosent">
+          <div class="calculator" id="lønnsøkning-i-kroner-og-prosent" data-calculate="calculateSalaryIncrease">
             <h2>Lønnsøkning i kroner og prosent</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Gammel lønn</span><input
@@ -167,9 +167,6 @@
                 type="number"
                 id="salaryNew"
               /></label>
-              <button onclick="calculateSalaryIncrease()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Økning i kroner:

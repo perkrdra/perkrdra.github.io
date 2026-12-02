@@ -156,13 +156,12 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="skattekalkulator-forenklet">
+          <div class="calculator" id="skattekalkulator-forenklet" data-calculate="calculateTaxEstimate">
             <h2>Skattekalkulator (forenklet)</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årsinntekt</span><input type="number" id="taxEstimateIncome" /></label>
               <label class="field"><span class="field-label">Fradrag</span><input type="number" id="taxEstimateDeduction" /></label>
               <label class="field"><span class="field-label">Skattesats (%)</span><input type="number" id="taxEstimateRate" step="0.1" /></label>
-              <button onclick="calculateTaxEstimate()"><h4>Regn ut</h4></button>
             </div>
             <h3>Skattegrunnlag: <span id="taxEstimateBase">0</span> kr</h3>
             <h3>Estimert skatt per år: <span id="taxEstimateTax">0</span> kr</h3>

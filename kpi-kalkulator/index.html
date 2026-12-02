@@ -156,15 +156,12 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="prisjustering-kpi">
+          <div class="calculator" id="prisjustering-kpi" data-calculate="calculateKpiAdjustment">
             <h2>Prisjustering KPI</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Opprinnelig pris</span><input type="number" id="kpiPrice" /></label>
               <label class="field"><span class="field-label">KPI gammel</span><input type="number" id="kpiOld" step="0.1" /></label>
               <label class="field"><span class="field-label">KPI ny</span><input type="number" id="kpiNew" step="0.1" /></label>
-              <button onclick="calculateKpiAdjustment()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Justert pris: <span id="kpiAdjustedPrice">0</span> kr</h3>
             <h3>Endring i prosent: <span id="kpiPercentChange">0</span>%</h3>

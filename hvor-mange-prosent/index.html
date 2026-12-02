@@ -157,7 +157,7 @@
       <div class="item1 page-calculator">
         <div class="item">
           <!-- Finn prosent av tallet -->
-          <div class="calculator" id="finn-prosentandel-av-totalen">
+          <div class="calculator" id="finn-prosentandel-av-totalen" data-calculate="calculatePercentageOfTotal">
             <h2>Finn prosentandel av totalen</h2>
             <!-- Wrapping div for alignment -->
             <div class="input-group">
@@ -167,9 +167,6 @@
                 id="partValue"
               /></label>
               <label class="field"><span class="field-label">Totalverdi</span><input type="number" id="totalValue" /></label>
-              <button onclick="calculatePercentageOfTotal()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <div class="output-container">
               <h3>

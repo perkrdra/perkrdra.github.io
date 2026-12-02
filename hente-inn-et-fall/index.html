@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall">
+          <div class="calculator" id="hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall" data-calculate="calculateRecoveryAfterDrop">
             <h2>Hvor mye må verdien stige for å hente inn et fall?</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Nedgang i prosent</span><input
@@ -164,9 +164,6 @@
                 id="recoveryDropPercent"
                 step="0.1"
               /></label>
-              <button onclick="calculateRecoveryAfterDrop()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Må opp igjen med: <span id="recoveryPercentResult">0</span>%

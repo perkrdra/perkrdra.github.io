@@ -157,7 +157,7 @@
       <div class="item1 page-calculator">
         <div class="item">
           <!-- Percentage Increase Calculator -->
-          <div class="calculator" id="prosentøkning-fra-verdi-a-til-verdi-b">
+          <div class="calculator" id="prosentøkning-fra-verdi-a-til-verdi-b" data-calculate="calculatePercentageIncrease">
             <h2>Prosentøkning fra verdi A til verdi B</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Verdi A (fra)</span><input
@@ -168,9 +168,6 @@
                 type="number"
                 id="increaseFinalValue"
               /></label>
-              <button onclick="calculatePercentageIncrease()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Prosentendring: <span id="percentageIncreaseResult"></span>%</h3>
             <h3>Utregning: <span id="increaseCalculationDetails"></span></h3>

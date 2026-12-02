@@ -156,14 +156,11 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="avkastning-kalkulator">
+          <div class="calculator" id="avkastning-kalkulator" data-calculate="calculateReturn">
             <h2>Avkastning kalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startverdi</span><input type="number" id="returnStart" /></label>
               <label class="field"><span class="field-label">Sluttverdi</span><input type="number" id="returnEnd" /></label>
-              <button onclick="calculateReturn()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Avkastning i kroner: <span id="returnKrResult">0</span> kr</h3>
             <h3>Avkastning i prosent: <span id="returnPercentResult">0</span>%</h3>

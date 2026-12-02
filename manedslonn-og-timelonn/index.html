@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="årslønn-til-månedslønn-og-timeslønn">
+          <div class="calculator" id="årslønn-til-månedslønn-og-timeslønn" data-calculate="calculateSalaryBreakdown">
             <h2>Årslønn til månedslønn og timeslønn</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årslønn</span><input
@@ -168,9 +168,6 @@
                 id="salaryWeeklyHours"
                 step="0.1"
               /></label>
-              <button onclick="calculateSalaryBreakdown()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Månedslønn: <span id="salaryMonthlyResult">0</span> kr</h3>
             <h3>Timeslønn: <span id="salaryHourlyResult">0</span> kr</h3>

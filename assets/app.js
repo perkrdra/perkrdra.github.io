@@ -4170,14 +4170,41 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
       }
 
       /* ---------- Svar mens man skriver ---------- */
+      // Hver kalkulator har data-calculate="funksjonsnavn". Utregningen kjøres
+      // automatisk når et felt endres – det finnes ingen «Regn ut»-knapp.
       function initLiveCalculation() {
-        document.querySelectorAll(".calculator").forEach((calculator) => {
-          const button = Array.from(calculator.querySelectorAll("button[onclick]")).find((candidate) =>
-            /^calculate\w*\(\)\s*;?$/.test(candidate.getAttribute("onclick").trim())
-          );
-          if (!button) return;
-          const functionName = button.getAttribute("onclick").trim().match(/^(\w+)/)[1];
+        document.querySelectorAll(".calculator[data-calculate]").forEach((calculator) => {
+          const functionName = calculator.dataset.calculate;
           let timer = null;
+
+          // Startverdiene til resultatfeltene, så de kan nullstilles når et felt tømmes.
+          const resultElements = Array.from(calculator.querySelectorAll("[id]")).filter(
+            (element) =>
+              element.childElementCount === 0 &&
+              !element.matches("input, select, textarea, button, option")
+          );
+          const initialText = new Map(resultElements.map((element) => [element, element.textContent]));
+
+          const fields = Array.from(calculator.querySelectorAll(".field"));
+          const message = document.createElement("p");
+          message.className = "live-message";
+          message.setAttribute("role", "status");
+          message.hidden = true;
+          const fieldGroup = fields.length ? fields[fields.length - 1].parentElement : null;
+          (fieldGroup || calculator.querySelector("h2"))?.after(message);
+
+          const showMessage = (text) => {
+            message.textContent = text || "";
+            message.hidden = !text;
+            calculator.classList.toggle("live-invalid", Boolean(text));
+          };
+          const resetResults = () => {
+            initialText.forEach((text, element) => {
+              if (!element.isConnected || element.textContent === text) return;
+              if (text === "") element.replaceChildren();
+              else element.textContent = text;
+            });
+          };
 
           const isOptional = (input) =>
             input.id === "holidayMonthly" || /valgfri/i.test(input.closest(".field")?.textContent || "");
@@ -4187,20 +4214,30 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
             );
 
           const run = () => {
-            if (typeof window[functionName] !== "function" || hasMissingInput()) return;
+            if (typeof window[functionName] !== "function") return;
+            if (hasMissingInput()) {
+              showMessage("");
+              resetResults();
+              return;
+            }
             const originalAlert = window.alert;
-            window.alert = () => {};
+            let alertText = "";
+            window.alert = (text) => {
+              alertText = String(text || "");
+            };
             try {
               window[functionName]();
             } catch (error) {
-              // Ufullstendige felt skal ikke gi feil mens man skriver.
+              alertText = alertText || "Sjekk tallene du har skrevet inn.";
             } finally {
               window.alert = originalAlert;
             }
+            if (alertText) resetResults();
+            showMessage(alertText);
           };
           const schedule = () => {
             clearTimeout(timer);
-            timer = setTimeout(run, 200);
+            timer = setTimeout(run, 250);
           };
 
           calculator.addEventListener("input", (event) => {
@@ -4210,8 +4247,9 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
             if (event.target.matches("select, input[type='checkbox'], input[type='radio']")) schedule();
           });
           calculator.addEventListener("click", (event) => {
-            const modeButton = event.target.closest("button[onclick^='set']");
-            if (modeButton) schedule();
+            if (event.target.closest("button[onclick^='set']")) schedule();
+            // «Bruk eksempel» fyller inn feltene og regner ut selv.
+            if (event.target.closest(".example-apply")) setTimeout(() => showMessage(""), 0);
           });
           calculator.classList.add("live-calculation");
         });

@@ -156,14 +156,13 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="arbeidsgiverkostnad">
+          <div class="calculator" id="arbeidsgiverkostnad" data-calculate="calculateEmployerCost">
             <h2>Arbeidsgiverkostnad</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årslønn</span><input type="number" id="employerSalary" /></label>
               <label class="field"><span class="field-label">AGA (%)</span><input type="number" id="employerAgaRate" step="0.1" /></label>
               <label class="field"><span class="field-label">OTP (%)</span><input type="number" id="employerOtpRate" step="0.1" /></label>
               <label class="field"><span class="field-label">Andre kostnader (år)</span><input type="number" id="employerOtherCost" /></label>
-              <button onclick="calculateEmployerCost()"><h4>Regn ut</h4></button>
             </div>
             <h3>Arbeidsgiveravgift: <span id="employerAgaAmount">0</span> kr</h3>
             <h3>OTP: <span id="employerOtpAmount">0</span> kr</h3>

@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="sparemål">
+          <div class="calculator" id="sparemål" data-calculate="calculateSavingsGoal">
             <h2>Sparemål</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Sparemål</span><input
@@ -185,9 +185,6 @@
                 min="1"
                 step="1"
               /></label>
-              <button type="button" onclick="calculateSavingsGoal()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Månedlig sparing: <span id="savingsGoalMonthly">0</span> kr</h3>
             <h3>Estimert sluttbeløp: <span id="savingsGoalFinal">0</span> kr</h3>

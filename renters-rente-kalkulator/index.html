@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="renters-rente-kalkulator">
+          <div class="calculator" id="renters-rente-kalkulator" data-calculate="calculateCompoundInterest">
             <h2>Renters rente-kalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startbeløp</span><input
@@ -178,9 +178,6 @@
                 id="compoundFrequency"
                 step="1"
               /></label>
-              <button onclick="calculateCompoundInterest()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Sluttbeløp: <span id="compoundFinalAmount">0</span> kr</h3>
             <h3>Opptjent rente: <span id="compoundInterestEarned">0</span> kr</h3>

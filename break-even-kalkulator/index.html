@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="break-even-kalkulator-dekningspunkt">
+          <div class="calculator" id="break-even-kalkulator-dekningspunkt" data-calculate="calculateBreakEven">
             <h2>Break-even kalkulator (dekningspunkt)</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Faste kostnader</span><input
@@ -171,9 +171,6 @@
                 type="number"
                 id="breakEvenVariableCost"
               /></label>
-              <button onclick="calculateBreakEven()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3 class="break-even-contribution">
               Dekningsbidrag per enhet:

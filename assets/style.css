@@ -2214,3 +2214,19 @@
   white-space: nowrap;
   scroll-snap-align: start;
 }
+
+/* ---------- Melding ved ugyldige tall ---------- */
+.live-message {
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Ugyldige tall: vis bare meldingen, ikke halvferdige resultater. */
+.calculator.live-invalid h3 {
+  display: none;
+}

@@ -156,15 +156,12 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="cagr-kalkulator-årlig-vekstrate">
+          <div class="calculator" id="cagr-kalkulator-årlig-vekstrate" data-calculate="calculateCagr">
             <h2>CAGR kalkulator (årlig vekstrate)</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startverdi</span><input type="number" id="cagrStart" /></label>
               <label class="field"><span class="field-label">Sluttverdi</span><input type="number" id="cagrEnd" /></label>
               <label class="field"><span class="field-label">Antall år</span><input type="number" id="cagrYears" step="0.1" /></label>
-              <button onclick="calculateCagr()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>CAGR: <span id="cagrResult">0</span>%</h3>
             <h3>Utregning: <span id="cagrCalculation"></span></h3>

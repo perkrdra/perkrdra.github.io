@@ -157,14 +157,11 @@
       <div class="item1 page-calculator">
         <div class="item">
           <!-- Percentage Decrease Calculator -->
-          <div class="calculator" id="prosentnedgang-fra-verdi-a-til-verdi-b">
+          <div class="calculator" id="prosentnedgang-fra-verdi-a-til-verdi-b" data-calculate="calculatePercentageDecrease">
             <h2>Prosentnedgang fra verdi A til verdi B</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Verdi A (fra)</span><input type="number" id="decreaseInitialValue" /></label>
               <label class="field"><span class="field-label">Verdi B (til)</span><input type="number" id="decreaseFinalValue" /></label>
-              <button onclick="calculatePercentageDecrease()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Prosentendring: <span id="percentageDecreaseResult"></span>%</h3>
             <h3>Utregning: <span id="decreaseCalculationDetails"></span></h3>

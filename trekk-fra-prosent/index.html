@@ -156,7 +156,7 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="trekk-fra-prosent-på-et-beløp">
+          <div class="calculator" id="trekk-fra-prosent-på-et-beløp" data-calculate="calculateSubtractPercent">
             <h2>Trekk fra prosent på et beløp</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Beløp</span><input
@@ -167,9 +167,6 @@
                 type="number"
                 id="subtractPercentRate"
               /></label>
-              <button onclick="calculateSubtractPercent()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Nytt beløp: <span id="subtractPercentResult">0</span> kr</h3>
             <h3>Trekk i kroner: <span id="subtractPercentChange">0</span> kr</h3>

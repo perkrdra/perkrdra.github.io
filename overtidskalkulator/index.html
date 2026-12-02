@@ -156,14 +156,13 @@
     <main class="container page-main">
       <div class="item1 page-calculator">
         <div class="item">
-          <div class="calculator" id="overtidskalkulator">
+          <div class="calculator" id="overtidskalkulator" data-calculate="calculateOvertime">
             <h2>Overtidskalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Månedslønn</span><input type="number" id="overtimeMonthlySalary" /></label>
               <label class="field"><span class="field-label">Timer per uke</span><input type="number" id="overtimeWeeklyHours" step="0.1" /></label>
               <label class="field"><span class="field-label">Overtidstimer</span><input type="number" id="overtimeHours" step="0.1" /></label>
               <label class="field"><span class="field-label">Overtidstillegg (%)</span><input type="number" id="overtimeRate" step="0.1" /></label>
-              <button onclick="calculateOvertime()"><h4>Regn ut</h4></button>
             </div>
             <h3>Timelønn: <span id="overtimeHourly">0</span> kr</h3>
             <h3>Overtidssats: <span id="overtimeHourlyWithRate">0</span> kr</h3>

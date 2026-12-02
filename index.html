@@ -239,7 +239,7 @@
     <div class="container main-calculators">
       <div class="item1">
         <div class="item">
-          <div class="calculator" id="legg-til-prosent-på-et-beløp">
+          <div class="calculator" id="legg-til-prosent-på-et-beløp" data-calculate="calculateAddPercent">
             <h2>Legg til prosent på et beløp</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Beløp</span><input
@@ -250,9 +250,6 @@
                 type="number"
                 id="addPercentRate"
               /></label>
-              <button onclick="calculateAddPercent()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Nytt beløp: <span id="addPercentResult">0</span> kr</h3>
             <h3>Økning i kroner: <span id="addPercentChange">0</span> kr</h3>
@@ -283,7 +280,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="trekk-fra-prosent-på-et-beløp">
+          <div class="calculator" id="trekk-fra-prosent-på-et-beløp" data-calculate="calculateSubtractPercent">
             <h2>Trekk fra prosent på et beløp</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Beløp</span><input
@@ -294,9 +291,6 @@
                 type="number"
                 id="subtractPercentRate"
               /></label>
-              <button onclick="calculateSubtractPercent()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Nytt beløp: <span id="subtractPercentResult">0</span> kr</h3>
             <h3>Trekk i kroner: <span id="subtractPercentChange">0</span> kr</h3>
@@ -321,7 +315,7 @@
 
         <div class="item">
           <!-- Percentage Increase Calculator -->
-          <div class="calculator" id="prosentøkning-fra-verdi-a-til-verdi-b">
+          <div class="calculator" id="prosentøkning-fra-verdi-a-til-verdi-b" data-calculate="calculatePercentageIncrease">
             <h2>Prosentøkning fra verdi A til verdi B</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Verdi A (fra)</span><input
@@ -332,9 +326,6 @@
                 type="number"
                 id="increaseFinalValue"
               /></label>
-              <button onclick="calculatePercentageIncrease()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Prosentendring: <span id="percentageIncreaseResult"></span>%</h3>
             <h3>Utregning: <span id="increaseCalculationDetails"></span></h3>
@@ -358,14 +349,11 @@
 
         <div class="item">
           <!-- Percentage Decrease Calculator -->
-          <div class="calculator" id="prosentnedgang-fra-verdi-a-til-verdi-b">
+          <div class="calculator" id="prosentnedgang-fra-verdi-a-til-verdi-b" data-calculate="calculatePercentageDecrease">
             <h2>Prosentnedgang fra verdi A til verdi B</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Verdi A (fra)</span><input type="number" id="decreaseInitialValue" /></label>
               <label class="field"><span class="field-label">Verdi B (til)</span><input type="number" id="decreaseFinalValue" /></label>
-              <button onclick="calculatePercentageDecrease()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Prosentendring: <span id="percentageDecreaseResult"></span>%</h3>
             <h3>Utregning: <span id="decreaseCalculationDetails"></span></h3>
@@ -388,7 +376,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall">
+          <div class="calculator" id="hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall" data-calculate="calculateRecoveryAfterDrop">
             <h2>Hvor mye må verdien stige for å hente inn et fall?</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Nedgang i prosent</span><input
@@ -396,9 +384,6 @@
                 id="recoveryDropPercent"
                 step="0.1"
               /></label>
-              <button onclick="calculateRecoveryAfterDrop()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Må opp igjen med: <span id="recoveryPercentResult">0</span>%
@@ -426,7 +411,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="finn-total-fra-prosent-omvendt-prosent">
+          <div class="calculator" id="finn-total-fra-prosent-omvendt-prosent" data-calculate="calculateReversePercent">
             <h2>Finn total fra prosent (omvendt prosent)</h2>
 
             <div class="tax-calculation-type">
@@ -456,9 +441,6 @@
                 id="reversePercent"
                 step="0.1"
               /></label>
-              <button onclick="calculateReversePercent()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
 
             <h3>Total før prosent: <span id="reverseOriginalValue">0</span> kr</h3>
@@ -485,7 +467,7 @@
 
         <div class="item">
           <!-- Finn prosent av tallet -->
-          <div class="calculator" id="finn-prosentandel-av-totalen">
+          <div class="calculator" id="finn-prosentandel-av-totalen" data-calculate="calculatePercentageOfTotal">
             <h2>Finn prosentandel av totalen</h2>
             <!-- Wrapping div for alignment -->
             <div class="input-group">
@@ -495,9 +477,6 @@
                 id="partValue"
               /></label>
               <label class="field"><span class="field-label">Totalverdi</span><input type="number" id="totalValue" /></label>
-              <button onclick="calculatePercentageOfTotal()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <div class="output-container">
               <h3>
@@ -527,7 +506,7 @@
       <div class="item3">
         <div class="item">
           <!-- Regne rabatt -->
-          <div class="calculator" id="hvordan-regne-ut-rabatt">
+          <div class="calculator" id="hvordan-regne-ut-rabatt" data-calculate="calculateDiscount">
             <h2>Hvordan regne ut rabatt</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Pris før rabatt</span><input
@@ -540,7 +519,6 @@
                 id="discountPercentage"
               /></label>
 
-              <button onclick="calculateDiscount()"><h4>Regn ut</h4></button>
             </div>
             <h3>Ny pris: <span id="discountedPrice"></span></h3>
             <h3>Penger spart: <span id="amountSaved"></span></h3>
@@ -566,7 +544,7 @@
         <!-- Finne delen av tallet -->
 
         <div class="item">
-          <div class="calculator" id="finn-delen-av-tallet">
+          <div class="calculator" id="finn-delen-av-tallet" data-calculate="calculatePercentageOfNumber">
             <div class="input-container">
               <h2>Finn delen av tallet</h2>
               <div class="input-group">
@@ -580,9 +558,6 @@
                   id="percentageValue"
                 /></label>
 
-                <button onclick="calculatePercentageOfNumber()">
-                  <h4>Regn ut</h4>
-                </button>
               </div>
               <p id="error" style="color: red"></p>
               <h3>Svar: <span id="percentageResult"></span></h3>
@@ -609,7 +584,7 @@
         <!-- Finn prosentpoeng endring -->
 
         <div class="item">
-          <div class="calculator" id="prosentpoeng-endring">
+          <div class="calculator" id="prosentpoeng-endring" data-calculate="calculatePercentagePointChange">
             <h2>Prosentpoeng endring</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Fra prosent</span><input
@@ -622,9 +597,6 @@
                 id="finalPercentage"
                 step="0.1"
               /></label>
-              <button onclick="calculatePercentagePointChange()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Prosentpoeng endring: <span id="percentagePointResult">0</span>
@@ -725,7 +697,7 @@
 
         <!-- Prosent av prosent kalkulator -->
         <div class="item">
-          <div class="calculator" id="prosent-av-prosent">
+          <div class="calculator" id="prosent-av-prosent" data-calculate="calculatePercentOfPercent">
             <h2>Prosent av prosent</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Første prosent</span><input
@@ -738,9 +710,6 @@
                 id="percentOfPercent"
                 step="0.1"
               /></label>
-              <button onclick="calculatePercentOfPercent()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Resultat: <span id="percentOfPercentResult">0</span>%
@@ -766,7 +735,7 @@
 
         <!-- Prosent til desimal og brøk -->
         <div class="item">
-          <div class="calculator" id="prosent-til-desimal-og-brøk">
+          <div class="calculator" id="prosent-til-desimal-og-brøk" data-calculate="calculatePercentToDecimalFraction">
             <h2>Prosent til desimal og brøk</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Prosent</span><input
@@ -774,9 +743,6 @@
                 id="percentInput"
                 step="0.1"
               /></label>
-              <button onclick="calculatePercentToDecimalFraction()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Desimal: <span id="percentDecimalResult">0</span></h3>
             <h3>Brøk: <span id="percentFractionResult">0/1</span></h3>
@@ -802,7 +768,7 @@
         <!-- Påslag- og marginkalkulator -->
 
         <div class="item">
-          <div class="calculator" id="påslag-og-marginkalkulator">
+          <div class="calculator" id="påslag-og-marginkalkulator" data-calculate="calculatePrice">
             <h2>Påslag- og marginkalkulator</h2>
 
             <!-- Cost input section -->
@@ -838,9 +804,6 @@
                 type="number"
                 id="percentageInput"
               /></label>
-              <button onclick="calculatePrice()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
 
             <!-- Results display -->
@@ -872,7 +835,7 @@
         <!-- MVA-kalkulator -->
 
         <div class="item">
-          <div class="calculator" id="mva-kalkulator">
+          <div class="calculator" id="mva-kalkulator" data-calculate="calculateTax">
             <h2>MVA-kalkulator</h2>
 
             <!-- Amount input section -->
@@ -916,9 +879,6 @@
               </button>
             </div>
 
-            <button onclick="calculateTax()" class="calculate-button">
-              <h4>Regn ut</h4>
-            </button>
 
             <!-- Results display -->
             <div class="tax-results">
@@ -947,7 +907,7 @@
 
         <!-- Feriepengekalkulator -->
         <div class="item">
-          <div class="calculator" id="feriepengekalkulator">
+          <div class="calculator" id="feriepengekalkulator" data-calculate="calculateHolidayPay">
             <h2>Feriepengekalkulator</h2>
 
             <div class="holiday-group">
@@ -976,7 +936,6 @@
                 id="holidayMonthly"
                 class="holiday-input"
               /></label>
-              <button onclick="calculateHolidayPay()"><h4>Regn ut</h4></button>
             </div>
 
             <div class="inline-check" style="margin-top: 8px;">
@@ -1144,7 +1103,7 @@
 </div>
 
         <div class="item">
-          <div class="calculator" id="renters-rente-kalkulator">
+          <div class="calculator" id="renters-rente-kalkulator" data-calculate="calculateCompoundInterest">
             <h2>Renters rente-kalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startbeløp</span><input
@@ -1166,9 +1125,6 @@
                 id="compoundFrequency"
                 step="1"
               /></label>
-              <button onclick="calculateCompoundInterest()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Sluttbeløp: <span id="compoundFinalAmount">0</span> kr</h3>
             <h3>Opptjent rente: <span id="compoundInterestEarned">0</span> kr</h3>
@@ -1192,7 +1148,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="månedssparing">
+          <div class="calculator" id="månedssparing" data-calculate="calculateMonthlySavings">
             <h2>Månedssparing</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startbeløp</span><input
@@ -1221,9 +1177,6 @@
                 min="1"
                 step="1"
               /></label>
-              <button type="button" onclick="calculateMonthlySavings()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Sluttbeløp: <span id="monthlySavingsFinal">0</span> kr</h3>
             <h3>Totalt innskudd: <span id="monthlySavingsDeposits">0</span> kr</h3>
@@ -1244,7 +1197,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="sparemål">
+          <div class="calculator" id="sparemål" data-calculate="calculateSavingsGoal">
             <h2>Sparemål</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Sparemål</span><input
@@ -1273,9 +1226,6 @@
                 min="1"
                 step="1"
               /></label>
-              <button type="button" onclick="calculateSavingsGoal()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Månedlig sparing: <span id="savingsGoalMonthly">0</span> kr</h3>
             <h3>Estimert sluttbeløp: <span id="savingsGoalFinal">0</span> kr</h3>
@@ -1297,7 +1247,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="break-even-kalkulator-dekningspunkt">
+          <div class="calculator" id="break-even-kalkulator-dekningspunkt" data-calculate="calculateBreakEven">
             <h2>Break-even kalkulator (dekningspunkt)</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Faste kostnader</span><input
@@ -1312,9 +1262,6 @@
                 type="number"
                 id="breakEvenVariableCost"
               /></label>
-              <button onclick="calculateBreakEven()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3 class="break-even-contribution">
               Dekningsbidrag per enhet:
@@ -1349,7 +1296,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="lønnsøkning-i-kroner-og-prosent">
+          <div class="calculator" id="lønnsøkning-i-kroner-og-prosent" data-calculate="calculateSalaryIncrease">
             <h2>Lønnsøkning i kroner og prosent</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Gammel lønn</span><input
@@ -1360,9 +1307,6 @@
                 type="number"
                 id="salaryNew"
               /></label>
-              <button onclick="calculateSalaryIncrease()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>
               Økning i kroner:
@@ -1392,14 +1336,11 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="avkastning-kalkulator">
+          <div class="calculator" id="avkastning-kalkulator" data-calculate="calculateReturn">
             <h2>Avkastning kalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startverdi</span><input type="number" id="returnStart" /></label>
               <label class="field"><span class="field-label">Sluttverdi</span><input type="number" id="returnEnd" /></label>
-              <button onclick="calculateReturn()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Avkastning i kroner: <span id="returnKrResult">0</span> kr</h3>
             <h3>Avkastning i prosent: <span id="returnPercentResult">0</span>%</h3>
@@ -1423,15 +1364,12 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="cagr-kalkulator-årlig-vekstrate">
+          <div class="calculator" id="cagr-kalkulator-årlig-vekstrate" data-calculate="calculateCagr">
             <h2>CAGR kalkulator (årlig vekstrate)</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Startverdi</span><input type="number" id="cagrStart" /></label>
               <label class="field"><span class="field-label">Sluttverdi</span><input type="number" id="cagrEnd" /></label>
               <label class="field"><span class="field-label">Antall år</span><input type="number" id="cagrYears" step="0.1" /></label>
-              <button onclick="calculateCagr()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>CAGR: <span id="cagrResult">0</span>%</h3>
             <h3>Utregning: <span id="cagrCalculation"></span></h3>
@@ -1454,7 +1392,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="effektiv-rente-kalkulator">
+          <div class="calculator" id="effektiv-rente-kalkulator" data-calculate="calculateEffectiveRateCalculator">
             <h2>Effektiv rente kalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Nominell rente (%)</span><input
@@ -1467,9 +1405,6 @@
                 id="effectivePeriods"
                 step="1"
               /></label>
-              <button onclick="calculateEffectiveRateCalculator()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Effektiv rente: <span id="effectiveRateResultCalc">0</span>%</h3>
             <h3>Utregning: <span id="effectiveRateCalculation"></span></h3>
@@ -1492,7 +1427,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="inflasjonskalkulator">
+          <div class="calculator" id="inflasjonskalkulator" data-calculate="calculateInflation">
             <h2>Inflasjonskalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Beløp i dag</span><input type="number" id="inflationAmount" /></label>
@@ -1502,9 +1437,6 @@
                 step="0.01"
               /></label>
               <label class="field"><span class="field-label">Antall år</span><input type="number" id="inflationYears" step="0.1" /></label>
-              <button onclick="calculateInflation()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Prisjustert beløp: <span id="inflationFutureValue">0</span> kr</h3>
             <h3>Kjøpekraft i dag: <span id="inflationPresentValue">0</span> kr</h3>
@@ -1528,15 +1460,12 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="prisjustering-kpi">
+          <div class="calculator" id="prisjustering-kpi" data-calculate="calculateKpiAdjustment">
             <h2>Prisjustering KPI</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Opprinnelig pris</span><input type="number" id="kpiPrice" /></label>
               <label class="field"><span class="field-label">KPI gammel</span><input type="number" id="kpiOld" step="0.1" /></label>
               <label class="field"><span class="field-label">KPI ny</span><input type="number" id="kpiNew" step="0.1" /></label>
-              <button onclick="calculateKpiAdjustment()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Justert pris: <span id="kpiAdjustedPrice">0</span> kr</h3>
             <h3>Endring i prosent: <span id="kpiPercentChange">0</span>%</h3>
@@ -1560,7 +1489,7 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="årslønn-til-månedslønn-og-timeslønn">
+          <div class="calculator" id="årslønn-til-månedslønn-og-timeslønn" data-calculate="calculateSalaryBreakdown">
             <h2>Årslønn til månedslønn og timeslønn</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årslønn</span><input
@@ -1572,9 +1501,6 @@
                 id="salaryWeeklyHours"
                 step="0.1"
               /></label>
-              <button onclick="calculateSalaryBreakdown()">
-                <h4>Regn ut</h4>
-              </button>
             </div>
             <h3>Månedslønn: <span id="salaryMonthlyResult">0</span> kr</h3>
             <h3>Timeslønn: <span id="salaryHourlyResult">0</span> kr</h3>
@@ -1598,12 +1524,11 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="brutto-til-netto">
+          <div class="calculator" id="brutto-til-netto" data-calculate="calculateGrossToNet">
             <h2>Brutto til netto</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Bruttolønn</span><input type="number" id="grossToNetGross" /></label>
               <label class="field"><span class="field-label">Skatt (%)</span><input type="number" id="grossToNetRate" step="0.1" /></label>
-              <button onclick="calculateGrossToNet()"><h4>Regn ut</h4></button>
             </div>
             <h3>Skatt: <span id="grossToNetTax">0</span> kr</h3>
             <h3>Nettolønn: <span id="grossToNetNet">0</span> kr</h3>
@@ -1621,13 +1546,12 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="skattekalkulator-forenklet">
+          <div class="calculator" id="skattekalkulator-forenklet" data-calculate="calculateTaxEstimate">
             <h2>Skattekalkulator (forenklet)</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årsinntekt</span><input type="number" id="taxEstimateIncome" /></label>
               <label class="field"><span class="field-label">Fradrag</span><input type="number" id="taxEstimateDeduction" /></label>
               <label class="field"><span class="field-label">Skattesats (%)</span><input type="number" id="taxEstimateRate" step="0.1" /></label>
-              <button onclick="calculateTaxEstimate()"><h4>Regn ut</h4></button>
             </div>
             <h3>Skattegrunnlag: <span id="taxEstimateBase">0</span> kr</h3>
             <h3>Estimert skatt per år: <span id="taxEstimateTax">0</span> kr</h3>
@@ -1646,14 +1570,13 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="overtidskalkulator">
+          <div class="calculator" id="overtidskalkulator" data-calculate="calculateOvertime">
             <h2>Overtidskalkulator</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Månedslønn</span><input type="number" id="overtimeMonthlySalary" /></label>
               <label class="field"><span class="field-label">Timer per uke</span><input type="number" id="overtimeWeeklyHours" step="0.1" /></label>
               <label class="field"><span class="field-label">Overtidstimer</span><input type="number" id="overtimeHours" step="0.1" /></label>
               <label class="field"><span class="field-label">Overtidstillegg (%)</span><input type="number" id="overtimeRate" step="0.1" /></label>
-              <button onclick="calculateOvertime()"><h4>Regn ut</h4></button>
             </div>
             <h3>Timelønn: <span id="overtimeHourly">0</span> kr</h3>
             <h3>Overtidssats: <span id="overtimeHourlyWithRate">0</span> kr</h3>
@@ -1672,14 +1595,13 @@
         </div>
 
         <div class="item">
-          <div class="calculator" id="arbeidsgiverkostnad">
+          <div class="calculator" id="arbeidsgiverkostnad" data-calculate="calculateEmployerCost">
             <h2>Arbeidsgiverkostnad</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årslønn</span><input type="number" id="employerSalary" /></label>
               <label class="field"><span class="field-label">AGA (%)</span><input type="number" id="employerAgaRate" step="0.1" /></label>
               <label class="field"><span class="field-label">OTP (%)</span><input type="number" id="employerOtpRate" step="0.1" /></label>
               <label class="field"><span class="field-label">Andre kostnader (år)</span><input type="number" id="employerOtherCost" /></label>
-              <button onclick="calculateEmployerCost()"><h4>Regn ut</h4></button>
             </div>
             <h3>Arbeidsgiveravgift: <span id="employerAgaAmount">0</span> kr</h3>
             <h3>OTP: <span id="employerOtpAmount">0</span> kr</h3>
