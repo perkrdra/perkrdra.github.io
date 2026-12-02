@@ -95,8 +95,10 @@ def replace_between(text: str, start: str, end: str, content: str) -> str:
 
 def extract_balanced_div(text: str, start: int) -> str:
     """Returnerer hele <div ...>...</div> som starter på `start`."""
+    # HTML-kommentarer telles ikke (en utkommentert <div> skal ikke påvirke balansen).
+    masked = re.sub(r"<!--.*?-->", lambda m: " " * len(m.group(0)), text, flags=re.S)
     depth = 0
-    for match in re.finditer(r"<div\b|</div>", text[start:]):
+    for match in re.finditer(r"<div\b|</div>", masked[start:]):
         depth += 1 if match.group(0) == "<div" else -1
         if depth == 0:
             return text[start : start + match.end()]
