@@ -382,6 +382,13 @@
             button.classList.toggle("active", active);
             button.setAttribute("aria-pressed", String(active));
           });
+          // Kategoriknappene ligger i en karusell: vis den aktive knappen.
+          const activeButton = buttons.find((button) => button.dataset.hub === key);
+          const carousel = activeButton?.parentElement;
+          if (carousel && carousel.scrollWidth > carousel.clientWidth) {
+            const offset = activeButton.getBoundingClientRect().left - carousel.getBoundingClientRect().left;
+            carousel.scrollTo({ left: carousel.scrollLeft + offset - 4, behavior: "smooth" });
+          }
           activeHubKey = key;
           document.dispatchEvent(new CustomEvent("hubFilterChanged"));
         };
