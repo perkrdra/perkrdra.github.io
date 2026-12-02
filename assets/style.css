@@ -2842,3 +2842,100 @@ details.example > summary {
     --qc-medium: 18px;
   }
 }
+
+/* ==========================================================
+   Ryddig rutenett: toppen flukter med kalkulatorkortene.
+   Logo i venstre kant, kategoriene like brede som
+   hurtigkalkulatoren i midten, søket i høyre kant.
+   ========================================================== */
+.search-replace {
+  --center-width: 760px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 8px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1400px) {
+  .search-replace {
+    max-width: 1600px;
+  }
+}
+
+.search-replace .search-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, var(--center-width)) 1fr;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.search-replace .corner-logo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.search-replace .search-row .hub-menu,
+.search-replace .search-row .nav-search {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+}
+
+.search-replace .search-row .hub-menu {
+  padding: 4px 0 14px;
+}
+
+.search-replace .search-toggle {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* Midtspalten: hurtigkalkulatoren og guiden har samme bredde som kategoriene */
+.quick-calc,
+.guide {
+  width: calc(90% - 40px);
+  max-width: var(--center-width, 760px);
+}
+
+/* Oversikten nederst flukter med kortene */
+.calculator-index {
+  width: calc(90% - 40px);
+  max-width: 1160px;
+}
+
+@media (min-width: 1400px) {
+  .calculator-index {
+    max-width: 1560px;
+  }
+}
+
+/* Kalkulatorsidene: toppen er like bred som kortet */
+body[data-page-calculator] .search-replace {
+  max-width: 800px;
+}
+
+@media (max-width: 600px) {
+  .search-replace,
+  body[data-page-calculator] .search-replace {
+    width: 90%;
+    max-width: none;
+    padding: 0;
+    margin: 0 auto 8px;
+  }
+
+  .search-replace .search-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .quick-calc,
+  .guide,
+  .calculator-index {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
