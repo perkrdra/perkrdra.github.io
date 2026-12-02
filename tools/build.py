@@ -31,7 +31,7 @@ OG_IMAGE = f"{SITE_URL}/assets/og-image.png"
 
 HOME_TITLE = "Prosentregning – prosentkalkulator for prosent, MVA og rabatt"
 HOME_DESCRIPTION = (
-    "Gratis prosentkalkulator: regn ut prosent av et tall, MVA, rabatt, prosentøkning, "
+    "Prosentkalkulator: regn ut prosent av et tall, MVA, rabatt, prosentøkning, "
     "lønn, skatt, renter og sparing. Svaret kommer mens du skriver."
 )
 
@@ -75,7 +75,7 @@ def head_block(title: str, description: str, url: str, structured: list[dict]) -
         f'    <meta property="og:image" content="{OG_IMAGE}" />',
         '    <meta property="og:image:width" content="1200" />',
         '    <meta property="og:image:height" content="630" />',
-        '    <meta property="og:image:alt" content="Prosentregning.no – gratis prosentkalkulatorer" />',
+        '    <meta property="og:image:alt" content="Prosentregning.no – prosentkalkulatorer" />',
         '    <meta name="twitter:card" content="summary_large_image" />',
         f'    <meta name="twitter:title" content="{esc(title)}" />',
         f'    <meta name="twitter:description" content="{esc(description)}" />',
