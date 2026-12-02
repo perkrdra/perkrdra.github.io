@@ -152,7 +152,7 @@
         <div class="search-brand">
           <a href="#top" class="corner-logo" aria-label="Til toppen">P</a>
           <div class="search-brand-copy">
-            <h1 class="site-title" id="calculatorSearchHeading">Prosentkalkulator – regn ut prosent raskt</h1>
+            <h1 class="site-title" id="calculatorSearchHeading">Prosentregning</h1>
           </div>
         </div>
         <div class="search-controls">
@@ -219,16 +219,19 @@
 
     <section class="quick-calc" aria-labelledby="quickCalcHeading">
       <h2 id="quickCalcHeading">Hurtigregning</h2>
-      <p class="quick-calc-intro">Skriv inn prosent og tall.</p>
-      <div class="quick-calc-row">
-        <label class="field"><span class="field-label">Prosent</span><input type="number" id="quickPercent" /></label>
-        <span class="quick-calc-of" aria-hidden="true">% av</span>
-        <label class="field"><span class="field-label">Tall eller beløp</span><input type="number" id="quickBase" /></label>
+      <p class="quick-calc-sentence">
+        <span>Hva er</span>
+        <span class="quick-input quick-input-percent"><input type="number" id="quickPercent" value="25" aria-label="Prosent" /><span class="quick-input-suffix" aria-hidden="true">%</span></span>
+        <span>av</span>
+        <span class="quick-input quick-input-base"><input type="number" id="quickBase" value="1200" aria-label="Tall eller beløp" /></span><span>?</span>
+      </p>
+      <div class="quick-calc-answer" aria-live="polite">
+        <span class="quick-calc-answer-label" id="quickPartLabel">25 % av 1 200 er</span>
+        <strong class="quick-calc-answer-value" id="quickPart">300</strong>
       </div>
       <dl class="quick-calc-results" aria-live="polite">
-        <div><dt id="quickPartLabel">X % av tallet</dt><dd id="quickPart">–</dd></div>
-        <div><dt id="quickPlusLabel">Tallet + X %</dt><dd id="quickPlus">–</dd></div>
-        <div><dt id="quickMinusLabel">Tallet − X %</dt><dd id="quickMinus">–</dd></div>
+        <div><dt id="quickPlusLabel">1 200 pluss 25 %</dt><dd id="quickPlus">1 500</dd></div>
+        <div><dt id="quickMinusLabel">1 200 minus 25 %</dt><dd id="quickMinus">900</dd></div>
       </dl>
     </section>
 

@@ -243,9 +243,10 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
 
     header = slice_between(source, '    <div class="search-replace">', '    <section class="quick-calc"')
     header = header.replace('<a href="#top" class="corner-logo" aria-label="Til toppen">', '<a href="/" class="corner-logo" aria-label="Til forsiden">')
+    # Navnet øverst lenker til forsiden; kortets tittel blir sidens h1.
     header = re.sub(
-        r'(<h1 class="site-title" id="calculatorSearchHeading">)[^<]*(</h1>)',
-        lambda m: m.group(1) + esc(page["h1"]) + m.group(2),
+        r'<h1 class="site-title" id="calculatorSearchHeading">([^<]*)</h1>',
+        lambda m: f'<a class="site-title" id="calculatorSearchHeading" href="/">{m.group(1)}</a>',
         header,
     )
 
@@ -256,6 +257,13 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
     header = re.sub(r'<a href="#([^"]+)"', rewrite_link, header)
 
     item = extract_calculator_item(source, page["id"])
+    item = re.sub(
+        r"<h2(?:\s[^>]*)?>.*?</h2>",
+        lambda m: f'<h1 class="calculator-title">{esc(page["h1"])}</h1>',
+        item,
+        count=1,
+        flags=re.S,
+    )
 
     text_parts = [f"          <p>{esc(p)}</p>" for p in page.get("intro", [])]
     if page.get("formula"):

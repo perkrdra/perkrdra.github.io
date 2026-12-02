@@ -4191,7 +4191,7 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           message.setAttribute("role", "status");
           message.hidden = true;
           const fieldGroup = fields.length ? fields[fields.length - 1].parentElement : null;
-          (fieldGroup || calculator.querySelector("h2"))?.after(message);
+          (fieldGroup || calculator.querySelector("h2, h1"))?.after(message);
 
           const showMessage = (text) => {
             message.textContent = text || "";
@@ -4258,6 +4258,7 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
       document.addEventListener("DOMContentLoaded", initLiveCalculation);
 
       /* ---------- Hurtigregning ---------- */
+      // «Hva er [p] % av [tall]?» – svaret og pluss/minus oppdateres mens man skriver.
       function initQuickCalculator() {
         const percentInput = document.getElementById("quickPercent");
         const baseInput = document.getElementById("quickBase");
@@ -4270,11 +4271,11 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
         const update = () => {
           const percent = parseFloat(percentInput.value);
           const base = parseFloat(baseInput.value);
-          const p = isNaN(percent) ? "X" : format(percent);
+          const p = isNaN(percent) ? "…" : format(percent);
           const b = isNaN(base) ? "tallet" : format(base);
-          set("quickPartLabel", `${p} % av ${b}`);
-          set("quickPlusLabel", `${b} + ${p} %`);
-          set("quickMinusLabel", `${b} − ${p} %`);
+          set("quickPartLabel", `${p} % av ${b} er`);
+          set("quickPlusLabel", `${b} pluss ${p} %`);
+          set("quickMinusLabel", `${b} minus ${p} %`);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));
             return;
@@ -4284,8 +4285,11 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           set("quickPlus", format(base + part));
           set("quickMinus", format(base - part));
         };
-        percentInput.addEventListener("input", update);
-        baseInput.addEventListener("input", update);
+        [percentInput, baseInput].forEach((input) => {
+          input.addEventListener("input", update);
+          // Eksempeltallene markeres, så det man skriver erstatter dem.
+          input.addEventListener("focus", () => setTimeout(() => input.select(), 0));
+        });
         update();
       }
 
