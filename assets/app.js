@@ -4273,7 +4273,6 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           const base = parseFloat(baseInput.value);
           const p = isNaN(percent) ? "…" : format(percent);
           const b = isNaN(base) ? "tallet" : format(base);
-          set("quickPartLabel", `${p} % av ${b} er`);
           set("quickPlusLabel", `${b} pluss ${p} %`);
           set("quickMinusLabel", `${b} minus ${p} %`);
           if (isNaN(percent) || isNaN(base)) {
@@ -4288,7 +4287,10 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
         [percentInput, baseInput].forEach((input) => {
           input.addEventListener("input", update);
           // Eksempeltallene markeres, så det man skriver erstatter dem.
-          input.addEventListener("focus", () => setTimeout(() => input.select(), 0));
+          input.addEventListener("focus", () => {
+            input.select();
+            setTimeout(() => input.select(), 0);
+          });
         });
         update();
       }

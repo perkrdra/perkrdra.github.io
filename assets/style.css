@@ -79,7 +79,7 @@
               }
 
               p {
-                font-family: "Russo One", sans-serif;
+                font-family: "Roboto", sans-serif;
                 font-size: 20px;
                 line-height: 24px;
                 opacity: 100%;
@@ -1948,34 +1948,25 @@
   width: 170px;
 }
 
-.quick-calc-answer {
-  display: flex;
-  flex-wrap: wrap;
+.quick-calc-equals {
+  display: inline-flex;
   align-items: baseline;
-  gap: 4px 12px;
-  margin-top: 20px;
-  padding: 16px 20px;
-  border-radius: 16px;
-  background: #ffe88b;
-  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.13);
-}
-
-.quick-calc-answer-label {
-  font-size: 17px;
+  gap: 10px;
+  white-space: nowrap;
 }
 
 .quick-calc-answer-value {
-  font-size: 34px;
+  font-family: "Roboto", sans-serif;
+  font-size: 30px;
   font-weight: 500;
   line-height: 1.1;
-  overflow-wrap: anywhere;
 }
 
 .quick-calc-results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 18px;
 }
 
 .quick-calc-results > div {
@@ -2038,7 +2029,7 @@
   }
 
   .quick-calc-answer-value {
-    font-size: 30px;
+    font-size: 26px;
   }
 
   .quick-calc-results {
