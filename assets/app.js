@@ -840,7 +840,7 @@
         document.getElementById("recoveryPercentResult").textContent =
           recoveryPercent.toFixed(2);
         document.getElementById("recoveryControlResult").textContent =
-          `100 -> ${afterDrop.toFixed(2)} -> ${backToStart.toFixed(2)}`;
+          `100 → ${formatPlain(afterDrop)} → ${formatPlain(backToStart)}`;
         document.getElementById("recoveryCalculationDetails").textContent =
           `(${dropPercent.toFixed(2)} / (100 - ${dropPercent.toFixed(2)})) * 100 = ${recoveryPercent.toFixed(2)}%`;
 
@@ -958,6 +958,10 @@
         );
 
         // Calculate the discount amount
+        if (isNaN(originalPrice) || isNaN(discountPercentage)) {
+          alert("Fyll inn pris og rabatt.");
+          return;
+        }
         const discountAmount = (originalPrice * discountPercentage) / 100;
 
         // Calculate the discounted price
@@ -969,10 +973,10 @@
         // Display the results
         document.getElementById(
           "discountedPrice"
-        ).textContent = `${discountedPrice.toFixed()}`;
+        ).textContent = `${discountedPrice.toFixed(2)}`;
         document.getElementById(
           "amountSaved"
-        ).textContent = `${discountAmount.toFixed()}`;
+        ).textContent = `${discountAmount.toFixed(2)}`;
         document.getElementById("Utregning").textContent = Utregning;
 
         triggerResultFeedback([
@@ -995,7 +999,7 @@
         // Check if inputs are numbers
         if (isNaN(baseNumber) || isNaN(percentageValue)) {
           document.getElementById("error").textContent =
-            "Please enter valid numbers.";
+            "Fyll inn gyldige tall.";
           return;
         }
         document.getElementById("error").textContent = ""; // Clear any previous errors
@@ -1008,7 +1012,7 @@
         const calculationElement = document.getElementById("calculationD");
 
         if (resultElement && calculationElement) {
-          resultElement.textContent = result.toFixed(); // Two decimal places
+          resultElement.textContent = result.toFixed(2);
 
           // Display the calculation details
           calculationElement.innerHTML = `${baseNumber} × ${percentageValue} = ${(
@@ -1054,9 +1058,9 @@
 
         // Update the display
         document.getElementById("percentagePointResult").textContent =
-          percentagePointChange.toFixed(1) + " prosentpoeng";
+          formatPlain(percentagePointChange) + " prosentpoeng";
         document.getElementById("percentageChangeResult").textContent =
-          percentageChange.toFixed(1);
+          initialPercentage !== 0 ? percentageChange.toFixed(2) : "–";
         document.getElementById("pointCalculationDetails").textContent =
           calculationDetails;
 
@@ -1087,7 +1091,7 @@
         const percentageSpans = document.querySelectorAll(".percentage-result");
         values.forEach((value, index) => {
           const percentage = total === 0 ? 0 : (value / total) * 100;
-          percentageSpans[index].textContent = percentage.toFixed(1) + "%";
+          percentageSpans[index].textContent = formatPlain(percentage, 1) + " %";
         });
 
         // Update status message
@@ -1238,8 +1242,8 @@
         document.getElementById("sellingPrice").textContent =
           sellingPrice.toFixed(2);
         document.getElementById("profit").textContent = profit.toFixed(2);
-        document.getElementById("marginResult").textContent = margin.toFixed(1);
-        document.getElementById("markupResult").textContent = markup.toFixed(1);
+        document.getElementById("marginResult").textContent = margin.toFixed(2);
+        document.getElementById("markupResult").textContent = markup.toFixed(2);
         document.getElementById("calculation").textContent = calculation;
 
         triggerResultFeedback([
@@ -1901,10 +1905,11 @@ function calculateBreakEven() {
   }
 
   const unitsRaw = fixedCosts / contribution;
-  const units = Math.ceil(unitsRaw);
+  // Liten margin mot avrundingsfeil i flyttall (f.eks. 625,0000001 skal ikke bli 626)
+  const units = Math.ceil(unitsRaw - 1e-9);
   const revenue = units * price;
 
-  const format = (value) => Math.round(value).toLocaleString('no');
+  const format = (value) => formatMoney(value);
 
   document.getElementById('breakEvenContribution').textContent =
     format(contribution);
@@ -2706,7 +2711,7 @@ function getPedagogicalCalculation(calculatorId) {
         : principal * (monthlyRate * Math.pow(1 + monthlyRate, payments)) / (Math.pow(1 + monthlyRate, payments) - 1);
       return calculation(
         `Lånet fordeles over ${number(payments)} måneder. Månedlig rente er ${number(monthlyRate * 100)} %, og månedsbeløpet blir ${number(payment)} kr.`,
-        `Annuitetsformel: ${number(principal)} × [${number(monthlyRate)} × (1 + ${number(monthlyRate)})^${number(payments)}] / [(1 + ${number(monthlyRate)})^${number(payments)} − 1] = ${number(payment)}.`
+        `Annuitetsformel med månedsrente r = ${number(nominalRate / 100)} / 12: ${number(principal)} × r × (1 + r)^${number(payments)} / ((1 + r)^${number(payments)} − 1) = ${number(payment)}.`
       );
     }
     case 'renters-rente-kalkulator': {
