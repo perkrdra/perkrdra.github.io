@@ -750,50 +750,6 @@
                 margin-bottom: 10px;
               }
 
-              #hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall .input-group,
-              #break-even-kalkulator-dekningspunkt .input-group {
-                align-items: center;
-              }
-
-              #hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall .input-group {
-                margin-bottom: 14px;
-              }
-
-              #break-even-kalkulator-dekningspunkt .input-group {
-                margin-top: 12px;
-              }
-
-              #hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall .input-group button,
-              #break-even-kalkulator-dekningspunkt .input-group button {
-                margin-top: 0;
-                margin-bottom: 0;
-              }
-
-              #break-even-kalkulator-dekningspunkt .input-group input[type="number"],
-              #break-even-kalkulator-dekningspunkt .input-group input.formatted-number {
-                min-width: 130px;
-                max-width: none;
-                flex: 1 1 130px;
-              }
-
-              
-
-              #prosent-til-desimal-og-brøk .input-group {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-              }
-
-              #prosent-til-desimal-og-brøk .input-group input[type="number"],
-              #prosent-til-desimal-og-brøk .input-group input.formatted-number {
-                width: min(420px, 100%);
-                margin-bottom: 0;
-              }
-
-              #prosent-til-desimal-og-brøk .input-group button {
-                margin-top: 0;
-              }
-
               .break-even-contribution {
                 margin-top: 20px;
               }
@@ -1674,16 +1630,6 @@
                   max-width: none;
                 }
 
-                #break-even-kalkulator-dekningspunkt .input-group {
-                  align-items: center;
-                }
-
-                #break-even-kalkulator-dekningspunkt .input-group input[type="number"],
-                #break-even-kalkulator-dekningspunkt .input-group input.formatted-number,
-                #break-even-kalkulator-dekningspunkt .input-group button {
-                  width: min(280px, 100%);
-                }
-
                 input[type="number"],
                 input.formatted-number {
                   width: 100%;
@@ -1933,18 +1879,6 @@
   max-width: none;
   margin: 0;
   flex: none;
-}
-
-#feriepengekalkulator .field,
-#påslag-og-marginkalkulator .field,
-#prosent-til-desimal-og-brøk .field {
-  max-width: none;
-  width: 100%;
-}
-
-#break-even-kalkulator-dekningspunkt .field {
-  min-width: 130px;
-  max-width: none;
 }
 
 @media (max-width: 600px) {
@@ -2229,4 +2163,179 @@
 /* Ugyldige tall: vis bare meldingen, ikke halvferdige resultater. */
 .calculator.live-invalid h3 {
   display: none;
+}
+
+/* ==========================================================
+   Felles layout for kalkulatorkortene
+   Samme luft, feltbredder og skriftstørrelser i alle kort.
+   ========================================================== */
+.calculator {
+  position: relative;
+}
+
+/* Festeknappen ligger oppå hjørnet og tar ikke egen linje */
+.calculator .pin-calculator-button {
+  position: absolute;
+  top: 22px;
+  right: 64px;
+  margin: 0;
+}
+
+.calculator h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Feltene: to like brede kolonner på PC, én kolonne på mobil */
+.calculator .input-group:has(> .field),
+.calculator .tax-input-group,
+.calculator .markup-input-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+  width: 100%;
+  margin: 0 0 14px;
+}
+
+.calculator .field,
+.calculator .input-group .field {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  flex: none;
+}
+
+.calculator .field input,
+.calculator .field select {
+  width: 100%;
+  height: 40px;
+  margin: 0;
+}
+
+#percentageLabel:empty,
+#error:empty {
+  display: none;
+}
+
+/* Luft mellom blokkene (felt, vippeknapper, resultater): 14px + 8px flex-gap */
+.calculator .holiday-group,
+.calculator .calculation-type,
+.calculator .tax-calculation-type,
+.calculator .distribution-controls,
+.calculator .slider-container {
+  margin: 0 0 14px;
+}
+
+.calculator .live-message {
+  margin: 0 0 14px;
+}
+
+/* To feltgrupper rett etter hverandre hører sammen */
+.calculator .holiday-group:has(+ .holiday-group) {
+  margin-bottom: 2px;
+}
+
+.calculator .inline-check {
+  margin: 2px 0 14px;
+}
+
+.calculator .calculation-type button,
+.calculator .tax-calculation-type button {
+  margin: 0;
+}
+
+/* Resultatbokser: samme linjeavstand som resultater rett i kortet */
+.calculator .output-container,
+.calculator .results-section,
+.calculator .tax-results,
+.calculator .distribution-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.calculator .break-even-contribution {
+  margin-top: 0;
+}
+
+/* Resultatlinjer */
+.calculator h3 {
+  font-size: 17px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+/* Lånekalkulatoren: glidebryterne på linje med resten av innholdet */
+.calculator .slider-container {
+  padding: 0;
+}
+
+.calculator .slider-label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .calculator .pin-calculator-button {
+    top: 14px;
+    right: 22px;
+  }
+
+  .calculator .input-group:has(> .field),
+  .calculator .tax-input-group,
+  .calculator .markup-input-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .calculator h2 {
+    margin-top: 6px;
+    margin-bottom: 10px;
+  }
+
+  .calculator h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .calculator .output-container,
+  .calculator .results-section,
+  .calculator .tax-results,
+  .calculator .distribution-results {
+    gap: 6px;
+  }
+}
+
+/* Små forklaringstekster i resultatene (f.eks. feriepenger) */
+.calculator h5 {
+  font-family: "Roboto", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: -4px 0 4px;
+  opacity: 0.85;
+}
+
+/* Prosentfordeling: samme feltavstand som i de andre kortene */
+.calculator .distribution-input-group input,
+.calculator .distribution-input-group input.formatted-number {
+  height: 40px;
+  margin: 0;
+}
+
+#valueInputs {
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Knapperader (hoderegning, quiz, FAQ) */
+.calculator .quiz-actions button,
+.calculator .faq-read-more {
+  margin: 0;
+}
+
+.calculator .quiz-actions {
+  gap: 10px;
 }
