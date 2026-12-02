@@ -2939,3 +2939,134 @@ body[data-page-calculator] .search-replace {
     margin-right: auto;
   }
 }
+
+/* ==========================================================
+   Hurtigregning – kompakt: ingen død plass.
+   PC: pluss/minus står ved siden av regnestykket.
+   Mobil: to korte linjer under regnestykket.
+   ========================================================== */
+.quick-calc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 32px;
+  padding: 22px 28px 24px;
+}
+
+.quick-calc h1.quick-calc-title {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+}
+
+.quick-calc-sentence {
+  grid-column: 1;
+  margin: 0;
+}
+
+/* Linjene «1 200 + 25 % = 1 500» – likhetstegnene står under hverandre */
+.quick-calc-results {
+  grid-column: 2;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 8px;
+  row-gap: 4px;
+  margin: 0;
+}
+
+.quick-calc-results > div {
+  display: contents;
+}
+
+.quick-calc-results dt {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quick-calc-results dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.quick-calc-results dd::before {
+  content: "= ";
+  font-weight: 400;
+}
+
+/* For smalt til å stå ved siden av hverandre: linjene legges under */
+@media (max-width: 860px) {
+  .quick-calc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-calc-results {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 14px;
+  }
+
+  .quick-calc-results dt {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-calc {
+    padding: 20px 20px 22px;
+  }
+
+  .quick-calc h1.quick-calc-title {
+    margin-bottom: 10px;
+  }
+
+  .quick-calc-results {
+    margin-top: 12px;
+  }
+}
+
+/* Fleksibel variant: pluss/minus står ved siden av regnestykket når det er
+   plass, og brytes ned på egen linje når tallene blir lange. */
+.quick-calc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 32px;
+  row-gap: 12px;
+}
+
+.quick-calc h1.quick-calc-title {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+.quick-calc-sentence {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.quick-calc-results {
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  justify-self: auto;
+}
+
+@media (max-width: 860px) {
+  .quick-calc-results {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-calc {
+    row-gap: 10px;
+  }
+
+  .quick-calc h1.quick-calc-title,
+  .quick-calc-results {
+    margin: 0;
+  }
+
+  .quick-calc-sentence {
+    flex-basis: 100%;
+  }
+}

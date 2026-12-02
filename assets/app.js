@@ -4356,8 +4356,8 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           const base = parseFloat(baseInput.value);
           const p = isNaN(percent) ? "…" : format(percent);
           const b = isNaN(base) ? "tallet" : format(base);
-          set("quickPlusLabel", `${b} pluss ${p}\u00a0%`);
-          set("quickMinusLabel", `${b} minus ${p}\u00a0%`);
+          set("quickPlusLabel", `${b} + ${p}\u00a0%`);
+          set("quickMinusLabel", `${b} − ${p}\u00a0%`);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));
             return;
@@ -4370,9 +4370,25 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
         [percentInput, baseInput].forEach((input) => {
           input.addEventListener("input", update);
           // Eksempeltallene markeres, så det man skriver erstatter dem.
+          // Uten tidsforsinkelse: markér ved fokus, og hindre at klikket/trykket
+          // som ga fokus fjerner markeringen igjen.
+          let keepSelection = false;
           input.addEventListener("focus", () => {
             input.select();
-            setTimeout(() => input.select(), 0);
+            keepSelection = true;
+          });
+          input.addEventListener("pointerup", (event) => {
+            if (keepSelection) {
+              event.preventDefault();
+              input.select();
+            }
+            keepSelection = false;
+          });
+          input.addEventListener("mouseup", (event) => {
+            if (keepSelection) event.preventDefault();
+          });
+          input.addEventListener("keydown", () => {
+            keepSelection = false;
           });
         });
         update();
