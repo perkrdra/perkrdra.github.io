@@ -3070,3 +3070,109 @@ body[data-page-calculator] .search-replace {
     flex-basis: 100%;
   }
 }
+
+/* ---------- Hurtigregning: ringmåler ---------- */
+.quick-calc-aside {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.quick-calc-aside .quick-calc-results {
+  margin: 0;
+}
+
+.quick-calc-ring {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.quick-calc-ring .ring-track,
+.quick-calc-ring .ring-fill,
+.quick-calc-ring .ring-extra {
+  fill: none;
+}
+
+/* Bane og bue i samme grønne fargetone: lys bane, mørk fylt bue (3,8:1 mot kortet) */
+.quick-calc-ring .ring-track {
+  stroke: #c8f5d3;
+  stroke-width: 7;
+}
+
+.quick-calc-ring .ring-fill,
+.quick-calc-ring .ring-extra {
+  stroke: #17612f;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  transition: stroke-dasharray 250ms ease, opacity 150ms ease;
+}
+
+.quick-calc-ring .ring-fill {
+  stroke-width: 7;
+}
+
+/* Ytre bue for det som er over 100 % (2 px luft til hovedringen) */
+.quick-calc-ring .ring-extra {
+  stroke-width: 3;
+}
+
+.quick-calc-ring.is-negative .ring-fill,
+.quick-calc-ring.is-negative .ring-extra {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+.quick-calc-ring .ring-label {
+  font-family: "Roboto", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  fill: #000;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-calc-ring .ring-fill,
+  .quick-calc-ring .ring-extra {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .quick-calc-aside {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-calc-aside {
+    gap: 14px;
+  }
+
+  .quick-calc-ring {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Ringmåleren: litt mindre, og teksten får alltid plass inni ringen */
+.quick-calc-ring {
+  width: 56px;
+  height: 56px;
+}
+
+.quick-calc-ring .ring-label {
+  font-size: 12px;
+}
+
+
+@media (max-width: 600px) {
+  .quick-calc-ring {
+    width: 52px;
+    height: 52px;
+  }
+}

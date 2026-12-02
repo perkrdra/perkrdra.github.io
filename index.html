@@ -227,10 +227,19 @@
         <span class="quick-input quick-input-base"><input type="number" id="quickBase" value="1200" aria-label="Tall eller beløp" /></span>
         <span class="quick-calc-equals"><span aria-hidden="true">=</span><strong class="quick-calc-answer-value" id="quickPart" aria-live="polite">300</strong></span>
       </p>
-      <dl class="quick-calc-results" aria-live="polite">
-        <div><dt id="quickPlusLabel">1 200 + 25&nbsp;%</dt><dd id="quickPlus">1 500</dd></div>
-        <div><dt id="quickMinusLabel">1 200 − 25&nbsp;%</dt><dd id="quickMinus">900</dd></div>
-      </dl>
+      <div class="quick-calc-aside">
+        <svg class="quick-calc-ring" id="quickRing" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="quickRingTitle">
+          <title id="quickRingTitle">25 % av helheten</title>
+          <circle class="ring-track" cx="32" cy="32" r="22" />
+          <circle class="ring-fill" id="quickRingFill" cx="32" cy="32" r="22" pathLength="100" stroke-dasharray="25 100" />
+          <circle class="ring-extra" id="quickRingExtra" cx="32" cy="32" r="29" pathLength="100" stroke-dasharray="0 100" />
+          <text class="ring-label" id="quickRingLabel" x="32" y="32" text-anchor="middle" dominant-baseline="central">25 %</text>
+        </svg>
+        <dl class="quick-calc-results" aria-live="polite">
+          <div><dt id="quickPlusLabel">1 200 + 25&nbsp;%</dt><dd id="quickPlus">1 500</dd></div>
+          <div><dt id="quickMinusLabel">1 200 − 25&nbsp;%</dt><dd id="quickMinus">900</dd></div>
+        </dl>
+      </div>
     </section>
 
     <section class="pinned-calculators" id="pinnedCalculatorsSection" aria-label="Festede kalkulatorer" hidden>

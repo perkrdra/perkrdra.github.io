@@ -8,7 +8,8 @@
         let text = value.trim();
         if (!text) return "";
 
-        text = text.replace(/\u00A0/g, " ").replace(/\s+/g, "");
+        // Typografisk minus (−) brukes når tall vises; les det som vanlig minus.
+        text = text.replace(/\u00A0/g, " ").replace(/\s+/g, "").replace(/[\u2212\u2013]/g, "-");
 
         const hasComma = text.includes(",");
         const hasDot = text.includes(".");
@@ -4351,6 +4352,43 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
         const set = (id, text) => {
           document.getElementById(id).textContent = text;
         };
+        // Ringmåleren: fylt bue = prosenten av helheten. Over 100 % blir ringen
+        // full, og det overskytende vises som en tynn ytre bue. Negative
+        // prosenter tegnes motsatt vei.
+        const ring = document.getElementById("quickRing");
+        const ringFill = document.getElementById("quickRingFill");
+        const ringExtra = document.getElementById("quickRingExtra");
+        const ringLabel = document.getElementById("quickRingLabel");
+        const ringTitle = document.getElementById("quickRingTitle");
+        const updateRing = (percent) => {
+          if (!ring) return;
+          const valid = !isNaN(percent);
+          const size = valid ? Math.abs(percent) : 0;
+          const main = Math.min(size, 100);
+          const extra = Math.min(Math.max(size - 100, 0), 100);
+          ringFill.setAttribute("stroke-dasharray", `${main} 100`);
+          ringExtra.setAttribute("stroke-dasharray", `${extra} 100`);
+          ringFill.style.opacity = main > 0 ? "1" : "0";
+          ringExtra.style.opacity = extra > 0 ? "1" : "0";
+          ring.classList.toggle("is-negative", valid && percent < 0);
+          const text = valid ? `${format(percent)}\u00a0%` : "–";
+          ringLabel.textContent = text;
+          // Krymp skriften til teksten får plass inni ringen (indre diameter 37, 2 px luft)
+          let fontSize = 12;
+          ringLabel.style.fontSize = `${fontSize}px`;
+          try {
+            while (ringLabel.getBBox().width > 33 && fontSize > 6) {
+              fontSize -= 0.5;
+              ringLabel.style.fontSize = `${fontSize}px`;
+            }
+          } catch (error) {
+            // getBBox kan feile hvis ringen ikke vises; da beholdes standardstørrelsen.
+          }
+          ringTitle.textContent = valid
+            ? (size > 100 ? `${format(percent)} %: mer enn hele tallet` : `${format(percent)} % av helheten`)
+            : "Skriv inn en prosent";
+        };
+
         const update = () => {
           const percent = parseFloat(percentInput.value);
           const base = parseFloat(baseInput.value);
@@ -4358,6 +4396,7 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           const b = isNaN(base) ? "tallet" : format(base);
           set("quickPlusLabel", `${b} + ${p}\u00a0%`);
           set("quickMinusLabel", `${b} − ${p}\u00a0%`);
+          updateRing(percent);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));
             return;
@@ -4391,6 +4430,8 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
             keepSelection = false;
           });
         });
+        // Ringens tekst måles bare når kortet vises; mål på nytt når kategorien byttes.
+        document.addEventListener("hubFilterChanged", () => requestAnimationFrame(update));
         update();
       }
 
