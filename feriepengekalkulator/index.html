@@ -13,8 +13,8 @@
       rel="stylesheet"
     />
     <!-- SEO:START (generert av tools/build.py – ikke rediger her) -->
-    <title>Feriepengekalkulator – regn ut feriepenger | Prosentregning.no</title>
-    <meta name="description" content="Regn ut feriepenger med 10,2 % eller 12 % (5 uker ferie), og se trekk og netto utbetaling i ferien." />
+    <title>Feriepengekalkulator – regn ut feriepenger og trekk | Prosentregning.no</title>
+    <meta name="description" content="Regn ut feriepenger med 10,2 % eller 12 %, ekstra feriepenger for 60 år og eldre, og hva du får utbetalt i feriemåneden etter trekk i lønn." />
     <link rel="canonical" href="https://prosentregning.no/feriepengekalkulator/" />
     <meta name="theme-color" content="#f9a66c" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -22,16 +22,16 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Prosentregning.no" />
     <meta property="og:locale" content="nb_NO" />
-    <meta property="og:title" content="Feriepengekalkulator – regn ut feriepenger | Prosentregning.no" />
-    <meta property="og:description" content="Regn ut feriepenger med 10,2 % eller 12 % (5 uker ferie), og se trekk og netto utbetaling i ferien." />
+    <meta property="og:title" content="Feriepengekalkulator – regn ut feriepenger og trekk | Prosentregning.no" />
+    <meta property="og:description" content="Regn ut feriepenger med 10,2 % eller 12 %, ekstra feriepenger for 60 år og eldre, og hva du får utbetalt i feriemåneden etter trekk i lønn." />
     <meta property="og:url" content="https://prosentregning.no/feriepengekalkulator/" />
     <meta property="og:image" content="https://prosentregning.no/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Prosentregning.no – prosentkalkulatorer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Feriepengekalkulator – regn ut feriepenger | Prosentregning.no" />
-    <meta name="twitter:description" content="Regn ut feriepenger med 10,2 % eller 12 % (5 uker ferie), og se trekk og netto utbetaling i ferien." />
+    <meta name="twitter:title" content="Feriepengekalkulator – regn ut feriepenger og trekk | Prosentregning.no" />
+    <meta name="twitter:description" content="Regn ut feriepenger med 10,2 % eller 12 %, ekstra feriepenger for 60 år og eldre, og hva du får utbetalt i feriemåneden etter trekk i lønn." />
     <meta name="twitter:image" content="https://prosentregning.no/assets/og-image.png" />
     <script type="application/ld+json">
       {
@@ -39,7 +39,7 @@
         "@type": "WebApplication",
         "name": "Feriepengekalkulator",
         "url": "https://prosentregning.no/feriepengekalkulator/",
-        "description": "Regn ut feriepenger med 10,2 % eller 12 % (5 uker ferie), og se trekk og netto utbetaling i ferien.",
+        "description": "Regn ut feriepenger med 10,2 % eller 12 %, ekstra feriepenger for 60 år og eldre, og hva du får utbetalt i feriemåneden etter trekk i lønn.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Alle (nettleser)",
         "inLanguage": "nb-NO",
@@ -162,15 +162,15 @@
             <h1 class="calculator-title">Feriepengekalkulator</h1>
 
             <div class="holiday-group">
-              <label class="field"><span class="field-label">Lønnsgrunnlag</span><input
+              <label class="field"><span class="field-label">Feriepengegrunnlag (lønn i fjor)</span><input
                 type="number"
                 id="holidayBase"
                 class="holiday-input"
               /></label>
 
               <label class="field"><span class="field-label">Feriepengesats</span><select id="holidayRate" class="tax-rate-select">
-                <option value="10.2">10,2% (4 uker ferie)</option>
-                <option value="12">12% (5 uker ferie)</option>
+                <option value="10.2">10,2 % (4 uker og 1 dag)</option>
+                <option value="12">12 % (5 uker, avtalefestet)</option>
                 <option value="custom">Egendefinert</option>
               </select></label>
 
@@ -181,39 +181,45 @@
               /></label>
             </div>
 
+            <label class="inline-check">
+              <input type="checkbox" id="holidayOver60" />
+              Jeg er 60 år eller eldre
+            </label>
+
             <div class="holiday-group">
-              <label class="field"><span class="field-label">Månedslønn (for trekk/5. uke)</span><input
+              <label class="field"><span class="field-label">6G-grense (kr)</span><input
+                type="number"
+                id="holidaySixG"
+                class="holiday-input hidden"
+                value="819294"
+              /></label>
+            </div>
+
+            <label class="inline-check">
+              <input type="checkbox" id="holidaySubtractSalary" checked />
+              Jeg har fast månedslønn og får trekk i lønn når jeg har ferie
+            </label>
+
+            <div class="holiday-group">
+              <label class="field"><span class="field-label">Månedslønn i dag</span><input
                 type="number"
                 id="holidayMonthly"
                 class="holiday-input"
               /></label>
             </div>
 
-            <div class="inline-check" style="margin-top: 8px;">
-              <input
-                type="checkbox"
-                id="holidaySubtractSalary"
-                checked
-                style="width: 18px; height: 18px;"
-              />
-              Trekk en månedslønn ved ferie
-            </div>
-
             <div class="tax-results">
               <h3>Feriepenger: <span id="holidayGross">0</span> kr</h3>
-              <h3>Trekk (månedslønn): <span id="holidayDeductionBase">0</span> kr</h3>
-              <h3>
-                Ekstra trekk 5. uke:
+              <h3 id="holidayOver60Row" hidden>Herav ekstra for 60 år og eldre: <span id="holidayOver60Amount">0</span> kr</h3>
+              <h5 id="holidayOver60Note" hidden>Ekstra 2,3 prosentpoeng av grunnlaget opp til 6G. 6G er 819 294 kr med grunnbeløpet fra 1. mai 2026 – arbeidsgiveren kan bruke G fra et annet tidspunkt.</h5>
+              <h3 id="holidayDeductionBaseRow">Trekk for ferien (én månedslønn): <span id="holidayDeductionBase">0</span> kr</h3>
+              <h3 id="holidayDeductionExtraRow" hidden>
+                Ekstra trekk for flere feriedager:
                 <span id="holidayDeductionExtra">0</span> kr
-                <span
-                  class="info-badge"
-                  title="5 uker ferie betyr 25 virkedager. Vanlig månedslønn dekker ca. 21,67 dager, så det trekkes et tillegg på 4/26 av månedslønnen for å dekke differansen."
-                  aria-label="Info om ekstra trekk for 5. ferieuke"
-                >i</span>
               </h3>
-              <h5>Ekstra trekk for 5. ferieuke dekker 4 av 26 arbeidsdager som ikke dekkes av ordinær månedslønn.</h5>
-              <h3>Sum trekk: <span id="holidayDeductionTotal">0</span> kr</h3>
-              <h3>Netto utbetalt: <span id="holidayNet">0</span> kr</h3>
+              <h5 id="holidayDeductionNote" hidden></h5>
+              <h3 id="holidayDeductionTotalRow">Sum trekk: <span id="holidayDeductionTotal">0</span> kr</h3>
+              <h3 id="holidayNetRow">Ekstra i feriemåneden (før skatt): <span id="holidayNet">0</span> kr</h3>
               <h3>Utregning: <span id="holidayCalculation"></span></h3>
             </div>
             <details class="example">
@@ -237,10 +243,11 @@
 
       <section class="page-text" aria-label="Om kalkulatoren">
         <div class="page-text-body">
-          <p>Feriepenger beregnes av feriepengegrunnlaget, altså det du tjente året før. Satsen er 10,2 % etter ferieloven, og 12 % hvis du har fem ukers ferie gjennom tariffavtale eller arbeidsavtale.</p>
-          <p>Mange får trukket en månedslønn i ferien, og med fem uker ferie trekkes det ofte litt ekstra. Kryss av for trekk for å se hva du faktisk får utbetalt.</p>
+          <p>Feriepenger beregnes av feriepengegrunnlaget, altså lønnen du tjente året før (uten fjorårets feriepenger). Satsen er 10,2 % etter ferieloven, og 12 % hvis du har fem ukers ferie gjennom tariffavtale eller arbeidsavtale.</p>
+          <p>Er du 60 år eller eldre, får du en ekstra ferieuke og 2,3 prosentpoeng ekstra i feriepenger av grunnlaget opp til 6G. Kryss av, så regner kalkulatoren det med.</p>
+          <p>Har du fast månedslønn, trekkes du vanligvis én månedslønn når du tar ferie, og litt ekstra for 5. ferieuke. Feriepengene erstatter lønnen du trekkes for, og utbetales oftest i juni. Kalkulatoren viser hva du får ekstra i feriemåneden før skatt. Har du tabelltrekk, trekkes det vanligvis ikke skatt i juni.</p>
           <h3>Slik regner du</h3>
-          <p>Feriepenger = grunnlag × sats. 600 000 kr × 12 % = 72 000 kr.</p>
+          <p>Feriepenger = grunnlag × sats. 600 000 kr × 12 % = 72 000 kr. Er du 60 år eller eldre, kommer 2,3 % av grunnlaget opp til 6G i tillegg: 600 000 × 2,3 % = 13 800 kr.</p>
         </div>
       </section>
 

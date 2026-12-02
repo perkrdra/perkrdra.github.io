@@ -1368,66 +1368,88 @@
       });
 
       // Feriepengeberegning
+      // Feriepenger etter ferieloven. Ferieloven regner 6 virkedager i uka,
+      // og en månedslønn tilsvarer 26 virkedager.
       function calculateHolidayPay() {
         const base = parseFloat(document.getElementById("holidayBase").value);
         const rateSelect = document.getElementById("holidayRate");
-        const customRate = parseFloat(
-          document.getElementById("holidayCustomRate").value
-        );
-        const monthly = parseFloat(
-          document.getElementById("holidayMonthly").value
-        );
-        const subtractSalary = document.getElementById(
-          "holidaySubtractSalary"
-        ).checked;
+        const customRate = parseFloat(document.getElementById("holidayCustomRate").value);
+        const monthly = parseFloat(document.getElementById("holidayMonthly").value);
+        const subtractSalary = document.getElementById("holidaySubtractSalary").checked;
+        const over60 = document.getElementById("holidayOver60").checked;
+        const sixG = parseFloat(document.getElementById("holidaySixG").value);
 
-        let rate = rateSelect.value === "custom" ? customRate : parseFloat(rateSelect.value);
-
-        if (isNaN(base) || isNaN(rate)) {
-          alert("Vennligst fyll inn grunnlag og sats");
+        const rate = rateSelect.value === "custom" ? customRate : parseFloat(rateSelect.value);
+        if (isNaN(base) || base < 0 || isNaN(rate) || rate < 0) {
+          alert("Fyll inn feriepengegrunnlaget og satsen.");
           return;
         }
 
-        if (subtractSalary && isNaN(monthly)) {
-          alert("Vennligst fyll inn månedslønn for trekk");
-          return;
-        }
+        const ordinary = base * (rate / 100);
+        const over60Base = over60 ? Math.min(base, isNaN(sixG) ? base : sixG) : 0;
+        const over60Amount = over60Base * 0.023;
+        const feriepenger = ordinary + over60Amount;
 
-        const feriepenger = base * (rate / 100);
-
-        // Base deduction is one month's salary; for 5 uker (12%) an extra 4/26 is typically deducted
-        const deductionBase = subtractSalary ? monthly : 0;
-        const deductionExtra = subtractSalary && rateSelect.value === "12" ? monthly * (4 / 26) : 0;
+        // Feriedager (virkedager): 4 uker og 1 dag = 25, 5 uker = 30, +6 for 60 år og eldre
+        const days = (rateSelect.value === "12" ? 30 : 25) + (over60 ? 6 : 0);
+        const extraDays = Math.max(0, days - 26);
+        const hasDeduction = subtractSalary && !isNaN(monthly) && monthly > 0;
+        const deductionBase = hasDeduction ? monthly : 0;
+        const deductionExtra = hasDeduction ? monthly * (extraDays / 26) : 0;
         const deductionTotal = deductionBase + deductionExtra;
-
         const net = feriepenger - deductionTotal;
 
-        const format = (value) => Math.round(value).toLocaleString("no");
+        const show = (id, visible) => {
+          const element = document.getElementById(id);
+          if (element) element.hidden = !visible;
+        };
+        show("holidayOver60Row", over60);
+        show("holidayOver60Note", over60);
+        show("holidayDeductionBaseRow", hasDeduction);
+        show("holidayDeductionExtraRow", hasDeduction && extraDays > 0);
+        show("holidayDeductionNote", hasDeduction && extraDays > 0);
+        show("holidayDeductionTotalRow", hasDeduction);
+        show("holidayNetRow", hasDeduction);
 
-        let calc = `${base.toFixed(2)} × ${rate}% = ${feriepenger.toFixed(2)}`;
-        if (subtractSalary) {
-          calc += ` (trekk i lønn: ${deductionBase.toFixed(2)}`;
-          if (deductionExtra > 0) {
-            calc += ` + ekstra trekk (4/26) ${deductionExtra.toFixed(2)}`;
-          }
-          calc += `)`;
-        }
+        const weeks = (rateSelect.value === "12" ? "5 uker" : "4 uker og 1 dag") + (over60 ? " + ekstraferie" : "");
+        document.getElementById("holidayDeductionNote").textContent =
+          `Ferieloven regner 6 virkedager i uka. ${weeks} er ${days} virkedager, mens en månedslønn tilsvarer 26. Derfor trekkes ${extraDays}/26 av månedslønnen i tillegg. Sjekk lønnsslippen – arbeidsgivere kan trekke litt ulikt.`;
 
+        const format = (value) => Math.round(value).toLocaleString("nb-NO").replace(/\u00A0/g, " ");
         document.getElementById("holidayGross").textContent = format(feriepenger);
+        document.getElementById("holidayOver60Amount").textContent = format(over60Amount);
         document.getElementById("holidayDeductionBase").textContent = format(deductionBase);
         document.getElementById("holidayDeductionExtra").textContent = format(deductionExtra);
         document.getElementById("holidayDeductionTotal").textContent = format(deductionTotal);
         document.getElementById("holidayNet").textContent = format(net);
-        document.getElementById("holidayCalculation").textContent = `${calc}. Netto: ${net.toFixed(2)}`;
+        document.getElementById("holidayCalculation").textContent =
+          `${format(base)} × ${rate} % = ${format(ordinary)}`;
 
         triggerResultFeedback([
           document.getElementById("holidayGross"),
+          document.getElementById("holidayOver60Amount"),
           document.getElementById("holidayDeductionBase"),
           document.getElementById("holidayDeductionExtra"),
           document.getElementById("holidayDeductionTotal"),
           document.getElementById("holidayNet"),
         ]);
       }
+
+      // Vis 6G-feltet bare for 60 år og eldre, og månedslønn bare når man har trekk.
+      document.addEventListener("DOMContentLoaded", () => {
+        const over60 = document.getElementById("holidayOver60");
+        const sixG = document.getElementById("holidaySixG");
+        const subtract = document.getElementById("holidaySubtractSalary");
+        const monthly = document.getElementById("holidayMonthly");
+        if (!over60 || !sixG || !subtract || !monthly) return;
+        const sync = () => {
+          sixG.classList.toggle("hidden", !over60.checked);
+          monthly.classList.toggle("hidden", !subtract.checked);
+        };
+        over60.addEventListener("change", sync);
+        subtract.addEventListener("change", sync);
+        sync();
+      });
 
       // Update display values for sliders
 let loanRateType = 'nominal';
@@ -2329,7 +2351,7 @@ function addPedagogicalExamples() {
       alternative: '25 % MVA gir faktoren 1,25. Regn derfor 1 000 kr × 1,25 = 1 250 kr.',
     },
     'feriepengekalkulator': {
-      task: 'Lønnsgrunnlaget er 660 000 kr og feriepengesatsen er 12 %. Hvor mye blir feriepengene før eventuelle lønnstrekk?',
+      task: 'Feriepengegrunnlaget (lønnen i fjor) er 660 000 kr og satsen er 12 %. Hvor mye blir feriepengene før eventuelle lønnstrekk?',
       method: 'Regn feriepengene først: 660 000 × 12 / 100 = 79 200 kr. Eventuelt trekk i månedslønn vises separat, slik at du ser forskjellen på brutto feriepenger og netto utbetaling.',
       alternative: 'Bruk desimalformen 0,12: 660 000 kr × 0,12 = 79 200 kr. Fjern avmerkingen for lønnstrekk hvis du bare vil se feriepengene.',
     },
@@ -2447,20 +2469,23 @@ function addPedagogicalExamples() {
 function formatPedagogicalNumber(value) {
   if (!Number.isFinite(value)) return '';
 
+  // Små tall som faktorer (0,102 og 1,025) trenger flere desimaler for å stemme.
+  const decimals = Math.abs(value) < 10 ? 4 : 2;
   return value
-    .toLocaleString('no-NO', {
-      maximumFractionDigits: 2,
+    .toLocaleString('nb-NO', {
+      maximumFractionDigits: decimals,
       minimumFractionDigits: 0,
     })
     .replace(/\u00A0/g, ' ');
 }
 
 function getPedagogicalCalculation(calculatorId) {
+  // Feltene viser tall med mellomrom og komma («600 000», «12,5»), så de må normaliseres.
   const value = (id) => {
     const rawValue = document.getElementById(id)?.value;
-    return rawValue === undefined || rawValue.trim() === ''
-      ? Number.NaN
-      : Number(rawValue);
+    if (rawValue === undefined || rawValue.trim() === '') return Number.NaN;
+    const normalized = normalizeNumericString(rawValue);
+    return /^-?\d+(?:\.\d+)?$/.test(normalized) ? Number(normalized) : Number.NaN;
   };
   const number = formatPedagogicalNumber;
   const calculation = (simple, alternative) => ({ simple, alternative });
@@ -2654,6 +2679,15 @@ function getPedagogicalCalculation(calculatorId) {
       const rate = selectedRate === 'custom' ? value('holidayCustomRate') : Number(selectedRate);
       if (!Number.isFinite(base) || !Number.isFinite(rate)) return null;
       const result = base * rate / 100;
+      if (document.getElementById('holidayOver60')?.checked) {
+        const sixG = value('holidaySixG');
+        const extraBase = Number.isFinite(sixG) ? Math.min(base, sixG) : base;
+        const extra = extraBase * 2.3 / 100;
+        return calculation(
+          `${number(base)} × ${number(rate)} / 100 = ${number(result)}. Ekstra for 60 år og eldre: ${number(extraBase)} × 2,3 / 100 = ${number(extra)}. Til sammen ${number(result + extra)} kr i feriepenger.`,
+          `${number(base)} × ${number(rate / 100)} + ${number(extraBase)} × 0,023 = ${number(result + extra)}.`
+        );
+      }
       return calculation(
         `${number(base)} × ${number(rate)} / 100 = ${number(result)} i feriepenger før eventuelt lønnstrekk.`,
         `${number(base)} × ${number(rate / 100)} = ${number(result)}.`
@@ -3078,7 +3112,12 @@ function applyExample(type) {
       holidayRate.value = '12';
       holidayRate.dispatchEvent(new Event('change'));
       document.getElementById('holidayMonthly').value = 55000;
-      document.getElementById('holidaySubtractSalary').checked = true;
+      const subtract = document.getElementById('holidaySubtractSalary');
+      subtract.checked = true;
+      subtract.dispatchEvent(new Event('change'));
+      const over60 = document.getElementById('holidayOver60');
+      over60.checked = false;
+      over60.dispatchEvent(new Event('change'));
       calculateHolidayPay();
       break;
     }

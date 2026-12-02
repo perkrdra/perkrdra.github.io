@@ -978,15 +978,15 @@
             <h2>Feriepengekalkulator</h2>
 
             <div class="holiday-group">
-              <label class="field"><span class="field-label">Lønnsgrunnlag</span><input
+              <label class="field"><span class="field-label">Feriepengegrunnlag (lønn i fjor)</span><input
                 type="number"
                 id="holidayBase"
                 class="holiday-input"
               /></label>
 
               <label class="field"><span class="field-label">Feriepengesats</span><select id="holidayRate" class="tax-rate-select">
-                <option value="10.2">10,2% (4 uker ferie)</option>
-                <option value="12">12% (5 uker ferie)</option>
+                <option value="10.2">10,2 % (4 uker og 1 dag)</option>
+                <option value="12">12 % (5 uker, avtalefestet)</option>
                 <option value="custom">Egendefinert</option>
               </select></label>
 
@@ -997,39 +997,45 @@
               /></label>
             </div>
 
+            <label class="inline-check">
+              <input type="checkbox" id="holidayOver60" />
+              Jeg er 60 år eller eldre
+            </label>
+
             <div class="holiday-group">
-              <label class="field"><span class="field-label">Månedslønn (for trekk/5. uke)</span><input
+              <label class="field"><span class="field-label">6G-grense (kr)</span><input
+                type="number"
+                id="holidaySixG"
+                class="holiday-input hidden"
+                value="819294"
+              /></label>
+            </div>
+
+            <label class="inline-check">
+              <input type="checkbox" id="holidaySubtractSalary" checked />
+              Jeg har fast månedslønn og får trekk i lønn når jeg har ferie
+            </label>
+
+            <div class="holiday-group">
+              <label class="field"><span class="field-label">Månedslønn i dag</span><input
                 type="number"
                 id="holidayMonthly"
                 class="holiday-input"
               /></label>
             </div>
 
-            <div class="inline-check" style="margin-top: 8px;">
-              <input
-                type="checkbox"
-                id="holidaySubtractSalary"
-                checked
-                style="width: 18px; height: 18px;"
-              />
-              Trekk en månedslønn ved ferie
-            </div>
-
             <div class="tax-results">
               <h3>Feriepenger: <span id="holidayGross">0</span> kr</h3>
-              <h3>Trekk (månedslønn): <span id="holidayDeductionBase">0</span> kr</h3>
-              <h3>
-                Ekstra trekk 5. uke:
+              <h3 id="holidayOver60Row" hidden>Herav ekstra for 60 år og eldre: <span id="holidayOver60Amount">0</span> kr</h3>
+              <h5 id="holidayOver60Note" hidden>Ekstra 2,3 prosentpoeng av grunnlaget opp til 6G. 6G er 819 294 kr med grunnbeløpet fra 1. mai 2026 – arbeidsgiveren kan bruke G fra et annet tidspunkt.</h5>
+              <h3 id="holidayDeductionBaseRow">Trekk for ferien (én månedslønn): <span id="holidayDeductionBase">0</span> kr</h3>
+              <h3 id="holidayDeductionExtraRow" hidden>
+                Ekstra trekk for flere feriedager:
                 <span id="holidayDeductionExtra">0</span> kr
-                <span
-                  class="info-badge"
-                  title="5 uker ferie betyr 25 virkedager. Vanlig månedslønn dekker ca. 21,67 dager, så det trekkes et tillegg på 4/26 av månedslønnen for å dekke differansen."
-                  aria-label="Info om ekstra trekk for 5. ferieuke"
-                >i</span>
               </h3>
-              <h5>Ekstra trekk for 5. ferieuke dekker 4 av 26 arbeidsdager som ikke dekkes av ordinær månedslønn.</h5>
-              <h3>Sum trekk: <span id="holidayDeductionTotal">0</span> kr</h3>
-              <h3>Netto utbetalt: <span id="holidayNet">0</span> kr</h3>
+              <h5 id="holidayDeductionNote" hidden></h5>
+              <h3 id="holidayDeductionTotalRow">Sum trekk: <span id="holidayDeductionTotal">0</span> kr</h3>
+              <h3 id="holidayNetRow">Ekstra i feriemåneden (før skatt): <span id="holidayNet">0</span> kr</h3>
               <h3>Utregning: <span id="holidayCalculation"></span></h3>
             </div>
             <details class="example">

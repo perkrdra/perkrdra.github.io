@@ -2755,3 +2755,32 @@ details.example > summary {
     padding-bottom: 50px;
   }
 }
+
+/* Skjulte resultatlinjer (f.eks. trekk når man ikke har trekk) */
+.calculator [hidden] {
+  display: none !important;
+}
+
+/* Avkrysningsbokser i kalkulatorene */
+.calculator .inline-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.calculator .inline-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  accent-color: #2f9e55;
+}
+
+/* Feltgrupper der alle felt er skjult, tar ikke plass */
+.calculator .holiday-group:not(:has(input:not(.hidden), select)) {
+  display: none;
+}

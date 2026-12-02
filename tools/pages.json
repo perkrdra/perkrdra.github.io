@@ -205,14 +205,15 @@
   {
     "id": "feriepengekalkulator",
     "slug": "feriepengekalkulator",
-    "title": "Feriepengekalkulator – regn ut feriepenger",
+    "title": "Feriepengekalkulator – regn ut feriepenger og trekk",
     "h1": "Feriepengekalkulator",
-    "description": "Regn ut feriepenger med 10,2 % eller 12 % (5 uker ferie), og se trekk og netto utbetaling i ferien.",
+    "description": "Regn ut feriepenger med 10,2 % eller 12 %, ekstra feriepenger for 60 år og eldre, og hva du får utbetalt i feriemåneden etter trekk i lønn.",
     "intro": [
-      "Feriepenger beregnes av feriepengegrunnlaget, altså det du tjente året før. Satsen er 10,2 % etter ferieloven, og 12 % hvis du har fem ukers ferie gjennom tariffavtale eller arbeidsavtale.",
-      "Mange får trukket en månedslønn i ferien, og med fem uker ferie trekkes det ofte litt ekstra. Kryss av for trekk for å se hva du faktisk får utbetalt."
+      "Feriepenger beregnes av feriepengegrunnlaget, altså lønnen du tjente året før (uten fjorårets feriepenger). Satsen er 10,2 % etter ferieloven, og 12 % hvis du har fem ukers ferie gjennom tariffavtale eller arbeidsavtale.",
+      "Er du 60 år eller eldre, får du en ekstra ferieuke og 2,3 prosentpoeng ekstra i feriepenger av grunnlaget opp til 6G. Kryss av, så regner kalkulatoren det med.",
+      "Har du fast månedslønn, trekkes du vanligvis én månedslønn når du tar ferie, og litt ekstra for 5. ferieuke. Feriepengene erstatter lønnen du trekkes for, og utbetales oftest i juni. Kalkulatoren viser hva du får ekstra i feriemåneden før skatt. Har du tabelltrekk, trekkes det vanligvis ikke skatt i juni."
     ],
-    "formula": "Feriepenger = grunnlag × sats. 600 000 kr × 12 % = 72 000 kr."
+    "formula": "Feriepenger = grunnlag × sats. 600 000 kr × 12 % = 72 000 kr. Er du 60 år eller eldre, kommer 2,3 % av grunnlaget opp til 6G i tillegg: 600 000 × 2,3 % = 13 800 kr."
   },
   {
     "id": "årslønn-til-månedslønn-og-timeslønn",
