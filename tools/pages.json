@@ -44,6 +44,18 @@
     "formula": "(A − B) / A × 100. Fra 250 til 200: (250 − 200) / 250 × 100 = 20 %."
   },
   {
+    "id": "prosentvis-forskjell",
+    "slug": "prosentvis-forskjell",
+    "title": "Prosentvis forskjell mellom to tall – kalkulator",
+    "h1": "Regn ut prosentvis forskjell mellom to tall",
+    "description": "Finn den prosentvise forskjellen mellom to tall, for eksempel to priser eller tilbud. Se også hvor mange prosent høyere eller lavere det ene tallet er.",
+    "intro": [
+      "Prosentvis forskjell sammenligner to tall uten at ett av dem er «startpunktet». Forskjellen deles på snittet av tallene, så svaret blir det samme uansett hvilket tall du skriver først.",
+      "Vil du vite hvor mye noe har økt eller sunket fra et bestemt utgangspunkt, bruker du heller prosentøkning eller prosentnedgang. Kalkulatoren viser begge deler."
+    ],
+    "formula": "Prosentvis forskjell = |A − B| / ((A + B) / 2) × 100. 80 og 120 gir 40 / 100 × 100 = 40 %."
+  },
+  {
     "id": "hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall",
     "slug": "hente-inn-et-fall",
     "title": "Hvor mye må verdien stige for å hente inn et fall?",
@@ -156,6 +168,18 @@
     "formula": "Del på 100 for å få desimaltall. 75 % = 0,75 = 75/100 = 3/4."
   },
   {
+    "id": "brøk-og-desimal-til-prosent",
+    "slug": "brok-og-desimal-til-prosent",
+    "title": "Brøk og desimaltall til prosent – omregning",
+    "h1": "Gjør om brøk og desimaltall til prosent",
+    "description": "Regn om en brøk som 3/8 eller et desimaltall som 0,375 til prosent. Fungerer også med blandede tall som 1 1/2. Med utregning.",
+    "intro": [
+      "Skriv en brøk med skråstrek, for eksempel 3/8, et blandet tall som 1 1/2, eller et desimaltall som 0,375. Kalkulatoren gjør det om til prosent og viser utregningen.",
+      "Nyttig når du skal regne om prøveresultater, andeler og sannsynligheter til prosent."
+    ],
+    "formula": "Del telleren på nevneren og gang med 100. 3/8 = 0,375 = 37,5 %."
+  },
+  {
     "id": "påslag-og-marginkalkulator",
     "slug": "paslag-og-margin",
     "title": "Påslag og margin – kalkulator for salgspris",
@@ -200,6 +224,18 @@
       "Nyttig når du sammenligner jobbtilbud, forhandler lønn eller vil vite hva du tjener per time. Kalkulatoren bruker 52 uker i året."
     ],
     "formula": "Månedslønn = årslønn / 12. Timelønn = årslønn / (timer per uke × 52). 600 000 kr gir 50 000 kr i måneden og 307,69 kr i timen."
+  },
+  {
+    "id": "timelønn-til-månedslønn-og-årslønn",
+    "slug": "timelonn-til-manedslonn",
+    "title": "Timelønn til månedslønn og årslønn – kalkulator",
+    "h1": "Regn om timelønn til månedslønn og årslønn",
+    "description": "Regn om timelønn til månedslønn og årslønn. Standard er 37,5 timer i uka, men du kan legge inn egen arbeidstid, for eksempel ved deltid.",
+    "intro": [
+      "Skriv inn timelønnen og hvor mange timer du jobber i uka. Kalkulatoren bruker 52 uker i året, som gir 162,5 timer i måneden ved full stilling på 37,5 timer.",
+      "Feriepenger og tillegg for kveld, helg og overtid er ikke tatt med."
+    ],
+    "formula": "Årslønn = timelønn × timer per uke × 52. Månedslønn = årslønn / 12. 250 kr i timen gir 40 625 kr i måneden og 487 500 kr i året."
   },
   {
     "id": "lønnsøkning-i-kroner-og-prosent",
@@ -299,6 +335,31 @@
       "Vil du sammenligne lånetilbud, bør du bruke effektiv rente, fordi den tar med hvor ofte renten belastes."
     ],
     "formula": "Månedsbeløp = L × r(1 + r)^n / ((1 + r)^n − 1), der L er lånebeløpet, r er månedsrenten og n er antall måneder."
+  },
+  {
+    "id": "renteendring-kalkulator",
+    "slug": "renteendring",
+    "title": "Renteendring – hva koster en renteøkning på lånet?",
+    "h1": "Hva koster en renteøkning på lånet ditt?",
+    "description": "Se hvor mye månedsbeløpet på boliglånet endres når renten går opp eller ned, for eksempel med 0,25 prosentpoeng. Regner annuitetslån.",
+    "intro": [
+      "Når Norges Bank endrer styringsrenten, følger bankene ofte etter. Skriv inn lånebeløpet, hvor mange år som er igjen og renten før og etter, så ser du hva endringen betyr i kroner per måned og per år.",
+      "Kalkulatoren regner med annuitetslån, der du betaler det samme beløpet hver måned."
+    ],
+    "formula": "Månedsbeløp = L × r / (1 − (1 + r)^−n), der L er lånebeløpet, r er månedsrenten og n er antall måneder. Med 3 000 000 kr over 25 år gir en økning fra 5 % til 5,25 % om lag 440 kr mer i måneden."
+  },
+  {
+    "id": "hvor-mye-kan-jeg-låne",
+    "slug": "hvor-mye-kan-jeg-lane",
+    "title": "Hvor mye kan jeg låne? Kalkulator for boliglån",
+    "h1": "Hvor mye kan jeg låne til bolig?",
+    "description": "Regn ut hvor mye du kan låne til bolig ut fra inntekt, egenkapital og annen gjeld, og hvor dyr bolig du kan kjøpe.",
+    "intro": [
+      "Bankene kan som hovedregel ikke gi deg mer i samlet gjeld enn 5 ganger brutto årsinntekt, og du må ha egenkapital til en del av kjøpesummen. Kalkulatoren regner ut begge grensene og viser den laveste.",
+      "Standardverdiene følger utlånsforskriften slik den har gjeldt fra 2025: gjeld inntil 5 ganger inntekten og 10 % egenkapital. Reglene kan endres, så sjekk Finanstilsynet for gjeldende krav. Du kan endre verdiene i kalkulatoren.",
+      "Banken vurderer også om du tåler en renteøkning, og kan derfor gi et lavere lån enn dette anslaget."
+    ],
+    "formula": "Maks lån = det laveste av (5 × inntekt − annen gjeld) og (egenkapital / 10 % − egenkapital). 800 000 kr i inntekt og 400 000 kr i egenkapital gir 3 600 000 kr i lån og en bolig til 4 000 000 kr."
   },
   {
     "id": "avkastning-kalkulator",

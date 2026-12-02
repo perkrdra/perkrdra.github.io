@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1908514763157878"
+     crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- SEO:START (generert av tools/build.py – ikke rediger her) -->
+    <title>Hvor mye kan jeg låne? Kalkulator for boliglån | Prosentregning.no</title>
+    <meta name="description" content="Regn ut hvor mye du kan låne til bolig ut fra inntekt, egenkapital og annen gjeld, og hvor dyr bolig du kan kjøpe." />
+    <link rel="canonical" href="https://prosentregning.no/hvor-mye-kan-jeg-lane/" />
+    <meta name="theme-color" content="#f9a66c" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prosentregning.no" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:title" content="Hvor mye kan jeg låne? Kalkulator for boliglån | Prosentregning.no" />
+    <meta property="og:description" content="Regn ut hvor mye du kan låne til bolig ut fra inntekt, egenkapital og annen gjeld, og hvor dyr bolig du kan kjøpe." />
+    <meta property="og:url" content="https://prosentregning.no/hvor-mye-kan-jeg-lane/" />
+    <meta property="og:image" content="https://prosentregning.no/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prosentregning.no – prosentkalkulatorer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hvor mye kan jeg låne? Kalkulator for boliglån | Prosentregning.no" />
+    <meta name="twitter:description" content="Regn ut hvor mye du kan låne til bolig ut fra inntekt, egenkapital og annen gjeld, og hvor dyr bolig du kan kjøpe." />
+    <meta name="twitter:image" content="https://prosentregning.no/assets/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hvor mye kan jeg låne til bolig?",
+        "url": "https://prosentregning.no/hvor-mye-kan-jeg-lane/",
+        "description": "Regn ut hvor mye du kan låne til bolig ut fra inntekt, egenkapital og annen gjeld, og hvor dyr bolig du kan kjøpe.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Alle (nettleser)",
+        "inLanguage": "nb-NO",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "NOK"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Prosentkalkulator",
+            "item": "https://prosentregning.no/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hvor mye kan jeg låne til bolig?",
+            "item": "https://prosentregning.no/hvor-mye-kan-jeg-lane/"
+          }
+        ]
+      }
+    </script>
+    <!-- SEO:END -->
+
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+
+  <body id="top" data-page-calculator="hvor-mye-kan-jeg-låne">
+    <canvas id="lamp-anim" class="lamp-anim" aria-hidden="true"></canvas>
+    <div class="search-replace">
+      <div class="search-row">
+        <a href="/" class="corner-logo" aria-label="Til forsiden">P</a>
+        <nav class="hub-menu" aria-label="Kalkulatorkategorier">
+          <button type="button" class="hub-button active" data-hub="prosent" aria-pressed="true"><h4>Prosent</h4></button>
+          <button type="button" class="hub-button" data-hub="lonn-skatt" aria-pressed="false"><h4>Lønn og skatt</h4></button>
+          <button type="button" class="hub-button" data-hub="sparing-renter" aria-pressed="false"><h4>Sparing og renter</h4></button>
+          <button type="button" class="hub-button" data-hub="oppgaver" aria-pressed="false"><h4>Lær prosent</h4></button>
+        </nav>
+        <div class="nav-search" role="search" aria-label="Søk i alle kalkulatorer">
+          <label for="calculatorSearch" class="sr-only">Søk i alle kalkulatorer</label>
+          <input type="search" id="calculatorSearch" placeholder="Søk etter kalkulator" autocomplete="off" aria-controls="calculatorSearchResults">
+          <button type="button" id="calculatorSearchClear" class="nav-search-clear" hidden><h4>Tøm</h4></button>
+        </div>
+        <button type="button" class="search-toggle" id="searchToggle" aria-expanded="false" aria-label="Søk">
+          <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Kalkulatornavigasjon">
+      <div class="search-results" id="calculatorSearchResults" hidden>
+        <p class="menu-search-status" id="calculatorSearchStatus" role="status" aria-live="polite"></p>
+        <div class="all-calculator-links" id="calculatorSearchMatches"></div>
+      </div>
+      <div class="calculator-menu-all" id="allCalculatorsMenu" hidden>
+        <div class="all-calculator-links" id="allCalculatorLinks">
+          <a href="/legg-til-prosent/" data-hub="prosent" data-search="plus legge til Legg til prosent på et beløp "><span class="menu-link-title">Legg til prosent</span></a>
+          <a href="/trekk-fra-prosent/" data-hub="prosent" data-search="minus trekk fra Trekk fra prosent på et beløp "><span class="menu-link-title">Trekk fra prosent</span></a>
+          <a href="/prosentokning/" data-hub="prosent" data-search="hvor mange prosent prosentendring fra til vekst opp Prosentøkning fra verdi A til verdi B "><span class="menu-link-title">Prosentøkning</span></a>
+          <a href="/prosentnedgang/" data-hub="prosent" data-search="hvor mange prosent prosentendring fra til reduksjon ned Prosentnedgang fra verdi A til verdi B "><span class="menu-link-title">Prosentnedgang</span></a>
+          <a href="/prosentvis-forskjell/" data-hub="prosent" data-search="forskjell sammenligne differanse prosentvis forskjell mellom to tall Prosentvis forskjell "><span class="menu-link-title">Prosentvis forskjell</span></a>
+          <a href="/hente-inn-et-fall/" data-hub="prosent" data-search="hente inn tap Hvor mye må verdien stige for å hente inn et fall? "><span class="menu-link-title">Hente inn et fall</span></a>
+          <a href="/omvendt-prosent/" data-hub="prosent" data-search="finn hele tallet finn total fra prosent finn-total-fra-prosent baklengs opprinnelig pris Finn total fra prosent (omvendt prosent) "><span class="menu-link-title">Finn opprinnelig beløp</span></a>
+          <a href="/hvor-mange-prosent/" data-hub="prosent" data-search="andel total prosent Finn prosentandel av totalen "><span class="menu-link-title">Finn prosentandelen</span></a>
+          <a href="/prosent-av-et-tall/" data-hub="prosent" data-search="prosent av tall Finn delen av tallet "><span class="menu-link-title">Prosent av et tall</span></a>
+          <a href="/rabattkalkulator/" data-hub="prosent" data-search="prisavslag Hvordan regne ut rabatt "><span class="menu-link-title">Rabatt</span></a>
+          <a href="/mva-kalkulator/" data-hub="prosent" data-search="moms merverdiavgift MVA-kalkulator "><span class="menu-link-title">MVA</span></a>
+          <a href="/prosentpoeng/" data-hub="prosent" data-search="prosentpoeng forskjell Prosentpoeng endring "><span class="menu-link-title">Prosentpoeng</span></a>
+          <a href="/prosentfordeling/" data-hub="prosent" data-search="fordel prosent Prosentfordeling "><span class="menu-link-title">Prosentfordeling</span></a>
+          <a href="/prosent-av-prosent/" data-hub="prosent" data-search=" Prosent av prosent "><span class="menu-link-title">Prosent av prosent</span></a>
+          <a href="/prosent-til-desimal-og-brok/" data-hub="prosent" data-search=" Prosent til desimal og brøk "><span class="menu-link-title">Prosent til desimal og brøk</span></a>
+          <a href="/brok-og-desimal-til-prosent/" data-hub="prosent" data-search="brøk til prosent desimal til prosent desimaltall omgjøre Brøk og desimal til prosent "><span class="menu-link-title">Brøk og desimal til prosent</span></a>
+          <a href="/paslag-og-margin/" data-hub="prosent" data-search="margin avanse Påslag- og marginkalkulator "><span class="menu-link-title">Påslag og margin</span></a>
+          <a href="/break-even-kalkulator/" data-hub="prosent" data-search="dekningspunkt nullpunkt Break-even kalkulator (dekningspunkt) "><span class="menu-link-title">Break-even / dekningspunkt</span></a>
+          <a href="/feriepengekalkulator/" data-hub="lonn-skatt" data-search="feriepenger lønn Feriepengekalkulator "><span class="menu-link-title">Feriepenger</span></a>
+          <a href="/manedslonn-og-timelonn/" data-hub="lonn-skatt" data-search="lonn maaned time Årslønn til månedslønn og timeslønn "><span class="menu-link-title">Månedslønn og timeslønn</span></a>
+          <a href="/timelonn-til-manedslonn/" data-hub="lonn-skatt" data-search="timelønn timelonn månedslønn årslønn lønn per time Timelønn til månedslønn "><span class="menu-link-title">Timelønn til månedslønn</span></a>
+          <a href="/lonnsokning/" data-hub="lonn-skatt" data-search="lonnsjustering Lønnsøkning i kroner og prosent "><span class="menu-link-title">Lønnsøkning</span></a>
+          <a href="/brutto-til-netto/" data-hub="lonn-skatt" data-search="brutto netto skatt lonn Brutto til netto "><span class="menu-link-title">Brutto til netto</span></a>
+          <a href="/skattekalkulator/" data-hub="lonn-skatt" data-search="skattekalkulator skatt beregning Skattekalkulator (forenklet) "><span class="menu-link-title">Skatt (forenklet)</span></a>
+          <a href="/overtidskalkulator/" data-hub="lonn-skatt" data-search="overtid overtidskalkulator timelonn Overtidskalkulator "><span class="menu-link-title">Overtid</span></a>
+          <a href="/arbeidsgiverkostnad/" data-hub="lonn-skatt" data-search="arbeidsgiverkostnad aga otp Arbeidsgiverkostnad "><span class="menu-link-title">Arbeidsgiverkostnad</span></a>
+          <a href="/manedssparing/" data-hub="sparing-renter" data-search="månedssparing spare fast beløp Månedssparing "><span class="menu-link-title">Månedssparing</span></a>
+          <a href="/sparemal/" data-hub="sparing-renter" data-search="sparemål spare mål hvor mye Sparemål "><span class="menu-link-title">Sparemål</span></a>
+          <a href="/renters-rente-kalkulator/" data-hub="sparing-renter" data-search="rentes rente sparing Renters rente-kalkulator "><span class="menu-link-title">Renters rente</span></a>
+          <a href="/lanekalkulator/" data-hub="sparing-renter" data-search="annuitet finansiering Lånekalkulator "><span class="menu-link-title">Lån</span></a>
+          <a href="/renteendring/" data-hub="sparing-renter" data-search="renteøkning rentenedgang renteendring boliglån styringsrente Renteendring "><span class="menu-link-title">Renteendring</span></a>
+          <a href="/hvor-mye-kan-jeg-lane/" data-hub="sparing-renter" data-search="boliglån låne lånekapasitet egenkapital gjeldsgrad bolig Hvor mye kan jeg låne? "><span class="menu-link-title">Hvor mye kan jeg låne?</span></a>
+          <a href="/avkastning-kalkulator/" data-hub="sparing-renter" data-search="avkastning investeringsavkastning gevinst tap Avkastning kalkulator "><span class="menu-link-title">Avkastning</span></a>
+          <a href="/cagr-kalkulator/" data-hub="sparing-renter" data-search="cagr annualisert avkastning vekstrate CAGR kalkulator (årlig vekstrate) "><span class="menu-link-title">Årlig vekstrate (CAGR)</span></a>
+          <a href="/effektiv-rente-kalkulator/" data-hub="sparing-renter" data-search="effektiv rente nominell rente Effektiv rente kalkulator "><span class="menu-link-title">Effektiv rente</span></a>
+          <a href="/inflasjonskalkulator/" data-hub="sparing-renter" data-search="inflasjon prisstigning kjøpekraft Inflasjonskalkulator "><span class="menu-link-title">Inflasjon</span></a>
+          <a href="/kpi-kalkulator/" data-hub="sparing-renter" data-search="kpi prisjustering konsumprisindeks Prisjustering KPI "><span class="menu-link-title">Prisjustering med KPI</span></a>
+          <a href="/#hoderegning" data-hub="oppgaver" data-search="hoderegning matte Hoderegning "><span class="menu-link-title">Hoderegning</span></a>
+          <a href="/#ofte-stilte-spørsmål" data-hub="oppgaver" data-search=" Ofte stilte spørsmål "><span class="menu-link-title">Vanlige spørsmål</span></a>
+          <a href="/#prosent-quiz" data-hub="oppgaver" data-search="prosent quiz oppgaver Prosent-quiz "><span class="menu-link-title">Prosent-quiz</span></a>
+        </div>
+      </div>
+    </nav>
+
+
+    <nav class="breadcrumbs" aria-label="Brødsmuler">
+      <a href="/">Prosentkalkulator</a> <span aria-hidden="true">›</span> <span>Sparing og renter</span> <span aria-hidden="true">›</span> <span aria-current="page">Hvor mye kan jeg låne til bolig?</span>
+    </nav>
+
+    <main class="container page-main">
+      <div class="item1 page-calculator">
+        <div class="item">
+          <div class="calculator" id="hvor-mye-kan-jeg-låne" data-calculate="calculateBorrowingCapacity">
+            <h1 class="calculator-title">Hvor mye kan jeg låne til bolig?</h1>
+            <div class="input-group">
+              <label class="field"><span class="field-label">Brutto årsinntekt (kr)</span><input type="number" id="borrowIncome" /></label>
+              <label class="field"><span class="field-label">Egenkapital (kr)</span><input type="number" id="borrowEquity" /></label>
+              <label class="field"><span class="field-label">Annen gjeld (valgfritt)</span><input type="number" id="borrowOtherDebt" /></label>
+              <label class="field"><span class="field-label">Maks gjeld (ganger inntekt)</span><input type="number" id="borrowDebtRatio" value="5" step="0.1" /></label>
+              <label class="field"><span class="field-label">Krav til egenkapital (%)</span><input type="number" id="borrowEquityRequirement" value="10" step="0.1" /></label>
+            </div>
+            <h3>Du kan låne opptil: <span id="borrowMaxLoan">0</span> kr</h3>
+            <h3>Boligpris opptil: <span id="borrowMaxPrice">0</span> kr</h3>
+            <h3>Maks lån etter inntekt: <span id="borrowByIncome">0</span> kr</h3>
+            <h3>Maks lån etter egenkapital: <span id="borrowByEquity">0</span> kr</h3>
+            <h3>Det som begrenser: <span id="borrowLimit"></span></h3>
+            <h5>Et anslag etter utlånsforskriften. Banken vurderer også om du tåler en renteøkning, og kan gi et lavere lån.</h5>
+            <h3>Enkel utregning: <span id="borrowCalculation"></span></h3>
+            <h3>Alternativ utregning: <span id="borrowCalculationAlternative"></span></h3>
+            <details class="example">
+              <summary>Se eksempel</summary>
+              <div class="example-body">
+                <p class="example-text">
+                  <strong>Oppgave:</strong> Du tjener 800 000 kr i året, har 400 000 kr i egenkapital og ingen annen gjeld. Hvor mye kan du låne?
+                </p>
+                <p class="example-text">
+                  <strong>Slik regner du:</strong> Etter inntekt: 5 × 800 000 = 4 000 000 kr. Etter egenkapital: 400 000 kr er 10 % av en bolig til 4 000 000 kr, så lånet kan være 3 600 000 kr. Du kan låne det laveste: 3 600 000 kr.
+                </p>
+                <p class="example-text">
+                  <strong>Alternativ metode:</strong> Med 10 % egenkapitalkrav kan lånet være 9 ganger egenkapitalen: 9 × 400 000 = 3 600 000 kr.
+                </p>
+                <button
+                  type="button"
+                  class="example-apply"
+                  onclick="applyExample('borrowingCapacity')"
+                >
+                  <h4>Bruk eksempel</h4>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <section class="page-text" aria-label="Om kalkulatoren">
+        <div class="page-text-body">
+          <p>Bankene kan som hovedregel ikke gi deg mer i samlet gjeld enn 5 ganger brutto årsinntekt, og du må ha egenkapital til en del av kjøpesummen. Kalkulatoren regner ut begge grensene og viser den laveste.</p>
+          <p>Standardverdiene følger utlånsforskriften slik den har gjeldt fra 2025: gjeld inntil 5 ganger inntekten og 10 % egenkapital. Reglene kan endres, så sjekk Finanstilsynet for gjeldende krav. Du kan endre verdiene i kalkulatoren.</p>
+          <p>Banken vurderer også om du tåler en renteøkning, og kan derfor gi et lavere lån enn dette anslaget.</p>
+          <h3>Slik regner du</h3>
+          <p>Maks lån = det laveste av (5 × inntekt − annen gjeld) og (egenkapital / 10 % − egenkapital). 800 000 kr i inntekt og 400 000 kr i egenkapital gir 3 600 000 kr i lån og en bolig til 4 000 000 kr.</p>
+        </div>
+      </section>
+
+      <section class="related-calculators" aria-labelledby="relatedHeading">
+        <h2 id="relatedHeading">Flere kalkulatorer for sparing og renter</h2>
+        <ul>
+            <li><a href="/manedssparing/">Månedssparing: se hvor mye sparingen vokser</a></li>
+            <li><a href="/sparemal/">Sparemål: hvor mye må du spare hver måned?</a></li>
+            <li><a href="/renters-rente-kalkulator/">Renters rente-kalkulator</a></li>
+            <li><a href="/lanekalkulator/">Lånekalkulator for annuitetslån</a></li>
+            <li><a href="/renteendring/">Hva koster en renteøkning på lånet ditt?</a></li>
+            <li><a href="/avkastning-kalkulator/">Regn ut avkastning i kroner og prosent</a></li>
+            <li><a href="/cagr-kalkulator/">CAGR-kalkulator: gjennomsnittlig årlig vekstrate</a></li>
+            <li><a href="/effektiv-rente-kalkulator/">Regn om nominell rente til effektiv rente</a></li>
+            <li><a href="/inflasjonskalkulator/">Inflasjonskalkulator</a></li>
+            <li><a href="/kpi-kalkulator/">Prisjustering med KPI</a></li>
+        </ul>
+        <p class="all-calculators-link"><a href="/">Til prosentkalkulatoren på forsiden</a></p>
+      </section>
+    </main>
+
+    <div class="bottom-ad-slot">
+      <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-1908514763157878"
+       data-ad-slot="8066375662"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+    </div>
+    <script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <footer class="site-footer">
+      <a href="/about.html">Om oss</a>
+      &nbsp;|&nbsp;
+      <a href="/contact.html">Kontakt</a>
+      &nbsp;|&nbsp;
+      <a href="/privacy-policy.html">Personvern</a>
+    </footer>
+
+    <button class="to-top" onclick="scrollToTop()">Til toppen</button>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

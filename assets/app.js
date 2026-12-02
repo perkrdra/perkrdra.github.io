@@ -273,6 +273,7 @@
             "trekk-fra-prosent-på-et-beløp",
             "prosentøkning-fra-verdi-a-til-verdi-b",
             "prosentnedgang-fra-verdi-a-til-verdi-b",
+            "prosentvis-forskjell",
             "hvor-mye-må-verdien-stige-for-å-hente-inn-et-fall",
             "finn-total-fra-prosent-omvendt-prosent",
             "finn-prosentandel-av-totalen",
@@ -283,6 +284,7 @@
             "prosentfordeling",
             "prosent-av-prosent",
             "prosent-til-desimal-og-brøk",
+            "brøk-og-desimal-til-prosent",
             "påslag-og-marginkalkulator",
             "break-even-kalkulator-dekningspunkt",
           ],
@@ -292,6 +294,7 @@
           visibleIds: [
             "feriepengekalkulator",
             "årslønn-til-månedslønn-og-timeslønn",
+            "timelønn-til-månedslønn-og-årslønn",
             "lønnsøkning-i-kroner-og-prosent",
             "brutto-til-netto",
             "skattekalkulator-forenklet",
@@ -306,6 +309,8 @@
             "sparemål",
             "renters-rente-kalkulator",
             "lånekalkulator",
+            "renteendring-kalkulator",
+            "hvor-mye-kan-jeg-låne",
             "avkastning-kalkulator",
             "cagr-kalkulator-årlig-vekstrate",
             "effektiv-rente-kalkulator",
@@ -3205,6 +3210,40 @@ function applyExample(type) {
       calculatePercentToDecimalFraction();
       break;
     }
+    case 'fractionToPercent': {
+      document.getElementById('fractionInput').value = '3/8';
+      calculateFractionToPercent();
+      break;
+    }
+    case 'percentDifference': {
+      document.getElementById('percentDiffA').value = 80;
+      document.getElementById('percentDiffB').value = 120;
+      calculatePercentDifference();
+      break;
+    }
+    case 'hourlyToSalary': {
+      document.getElementById('hourlyWage').value = 250;
+      document.getElementById('hourlyWeeklyHours').value = '37,5';
+      calculateHourlyToSalary();
+      break;
+    }
+    case 'rateChange': {
+      document.getElementById('rateChangeLoan').value = '3 000 000';
+      document.getElementById('rateChangeYears').value = 25;
+      document.getElementById('rateChangeOld').value = 5;
+      document.getElementById('rateChangeNew').value = '5,25';
+      calculateRateChange();
+      break;
+    }
+    case 'borrowingCapacity': {
+      document.getElementById('borrowIncome').value = '800 000';
+      document.getElementById('borrowEquity').value = '400 000';
+      document.getElementById('borrowOtherDebt').value = '';
+      document.getElementById('borrowDebtRatio').value = 5;
+      document.getElementById('borrowEquityRequirement').value = 10;
+      calculateBorrowingCapacity();
+      break;
+    }
     default:
       break;
   }
@@ -4348,3 +4387,212 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
       }
 
       document.addEventListener("DOMContentLoaded", initHubFade);
+
+/* ==========================================================
+   Nye kalkulatorer (desember 2026)
+   ========================================================== */
+
+// Tall med norsk formatering og inntil «decimals» desimaler (uten avsluttende nuller).
+function formatPlain(value, decimals = 2) {
+  return value
+    .toLocaleString('nb-NO', { maximumFractionDigits: decimals })
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2212/g, '−');
+}
+
+// Kronebeløp: hele kroner uten desimaler, ellers alltid to desimaler (17 537,70).
+function formatMoney(value) {
+  const rounded = Math.round(value * 100) / 100;
+  const decimals = Number.isInteger(rounded) ? 0 : 2;
+  return rounded
+    .toLocaleString('nb-NO', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2212/g, '−');
+}
+
+function setResult(id, text) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.textContent = text;
+  element.classList.remove('result-pop');
+  void element.offsetWidth;
+  element.classList.add('result-pop');
+}
+
+function parseNumberText(text) {
+  const normalized = normalizeNumericString(String(text || ''));
+  return /^-?\d+(?:\.\d+)?$/.test(normalized) ? Number(normalized) : NaN;
+}
+
+// Brøk eller desimaltall til prosent: «3/8», «1 1/2», «0,375»
+function calculateFractionToPercent() {
+  const raw = document.getElementById('fractionInput').value.trim();
+  if (!raw) return;
+  // Halvferdig brøk eller tall mens man skriver: vent stille.
+  if (/[\/,.]$/.test(raw)) return;
+
+  let value;
+  let simple;
+  let alternative;
+  const mixed = raw.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  const fraction = raw.match(/^(-?\d+(?:[.,]\d+)?)\s*\/\s*(-?\d+(?:[.,]\d+)?)$/);
+
+  if (mixed) {
+    const whole = Number(mixed[1]);
+    const numerator = Number(mixed[2]);
+    const denominator = Number(mixed[3]);
+    if (denominator === 0) {
+      alert('Nevneren kan ikke være 0.');
+      return;
+    }
+    value = whole + Math.sign(whole || 1) * (numerator / denominator);
+    simple = `${whole} + ${numerator} / ${denominator} = ${formatPlain(value, 4)}. Deretter: ${formatPlain(value, 4)} × 100 = ${formatPlain(value * 100)} %`;
+    alternative = `Gjør om til uekte brøk: ${whole * denominator + numerator} / ${denominator}. Så 100 / ${denominator} × ${whole * denominator + numerator} = ${formatPlain(value * 100)} %`;
+  } else if (fraction) {
+    const numerator = Number(fraction[1].replace(',', '.'));
+    const denominator = Number(fraction[2].replace(',', '.'));
+    if (denominator === 0) {
+      alert('Nevneren kan ikke være 0.');
+      return;
+    }
+    value = numerator / denominator;
+    simple = `${formatPlain(numerator, 4)} / ${formatPlain(denominator, 4)} = ${formatPlain(value, 4)}. Deretter: ${formatPlain(value, 4)} × 100 = ${formatPlain(value * 100)} %`;
+    alternative = `Del 100 på nevneren og gang med telleren: 100 / ${formatPlain(denominator, 4)} × ${formatPlain(numerator, 4)} = ${formatPlain(value * 100)} %`;
+  } else {
+    value = parseNumberText(raw);
+    if (isNaN(value)) {
+      alert('Skriv en brøk som 3/8 eller et desimaltall som 0,375.');
+      return;
+    }
+    simple = `${formatPlain(value, 4)} × 100 = ${formatPlain(value * 100)} %`;
+    alternative = `Flytt kommaet to plasser til høyre: ${formatPlain(value, 4)} → ${formatPlain(value * 100)} %`;
+  }
+
+  setResult('fractionPercentResult', formatPlain(value * 100));
+  setResult('fractionDecimalResult', formatPlain(value, 4));
+  document.getElementById('fractionCalculation').textContent = simple;
+  document.getElementById('fractionCalculationAlternative').textContent = alternative;
+}
+
+// Prosentvis forskjell: |A − B| / snittet × 100
+function calculatePercentDifference() {
+  const a = parseFloat(document.getElementById('percentDiffA').value);
+  const b = parseFloat(document.getElementById('percentDiffB').value);
+  if (isNaN(a) || isNaN(b)) {
+    alert('Fyll inn begge tallene.');
+    return;
+  }
+  const average = (a + b) / 2;
+  if (average === 0) {
+    alert('Snittet av tallene kan ikke være 0.');
+    return;
+  }
+  const difference = Math.abs(a - b);
+  const percent = (difference / Math.abs(average)) * 100;
+
+  setResult('percentDiffResult', formatPlain(percent));
+  let relative = 'B er lik A';
+  let alternative = 'A og B er like, så forskjellen er 0 %.';
+  if (a !== 0 && a !== b) {
+    const change = ((b - a) / Math.abs(a)) * 100;
+    relative = `B er ${formatPlain(Math.abs(change))} % ${change > 0 ? 'høyere' : 'lavere'} enn A`;
+    alternative = `Sett mot A i stedet for snittet: (${formatPlain(b)} − ${formatPlain(a)}) / ${formatPlain(Math.abs(a))} × 100 = ${formatPlain(change)} %`;
+  } else if (a === 0 && b !== 0) {
+    relative = 'Kan ikke sammenlignes med A når A er 0';
+    alternative = 'Når A er 0, gir prosentvis endring fra A ingen mening. Bruk forskjellen sett mot snittet.';
+  }
+  setResult('percentDiffRelative', relative);
+  document.getElementById('percentDiffCalculation').textContent =
+    `|${formatPlain(a)} − ${formatPlain(b)}| = ${formatPlain(difference)}. Snitt: (${formatPlain(a)} + ${formatPlain(b)}) / 2 = ${formatPlain(average)}. ${formatPlain(difference)} / ${formatPlain(Math.abs(average))} × 100 = ${formatPlain(percent)} %`;
+  document.getElementById('percentDiffCalculationAlternative').textContent = alternative;
+}
+
+// Timelønn til månedslønn og årslønn (52 uker i året)
+function calculateHourlyToSalary() {
+  const hourly = parseFloat(document.getElementById('hourlyWage').value);
+  const hoursInput = document.getElementById('hourlyWeeklyHours').value;
+  const hours = hoursInput.trim() === '' ? 37.5 : parseFloat(hoursInput);
+  if (isNaN(hourly) || hourly < 0 || isNaN(hours) || hours <= 0) {
+    alert('Fyll inn timelønn og timer per uke.');
+    return;
+  }
+  const yearly = hourly * hours * 52;
+  const monthly = yearly / 12;
+  const monthlyHours = (hours * 52) / 12;
+
+  setResult('hourlyMonthlyResult', formatMoney(monthly));
+  setResult('hourlyYearlyResult', formatMoney(yearly));
+  document.getElementById('hourlyCalculation').textContent =
+    `Årslønn: ${formatMoney(hourly)} × ${formatPlain(hours)} timer × 52 uker = ${formatMoney(yearly)} kr. Månedslønn: ${formatMoney(yearly)} / 12 = ${formatMoney(monthly)} kr.`;
+  document.getElementById('hourlyCalculationAlternative').textContent =
+    `${formatPlain(hours)} timer i uka er ${formatPlain(monthlyHours)} timer i måneden: ${formatMoney(hourly)} × ${formatPlain(monthlyHours)} = ${formatMoney(monthly)} kr.`;
+}
+
+// Månedsbeløp for annuitetslån
+function annuityPayment(principal, yearlyRatePercent, years) {
+  const months = years * 12;
+  const monthlyRate = yearlyRatePercent / 100 / 12;
+  if (monthlyRate === 0) return principal / months;
+  return (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+}
+
+// Renteendring: forskjell i månedsbeløp ved ny rente
+function calculateRateChange() {
+  const loan = parseFloat(document.getElementById('rateChangeLoan').value);
+  const years = parseFloat(document.getElementById('rateChangeYears').value);
+  const oldRate = parseFloat(document.getElementById('rateChangeOld').value);
+  const newRate = parseFloat(document.getElementById('rateChangeNew').value);
+  if ([loan, years, oldRate, newRate].some(isNaN) || loan <= 0 || years <= 0 || oldRate < 0 || newRate < 0) {
+    alert('Fyll inn lånebeløp, antall år og begge rentene.');
+    return;
+  }
+  const oldPayment = annuityPayment(loan, oldRate, years);
+  const newPayment = annuityPayment(loan, newRate, years);
+  const difference = newPayment - oldPayment;
+  const sign = difference > 0 ? '+' : difference < 0 ? '−' : '';
+  const firstMonthInterest = ((newRate - oldRate) / 100) * loan / 12;
+
+  setResult('rateChangeOldPayment', formatMoney(oldPayment));
+  setResult('rateChangeNewPayment', formatMoney(newPayment));
+  setResult('rateChangeDiffMonth', `${sign}${formatMoney(Math.abs(difference))}`);
+  setResult('rateChangeDiffYear', `${sign}${formatMoney(Math.abs(difference * 12))}`);
+  document.getElementById('rateChangeCalculation').textContent =
+    `Annuitetslån over ${formatPlain(years * 12, 0)} måneder: ${formatMoney(oldPayment)} kr med ${formatPlain(oldRate)} % og ${formatMoney(newPayment)} kr med ${formatPlain(newRate)} %. Forskjellen er ${sign}${formatMoney(Math.abs(difference))} kr i måneden.`;
+  document.getElementById('rateChangeCalculationAlternative').textContent =
+    `Tommelfingerregel for rentene første måned: ${formatPlain(newRate - oldRate)} prosentpoeng × ${formatMoney(loan)} / 12 = ${formatMoney(firstMonthInterest)} kr. Månedsbeløpet endres mindre, fordi endringen fordeles over hele nedbetalingstiden.`;
+}
+
+// Hvor mye kan jeg låne? Gjeldsgrad og egenkapitalkrav
+function calculateBorrowingCapacity() {
+  const income = parseFloat(document.getElementById('borrowIncome').value);
+  const equity = parseFloat(document.getElementById('borrowEquity').value);
+  const otherInput = document.getElementById('borrowOtherDebt').value;
+  const otherDebt = otherInput.trim() === '' ? 0 : parseFloat(otherInput);
+  const ratio = parseFloat(document.getElementById('borrowDebtRatio').value);
+  const requirement = parseFloat(document.getElementById('borrowEquityRequirement').value);
+  if ([income, equity, otherDebt, ratio, requirement].some(isNaN) || income < 0 || equity < 0 || otherDebt < 0 || ratio <= 0) {
+    alert('Fyll inn inntekt og egenkapital.');
+    return;
+  }
+  if (requirement <= 0 || requirement >= 100) {
+    alert('Kravet til egenkapital må være mellom 0 og 100 %.');
+    return;
+  }
+  const byIncome = Math.max(0, ratio * income - otherDebt);
+  const maxPriceByEquity = equity / (requirement / 100);
+  const byEquity = Math.max(0, maxPriceByEquity - equity);
+  const maxLoan = Math.min(byIncome, byEquity);
+  const maxPrice = maxLoan + equity;
+  const limit = byIncome < byEquity ? 'Inntekten (og annen gjeld)' : byEquity < byIncome ? 'Egenkapitalen' : 'Inntekt og egenkapital like mye';
+
+  setResult('borrowMaxLoan', formatPlain(maxLoan, 0));
+  setResult('borrowMaxPrice', formatPlain(maxPrice, 0));
+  setResult('borrowByIncome', formatPlain(byIncome, 0));
+  setResult('borrowByEquity', formatPlain(byEquity, 0));
+  setResult('borrowLimit', limit);
+  const otherText = otherDebt > 0 ? ` − ${formatPlain(otherDebt, 0)} i annen gjeld` : '';
+  document.getElementById('borrowCalculation').textContent =
+    `Etter inntekt: ${formatPlain(ratio)} × ${formatPlain(income, 0)}${otherText} = ${formatPlain(byIncome, 0)} kr. Etter egenkapital: ${formatPlain(equity, 0)} kr er ${formatPlain(requirement)} % av en bolig til ${formatPlain(maxPriceByEquity, 0)} kr, så lånet kan være ${formatPlain(byEquity, 0)} kr.`;
+  document.getElementById('borrowCalculationAlternative').textContent =
+    `Du kan låne det laveste av de to: ${formatPlain(maxLoan, 0)} kr. Med egenkapitalen blir boligprisen ${formatPlain(maxLoan, 0)} + ${formatPlain(equity, 0)} = ${formatPlain(maxPrice, 0)} kr.`;
+}
