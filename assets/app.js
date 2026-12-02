@@ -240,7 +240,7 @@
   ],
   [
     "calc-intro",
-    "prosent-og-prosentregning-en-enkel-innføring"
+    "slik-regner-du-prosent"
   ],
   [
     "calc-approach",
@@ -365,7 +365,7 @@
         if (!buttons.length || !nav || !allLinks.length || !fullMenu || !searchInput) return;
 
         const resolveBlock = (element) => element.closest(".item") || element;
-        const allTargets = Array.from(document.querySelectorAll(".calculator[id], #prosent-og-prosentregning-en-enkel-innføring"));
+        const allTargets = Array.from(document.querySelectorAll(".calculator[id]"));
         const allBlocks = Array.from(new Set(allTargets.map(resolveBlock)));
 
         const applyHubFilter = (hubKey) => {
@@ -4273,8 +4273,8 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           const base = parseFloat(baseInput.value);
           const p = isNaN(percent) ? "…" : format(percent);
           const b = isNaN(base) ? "tallet" : format(base);
-          set("quickPlusLabel", `${b} pluss ${p} %`);
-          set("quickMinusLabel", `${b} minus ${p} %`);
+          set("quickPlusLabel", `${b} pluss ${p}\u00a0%`);
+          set("quickMinusLabel", `${b} minus ${p}\u00a0%`);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));
             return;

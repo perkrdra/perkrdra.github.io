@@ -29,7 +29,7 @@ SITE_URL = "https://prosentregning.no"
 SITE_NAME = "Prosentregning.no"
 OG_IMAGE = f"{SITE_URL}/assets/og-image.png"
 
-HOME_TITLE = "Prosentregning – prosentkalkulator for prosent, MVA og rabatt"
+HOME_TITLE = "Prosentkalkulator – regn ut prosent på sekunder | Prosentregning.no"
 HOME_DESCRIPTION = (
     "Prosentkalkulator: regn ut prosent av et tall, MVA, rabatt, prosentøkning, "
     "lønn, skatt, renter og sparing. Svaret kommer mens du skriver."
@@ -234,7 +234,7 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 1, "name": "Prosentkalkulator", "item": f"{SITE_URL}/"},
                 {"@type": "ListItem", "position": 2, "name": page["h1"], "item": url},
             ],
         },
@@ -277,7 +277,7 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
     <canvas id="lamp-anim" class="lamp-anim" aria-hidden="true"></canvas>
 {header}
     <nav class="breadcrumbs" aria-label="Brødsmuler">
-      <a href="/">Forside</a> <span aria-hidden="true">›</span> <span>{esc(hub_label)}</span> <span aria-hidden="true">›</span> <span aria-current="page">{esc(page['h1'])}</span>
+      <a href="/">Prosentkalkulator</a> <span aria-hidden="true">›</span> <span>{esc(hub_label)}</span> <span aria-hidden="true">›</span> <span aria-current="page">{esc(page['h1'])}</span>
     </nav>
 
     <main class="container page-main">
@@ -296,7 +296,7 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
         <ul>
 {related_html}
         </ul>
-        <p class="all-calculators-link"><a href="/">Se alle kalkulatorene på forsiden</a></p>
+        <p class="all-calculators-link"><a href="/">Til prosentkalkulatoren på forsiden</a></p>
       </section>
     </main>
 
