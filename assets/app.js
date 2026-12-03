@@ -709,6 +709,11 @@
         const newAmount = amount * (1 + percent / 100);
         const increaseAmount = newAmount - amount;
 
+        // Svarlinjene gjentar spørsmålet med brukerens egne tall
+        document.getElementById("addPercentResultLabel").textContent =
+          `${formatPlain(amount)} kr pluss ${formatPlain(percent)}\u00a0%`;
+        document.getElementById("addPercentChangeLabel").textContent =
+          `${formatPlain(percent)}\u00a0% av ${formatPlain(amount)} kr`;
         document.getElementById("addPercentResult").textContent =
           newAmount.toFixed(2);
         document.getElementById("addPercentChange").textContent =
@@ -740,6 +745,11 @@
         const newAmount = amount * (1 - percent / 100);
         const subtractAmount = amount - newAmount;
 
+        // Svarlinjene gjentar spørsmålet med brukerens egne tall
+        document.getElementById("subtractPercentResultLabel").textContent =
+          `${formatPlain(amount)} kr minus ${formatPlain(percent)}\u00a0%`;
+        document.getElementById("subtractPercentChangeLabel").textContent =
+          `${formatPlain(percent)}\u00a0% av ${formatPlain(amount)} kr`;
         document.getElementById("subtractPercentResult").textContent =
           newAmount.toFixed(2);
         document.getElementById("subtractPercentChange").textContent =
@@ -2504,8 +2514,8 @@ function getPedagogicalCalculation(calculatorId) {
       const change = amount * percent / 100;
       const result = amount + change;
       return calculation(
-        `${number(amount)} × ${number(percent)} / 100 = ${number(change)}. Deretter: ${number(amount)} + ${number(change)} = ${number(result)}.`,
-        `${number(amount)} × ${number(1 + percent / 100)} = ${number(result)}.`
+        `Finn ${number(percent)} % av ${number(amount)} kr: ${number(amount)} × ${number(percent)} / 100 = ${number(change)} kr. Legg til: ${number(amount)} kr + ${number(change)} kr = ${number(result)} kr.`,
+        `${number(percent)} % mer betyr ${number(100 + percent)} % av beløpet: ${number(amount)} kr × ${number(1 + percent / 100)} = ${number(result)} kr.`
       );
     }
     case 'trekk-fra-prosent-på-et-beløp': {
@@ -2515,8 +2525,8 @@ function getPedagogicalCalculation(calculatorId) {
       const change = amount * percent / 100;
       const result = amount - change;
       return calculation(
-        `${number(amount)} × ${number(percent)} / 100 = ${number(change)}. Deretter: ${number(amount)} − ${number(change)} = ${number(result)}.`,
-        `${number(amount)} × ${number(1 - percent / 100)} = ${number(result)}.`
+        `Finn ${number(percent)} % av ${number(amount)} kr: ${number(amount)} × ${number(percent)} / 100 = ${number(change)} kr. Trekk fra: ${number(amount)} kr − ${number(change)} kr = ${number(result)} kr.`,
+        `${number(percent)} % mindre betyr at ${number(100 - percent)} % blir igjen: ${number(amount)} kr × ${number(1 - percent / 100)} = ${number(result)} kr.`
       );
     }
     case 'prosentøkning-fra-verdi-a-til-verdi-b': {
