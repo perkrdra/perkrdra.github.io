@@ -4399,14 +4399,30 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
             : "Skriv inn en prosent";
         };
 
+        // Feltene er «blanke» i en setning: akkurat så brede som innholdet
+        const fitBlank = (input) => {
+          const length = Math.max(String(input.value || "").length, 2);
+          input.style.width = `calc(${length}ch + 24px)`;
+        };
+        [percentInput, baseInput].forEach((input) => {
+          input.addEventListener("input", () => fitBlank(input));
+          input.addEventListener("blur", () => fitBlank(input));
+          input.addEventListener("focus", () => fitBlank(input));
+        });
+
         const update = () => {
           const percent = parseFloat(percentInput.value);
           const base = parseFloat(baseInput.value);
           const p = isNaN(percent) ? "…" : format(percent);
           const b = isNaN(base) ? "tallet" : format(base);
           set("quickPartLabel", `${p}\u00a0% av ${b}`);
-          set("quickPlusLabel", `Legg til ${p}\u00a0%`);
-          set("quickMinusLabel", `Trekk fra ${p}\u00a0%`);
+          set("quickMinusLabel", `${b} − ${p}\u00a0%`);
+          set("quickPlusLabel", `${b} + ${p}\u00a0%`);
+          // Den lyse delen av ringen er «resten» bare når prosenten er 0–100
+          const card = percentInput.closest(".quick-calc");
+          card?.classList.toggle("qc-out-of-range", isNaN(percent) || percent < 0 || percent > 100);
+          fitBlank(percentInput);
+          fitBlank(baseInput);
           updateRing(percent);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));

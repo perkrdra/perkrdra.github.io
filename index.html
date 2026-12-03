@@ -220,47 +220,35 @@
     </nav>
 
     <section class="quick-calc" aria-labelledby="quickCalcHeading">
-      <h1 class="quick-calc-title" id="quickCalcHeading">Prosentkalkulator</h1>
-
-      <div class="qc-inputs">
-        <label class="qc-field qc-field-percent">
-          <span class="qc-label">Prosent</span>
-          <span class="qc-control">
-            <input type="number" id="quickPercent" value="25" />
-            <span class="qc-suffix" aria-hidden="true">%</span>
-          </span>
-        </label>
-        <span class="qc-of" aria-hidden="true">av</span>
-        <label class="qc-field qc-field-base">
-          <span class="qc-label">Tall eller beløp</span>
-          <span class="qc-control">
-            <input type="number" id="quickBase" value="1200" />
-          </span>
-        </label>
+      <div class="qc-question">
+        <h1 class="quick-calc-title" id="quickCalcHeading">Prosentkalkulator</h1>
+        <p class="qc-sentence">
+          <input class="qc-blank" type="number" id="quickPercent" value="25" aria-label="Prosent" /><span class="qc-word">% av</span><input class="qc-blank" type="number" id="quickBase" value="1200" aria-label="Tall eller beløp" />
+        </p>
       </div>
 
-      <div class="qc-results" aria-live="polite">
-        <div class="qc-tile qc-tile-main">
-          <div class="qc-tile-text">
-            <span class="qc-tile-label" id="quickPartLabel">25&nbsp;% av 1 200</span>
-            <strong class="qc-tile-value" id="quickPart">300</strong>
+      <div class="qc-answer">
+        <svg class="quick-calc-ring" id="quickRing" viewBox="0 0 64 64" width="84" height="84" role="img" aria-labelledby="quickRingTitle">
+          <title id="quickRingTitle">25 % av helheten</title>
+          <circle class="ring-track" cx="32" cy="32" r="22" />
+          <circle class="ring-fill" id="quickRingFill" cx="32" cy="32" r="22" pathLength="100" stroke-dasharray="25 100" />
+          <circle class="ring-extra" id="quickRingExtra" cx="32" cy="32" r="29" pathLength="100" stroke-dasharray="0 100" />
+          <text class="ring-label" id="quickRingLabel" x="32" y="32" text-anchor="middle" dominant-baseline="central">25 %</text>
+        </svg>
+        <dl class="qc-rows" aria-live="polite">
+          <div class="qc-row qc-row-main">
+            <dt><span class="qc-swatch qc-swatch-part" aria-hidden="true"></span><span id="quickPartLabel">25&nbsp;% av 1 200</span></dt>
+            <dd id="quickPart">300</dd>
           </div>
-          <svg class="quick-calc-ring" id="quickRing" viewBox="0 0 64 64" width="52" height="52" role="img" aria-labelledby="quickRingTitle">
-            <title id="quickRingTitle">25 % av helheten</title>
-            <circle class="ring-track" cx="32" cy="32" r="22" />
-            <circle class="ring-fill" id="quickRingFill" cx="32" cy="32" r="22" pathLength="100" stroke-dasharray="25 100" />
-            <circle class="ring-extra" id="quickRingExtra" cx="32" cy="32" r="29" pathLength="100" stroke-dasharray="0 100" />
-            <text class="ring-label" id="quickRingLabel" x="32" y="32" text-anchor="middle" dominant-baseline="central">25 %</text>
-          </svg>
-        </div>
-        <div class="qc-tile">
-          <span class="qc-tile-label" id="quickPlusLabel">Legg til 25&nbsp;%</span>
-          <strong class="qc-tile-value" id="quickPlus">1 500</strong>
-        </div>
-        <div class="qc-tile">
-          <span class="qc-tile-label" id="quickMinusLabel">Trekk fra 25&nbsp;%</span>
-          <strong class="qc-tile-value" id="quickMinus">900</strong>
-        </div>
+          <div class="qc-row">
+            <dt><span class="qc-swatch qc-swatch-rest" aria-hidden="true"></span><span id="quickMinusLabel">1 200 − 25&nbsp;%</span></dt>
+            <dd id="quickMinus">900</dd>
+          </div>
+          <div class="qc-row">
+            <dt><span class="qc-swatch" aria-hidden="true"></span><span id="quickPlusLabel">1 200 + 25&nbsp;%</span></dt>
+            <dd id="quickPlus">1 500</dd>
+          </div>
+        </dl>
       </div>
     </section>
 

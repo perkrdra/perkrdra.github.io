@@ -2703,23 +2703,34 @@ body[data-page-calculator] .search-replace {
 
 /* ==========================================================
    Hurtigkalkulatoren
-   To soner: spørsmål (to felt) øverst, svar (tre like fliser) under.
-   Tre skriftstørrelser og tykk skrift bare på svarene.
+   Spørsmål til venstre («[25] % av [1 200]»), svar til høyre.
+   Ringen binder svarene sammen: mørk del = svaret, lys del = resten.
+   Tre størrelser (28 / 20 / 16) og tykk skrift bare på svarene.
    ========================================================== */
 .quick-calc {
   --qc-large: 28px;
-  --qc-medium: 22px;
-  --qc-small: 14px;
+  --qc-medium: 20px;
+  --qc-small: 16px;
+  --qc-dark: #17612f;
+  --qc-light: #c8f5d3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
   font-family: "Roboto", sans-serif;
   width: calc(90% - 40px);
   max-width: 760px;
   margin: 24px auto 0;
-  padding: 24px 28px 28px;
+  padding: 24px 28px;
   border-radius: var(--card-radius, 40px);
   background-color: #f9a66c;
   box-shadow: rgba(0, 0, 0, 0.22) 0 18px 30px -18px,
     rgba(0, 0, 0, 0.16) 0 10px 18px -14px,
     rgba(10, 37, 64, 0.3) 0 -2px 2px 0 inset;
+}
+
+.qc-question {
+  min-width: 0;
 }
 
 .quick-calc h1.quick-calc-title {
@@ -2728,134 +2739,116 @@ body[data-page-calculator] .search-replace {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: normal;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   animation: none;
 }
 
-/* Spørsmålet: [Prosent] av [Tall eller beløp] */
-.qc-inputs {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr);
-  align-items: end;
-  column-gap: 12px;
-}
-
-.qc-field {
+/* Spørsmålet som en setning med to «blanke» felt */
+.qc-sentence {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-}
-
-.qc-label {
-  font-size: var(--qc-small);
-  font-weight: 400;
+  font-family: "Roboto", sans-serif;
+  font-size: var(--qc-medium);
   line-height: 1.2;
 }
 
-.qc-control {
-  position: relative;
-  display: block;
-}
-
-.quick-calc .qc-control input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  height: 52px;
+.quick-calc .qc-blank {
+  width: calc(4ch + 24px);
+  min-width: calc(2ch + 24px);
+  max-width: 100%;
+  height: 44px;
   margin: 0;
-  padding: 8px 16px;
+  padding: 0 12px;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   background-color: #ffe88b;
   font-family: "Roboto", sans-serif;
   font-size: var(--qc-medium);
   font-weight: 400;
-  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.13),
-    inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+  flex: none;
 }
 
-.quick-calc .qc-field-percent input {
-  padding-right: 40px;
+.qc-word {
+  white-space: nowrap;
 }
 
-.qc-suffix {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: var(--qc-medium);
-  pointer-events: none;
-}
-
-.qc-of {
+/* Svaret: ring + tre linjer med tallene på linje til høyre */
+.qc-answer {
   display: flex;
   align-items: center;
-  height: 52px;
-  font-size: var(--qc-medium);
+  gap: 18px;
+  flex: none;
 }
 
-/* Svarene: tre like fliser, hovedsvaret først */
-.qc-results {
+.qc-rows {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-  margin-top: 18px;
+  grid-template-columns: auto auto;
+  column-gap: 20px;
+  row-gap: 6px;
+  align-items: baseline;
+  margin: 0;
 }
 
-.qc-tile {
+.qc-row {
+  display: contents;
+}
+
+.qc-rows dt {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
-  min-height: 76px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: rgba(255, 232, 139, 0.5);
-}
-
-.qc-tile-main {
-  flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #ffe88b;
-  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.13);
-}
-
-.qc-tile-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.qc-tile-label {
+  gap: 8px;
   font-size: var(--qc-small);
   font-weight: 400;
-  line-height: 1.25;
+  white-space: nowrap;
 }
 
-.qc-tile-value {
+.qc-rows dd {
+  margin: 0;
+  text-align: right;
   font-size: var(--qc-medium);
   font-weight: 500;
-  line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
-.qc-tile-main .qc-tile-value {
+.qc-row-main dd {
   font-size: var(--qc-large);
+  line-height: 1.1;
 }
 
-/* Ringen i hovedsvaret: lys grønn bane, mørk grønn bue (3,8:1 mot kortet) */
+.qc-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.qc-swatch-part {
+  background: var(--qc-dark);
+}
+
+.qc-swatch-rest {
+  background: var(--qc-light);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* Utenfor 0–100 % finnes det ingen «rest» i ringen */
+.qc-out-of-range .qc-swatch-rest {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Ringen */
 .quick-calc-ring {
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 84px;
+  height: 84px;
   overflow: visible;
 }
 
@@ -2866,13 +2859,13 @@ body[data-page-calculator] .search-replace {
 }
 
 .quick-calc-ring .ring-track {
-  stroke: #c8f5d3;
+  stroke: var(--qc-light);
   stroke-width: 7;
 }
 
 .quick-calc-ring .ring-fill,
 .quick-calc-ring .ring-extra {
-  stroke: #17612f;
+  stroke: var(--qc-dark);
   stroke-linecap: round;
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
@@ -2907,103 +2900,80 @@ body[data-page-calculator] .search-replace {
   }
 }
 
-/* Mobil: hovedsvaret over hele bredden, pluss/minus side om side */
+/* Smalere skjermer: spørsmålet over, svaret under */
+@media (max-width: 860px) {
+  .quick-calc {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .qc-answer {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 600px) {
   .quick-calc {
     --qc-large: 24px;
-    --qc-medium: 20px;
+    --qc-medium: 18px;
+    --qc-small: 15px;
     width: 90%;
     margin: 16px auto 0;
-    padding: 20px 20px 22px;
+    padding: 20px;
+    gap: 16px;
   }
 
   .quick-calc h1.quick-calc-title {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
-  .qc-inputs {
-    grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.6fr);
-    column-gap: 10px;
+  .qc-answer {
+    gap: 14px;
   }
 
-  .quick-calc .qc-control input,
-  .qc-of {
-    height: 48px;
+  .qc-rows {
+    column-gap: 14px;
+    flex: 1 1 auto;
   }
 
-  .quick-calc .qc-control input {
-    padding: 8px 12px;
+  .qc-rows dt {
+    white-space: normal;
   }
 
-  .quick-calc .qc-field-percent input {
-    padding-right: 32px;
-  }
-
-  .qc-suffix {
-    right: 12px;
-  }
-
-  .qc-results {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .qc-tile-main {
-    grid-column: 1 / -1;
-  }
-
-  .qc-tile {
-    min-height: 68px;
-    padding: 10px 14px;
+  .quick-calc-ring {
+    width: 72px;
+    height: 72px;
   }
 }
 
-/* Hurtigkalkulatoren: strammere mål */
-.quick-calc {
-  padding: 22px 28px 24px;
-}
-
-.quick-calc h1.quick-calc-title {
-  margin-bottom: 14px;
-}
-
-.qc-inputs {
-  grid-template-columns: minmax(0, 150px) auto minmax(0, 1fr);
-}
-
-.qc-field {
-  gap: 5px;
-}
-
-.qc-results {
-  margin-top: 16px;
-}
-
-.qc-tile {
-  min-height: 68px;
-  padding: 10px 16px;
-}
-
-@media (max-width: 600px) {
+/* PC: setningen holdes på én linje; ved lange tall brytes heller forklaringene */
+@media (min-width: 861px) {
   .quick-calc {
-    padding: 18px 18px 20px;
+    gap: 24px;
   }
 
-  .quick-calc h1.quick-calc-title {
-    margin-bottom: 12px;
+  .qc-question {
+    flex: none;
   }
 
-  .qc-inputs {
-    grid-template-columns: minmax(0, 110px) auto minmax(0, 1fr);
+  .qc-sentence {
+    flex-wrap: nowrap;
   }
 
-  .qc-results {
-    margin-top: 14px;
+  .qc-answer {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 16px;
   }
 
-  .qc-tile {
-    min-height: 62px;
-    padding: 9px 14px;
+  .qc-rows dt {
+    white-space: normal;
+    max-width: 190px;
+  }
+
+  .quick-calc-ring {
+    width: 76px;
+    height: 76px;
   }
 }
