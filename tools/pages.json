@@ -218,13 +218,15 @@
   {
     "id": "årslønn-til-månedslønn-og-timeslønn",
     "slug": "manedslonn-og-timelonn",
-    "title": "Årslønn til månedslønn og timelønn – kalkulator",
-    "h1": "Regn om årslønn til månedslønn og timelønn",
-    "description": "Regn om årslønn til månedslønn og timelønn. Standard er 37,5 timer per uke, men du kan legge inn egen arbeidstid.",
+    "title": "Årslønn til månedslønn, timelønn og lønn etter skatt",
+    "h1": "Regn om årslønn til månedslønn, timelønn og lønn etter skatt",
+    "description": "Regn om årslønn til månedslønn og timelønn – før og etter skatt. Skatten er et estimat med skattesatsene for 2026 for vanlig lønnsinntekt.",
     "intro": [
-      "Nyttig når du sammenligner jobbtilbud, forhandler lønn eller vil vite hva du tjener per time. Kalkulatoren bruker 52 uker i året."
+      "Skriv inn årslønnen, så ser du hva den blir per måned og per time, både før og etter skatt. Standard arbeidstid er 37,5 timer i uka, men du kan legge inn egen arbeidstid.",
+      "Skatten er et estimat for vanlig lønnsinntekt med satsene for 2026: 22 % skatt på alminnelig inntekt etter minstefradrag og personfradrag, trygdeavgift på 7,6 % og trinnskatt. Har du andre fradrag, som renter på lån, fagforeningskontingent eller reisefradrag, blir skatten lavere. For et nøyaktig tall bør du bruke skattekalkulatoren hos Skatteetaten.",
+      "Med tabelltrekk betaler de fleste ikke skatt i juni og halv skatt i desember. Derfor er det vanlige månedsbeløpet etter skatt litt lavere enn snittet kalkulatoren viser."
     ],
-    "formula": "Månedslønn = årslønn / 12. Timelønn = årslønn / (timer per uke × 52). 600 000 kr gir 50 000 kr i måneden og 307,69 kr i timen."
+    "formula": "Månedslønn = årslønn / 12. Timelønn = årslønn / (timer per uke × 52). Lønn etter skatt = årslønn − skatt. 600 000 kr gir om lag 144 200 kr i skatt (24 %), altså om lag 37 985 kr i måneden etter skatt."
   },
   {
     "id": "timelønn-til-månedslønn-og-årslønn",

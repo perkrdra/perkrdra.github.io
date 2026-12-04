@@ -194,7 +194,7 @@
           <a href="#påslag-og-marginkalkulator" data-hub="prosent" data-search="margin avanse Påslag- og marginkalkulator "><span class="menu-link-title">Påslag og margin</span></a>
           <a href="#break-even-kalkulator-dekningspunkt" data-hub="prosent" data-search="dekningspunkt nullpunkt Break-even kalkulator (dekningspunkt) "><span class="menu-link-title">Break-even / dekningspunkt</span></a>
           <a href="#feriepengekalkulator" data-hub="lonn-skatt" data-search="feriepenger lønn Feriepengekalkulator "><span class="menu-link-title">Feriepenger</span></a>
-          <a href="#årslønn-til-månedslønn-og-timeslønn" data-hub="lonn-skatt" data-search="lonn maaned time Årslønn til månedslønn og timeslønn "><span class="menu-link-title">Månedslønn og timeslønn</span></a>
+          <a href="#årslønn-til-månedslønn-og-timeslønn" data-hub="lonn-skatt" data-search="lonn maaned time netto etter skatt skatt nettolønn Årslønn til månedslønn timelønn lønn etter skatt "><span class="menu-link-title">Månedslønn, timelønn og netto</span></a>
           <a href="#timelønn-til-månedslønn-og-årslønn" data-hub="lonn-skatt" data-search="timelønn timelonn månedslønn årslønn lønn per time Timelønn til månedslønn "><span class="menu-link-title">Timelønn til månedslønn</span></a>
           <a href="#lønnsøkning-i-kroner-og-prosent" data-hub="lonn-skatt" data-search="lonnsjustering Lønnsøkning i kroner og prosent "><span class="menu-link-title">Lønnsøkning</span></a>
           <a href="#brutto-til-netto" data-hub="lonn-skatt" data-search="brutto netto skatt lonn Brutto til netto "><span class="menu-link-title">Brutto til netto</span></a>
@@ -1663,7 +1663,7 @@
 
         <div class="item">
           <div class="calculator" id="årslønn-til-månedslønn-og-timeslønn" data-calculate="calculateSalaryBreakdown">
-            <h2>Årslønn til månedslønn og timeslønn</h2>
+            <h2>Årslønn til månedslønn, timelønn og lønn etter skatt</h2>
             <div class="input-group">
               <label class="field"><span class="field-label">Årslønn</span><input
                 type="number"
@@ -1676,7 +1676,12 @@
               /></label>
             </div>
             <h3>Månedslønn: <span id="salaryMonthlyResult">0</span> kr</h3>
-            <h3>Timeslønn: <span id="salaryHourlyResult">0</span> kr</h3>
+            <h3>Månedslønn etter skatt: <span id="salaryNetMonthlyResult">0</span> kr</h3>
+            <h3>Timelønn: <span id="salaryHourlyResult">0</span> kr</h3>
+            <h3>Timelønn etter skatt: <span id="salaryNetHourlyResult">0</span> kr</h3>
+            <h3>Årslønn etter skatt: <span id="salaryNetAnnualResult">0</span> kr</h3>
+            <h3>Estimert skatt: <span id="salaryTaxResult">0</span> kr i året (<span id="salaryTaxPercent">0</span> %)</h3>
+            <h5>Estimat med skattesatsene for 2026 for vanlig lønnsinntekt: trinnskatt, trygdeavgift og 22 % skatt etter minstefradrag og personfradrag. Andre fradrag (renter, fagforening, reise) og egne satser i Finnmark og Nord-Troms er ikke med. Med tabelltrekk betaler du vanligvis ikke skatt i juni og halv skatt i desember, så de andre månedene blir litt lavere enn snittet her.</h5>
             <h3>Utregning: <span id="salaryBreakdownCalculation"></span></h3>
             <details class="example">
               <summary>Se eksempel</summary>
@@ -2342,7 +2347,7 @@
           <h3>Lønn og skatt</h3>
           <ul>
             <li><a href="/feriepengekalkulator/">Feriepengekalkulator</a></li>
-            <li><a href="/manedslonn-og-timelonn/">Regn om årslønn til månedslønn og timelønn</a></li>
+            <li><a href="/manedslonn-og-timelonn/">Regn om årslønn til månedslønn, timelønn og lønn etter skatt</a></li>
             <li><a href="/timelonn-til-manedslonn/">Regn om timelønn til månedslønn og årslønn</a></li>
             <li><a href="/lonnsokning/">Regn ut lønnsøkning i kroner og prosent</a></li>
             <li><a href="/brutto-til-netto/">Brutto til netto: regn ut nettolønn</a></li>

@@ -1983,15 +1983,26 @@ function calculateSalaryBreakdown() {
   const monthlySalary = annualSalary / 12;
   const yearlyHours = weeklyHours * 52;
   const hourlySalary = annualSalary / yearlyHours;
+  const tax = estimateWageTax(annualSalary);
+  const netAnnual = annualSalary - tax.total;
 
   document.getElementById('salaryMonthlyResult').textContent = monthlySalary.toFixed(2);
   document.getElementById('salaryHourlyResult').textContent = hourlySalary.toFixed(2);
+  document.getElementById('salaryNetMonthlyResult').textContent = (netAnnual / 12).toFixed(2);
+  document.getElementById('salaryNetHourlyResult').textContent = (netAnnual / yearlyHours).toFixed(2);
+  document.getElementById('salaryNetAnnualResult').textContent = netAnnual.toFixed(2);
+  document.getElementById('salaryTaxResult').textContent = tax.total.toFixed(2);
+  document.getElementById('salaryTaxPercent').textContent = formatPlain((tax.total / annualSalary) * 100, 1);
   document.getElementById('salaryBreakdownCalculation').textContent =
     `Måned: ${annualSalary.toFixed(2)} / 12 = ${monthlySalary.toFixed(2)}. Time: ${annualSalary.toFixed(2)} / (${weeklyHours.toFixed(2)} × 52) = ${hourlySalary.toFixed(2)}`;
 
   triggerResultFeedback([
     document.getElementById('salaryMonthlyResult'),
     document.getElementById('salaryHourlyResult'),
+    document.getElementById('salaryNetMonthlyResult'),
+    document.getElementById('salaryNetHourlyResult'),
+    document.getElementById('salaryNetAnnualResult'),
+    document.getElementById('salaryTaxResult'),
   ]);
 }
 
@@ -2427,7 +2438,7 @@ function addPedagogicalExamples() {
       alternative: 'Finn først prosentendringen i KPI: (135,5 − 120) / 120 × 100. Legg så den samme prosentvise økningen til prisen.',
     },
     'årslønn-til-månedslønn-og-timeslønn': {
-      task: 'Årslønnen er 720 000 kr og arbeidsuken er 37,5 timer. Hva tilsvarer det per måned og time?',
+      task: 'Årslønnen er 720 000 kr og arbeidsuken er 37,5 timer. Hva tilsvarer det per måned og time, før og etter skatt?',
       method: 'Månedslønn er årslønn delt på 12: 720 000 / 12 = 60 000 kr. Timelønn finnes ved å dele på 37,5 × 52 arbeidstimer i året.',
       alternative: 'Regn først antall timer i året: 37,5 × 52 = 1 950. Del deretter 720 000 kr på 1 950 for å finne timelønnen.',
     },
@@ -2866,9 +2877,11 @@ function getPedagogicalCalculation(calculatorId) {
       const monthly = annual / 12;
       const yearlyHours = weekly * 52;
       const hourly = annual / yearlyHours;
+      const tax = estimateWageTax(annual);
+      const net = annual - tax.total;
       return calculation(
-        `Månedslønn: ${number(annual)} / 12 = ${number(monthly)}. Antall timer i året: ${number(weekly)} × 52 = ${number(yearlyHours)}.`,
-        `Timeslønn: ${number(annual)} / ${number(yearlyHours)} = ${number(hourly)}.`
+        `Månedslønn: ${number(annual)} / 12 = ${number(monthly)} kr. Timelønn: ${number(annual)} / (${number(weekly)} × 52) = ${number(hourly)} kr. Etter skatt: ${number(annual)} − ${number(tax.total)} = ${number(net)} kr i året, eller ${number(net / 12)} kr i måneden.`,
+        `Skatten (estimat): 22 % av ${number(tax.taxableIncome)} kr (lønn minus minstefradrag ${number(tax.minimumDeduction)} kr og personfradrag ${number(tax.personalAllowance)} kr) = ${number(tax.generalTax)} kr, trygdeavgift ${number(tax.socialSecurity)} kr og trinnskatt ${number(tax.bracketTax)} kr. Til sammen ${number(tax.total)} kr.`
       );
     }
     case 'brutto-til-netto': {
@@ -4723,4 +4736,57 @@ function calculateBorrowingCapacity() {
     `Etter inntekt: ${formatPlain(ratio)} × ${formatPlain(income, 0)}${otherText} = ${formatPlain(byIncome, 0)} kr. Etter egenkapital: ${formatPlain(equity, 0)} kr er ${formatPlain(requirement)} % av en bolig til ${formatPlain(maxPriceByEquity, 0)} kr, så lånet kan være ${formatPlain(byEquity, 0)} kr.`;
   document.getElementById('borrowCalculationAlternative').textContent =
     `Du kan låne det laveste av de to: ${formatPlain(maxLoan, 0)} kr. Med egenkapitalen blir boligprisen ${formatPlain(maxLoan, 0)} + ${formatPlain(equity, 0)} = ${formatPlain(maxPrice, 0)} kr.`;
+}
+
+/* ==========================================================
+   Estimert skatt på lønnsinntekt, inntektsåret 2026
+   Kilder: Skatteetaten og regjeringen.no (skattesatser 2026).
+   Oppdater tallene her når nye satser vedtas.
+   ========================================================== */
+const WAGE_TAX_2026 = {
+  generalRate: 0.22,              // skatt på alminnelig inntekt
+  personalAllowance: 114540,      // personfradrag
+  minimumDeductionRate: 0.46,     // minstefradrag i lønn
+  minimumDeductionMax: 95700,
+  socialSecurityRate: 0.076,      // trygdeavgift på lønn
+  socialSecurityLowerLimit: 99650,
+  socialSecurityPhaseIn: 0.25,    // opptrappingssats over nedre grense
+  brackets: [                     // trinnskatt: [innslagspunkt, sats]
+    [226100, 0.017],
+    [318300, 0.04],
+    [725050, 0.137],
+    [980100, 0.168],
+    [1467200, 0.178],
+  ],
+};
+
+function estimateWageTax(annualSalary, rules = WAGE_TAX_2026) {
+  const income = Math.max(0, annualSalary);
+  const minimumDeduction = Math.min(income * rules.minimumDeductionRate, rules.minimumDeductionMax);
+  const generalIncome = Math.max(0, income - minimumDeduction);
+  const taxableIncome = Math.max(0, generalIncome - rules.personalAllowance);
+  const generalTax = taxableIncome * rules.generalRate;
+
+  const socialSecurity = income <= rules.socialSecurityLowerLimit
+    ? 0
+    : Math.min(
+        income * rules.socialSecurityRate,
+        (income - rules.socialSecurityLowerLimit) * rules.socialSecurityPhaseIn
+      );
+
+  let bracketTax = 0;
+  rules.brackets.forEach(([threshold, rate], index) => {
+    const next = rules.brackets[index + 1]?.[0] ?? Infinity;
+    if (income > threshold) bracketTax += (Math.min(income, next) - threshold) * rate;
+  });
+
+  return {
+    minimumDeduction,
+    personalAllowance: rules.personalAllowance,
+    taxableIncome,
+    generalTax,
+    socialSecurity,
+    bracketTax,
+    total: generalTax + socialSecurity + bracketTax,
+  };
 }
