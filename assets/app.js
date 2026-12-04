@@ -4432,19 +4432,50 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           input.style.width = `calc(${length}ch + 24px)`;
         };
         [percentInput, baseInput].forEach((input) => {
-          input.addEventListener("input", () => fitBlank(input));
-          input.addEventListener("blur", () => fitBlank(input));
-          input.addEventListener("focus", () => fitBlank(input));
+          ["input", "blur", "focus"].forEach((type) =>
+            input.addEventListener(type, () => {
+              fitBlank(input);
+              fitLayout();
+            })
+          );
         });
+
+        // Får ikke feltene og svaret plass på én linje, flyttes «= svar» ned
+        // (i stedet for at feltene brytes midt i regnestykket).
+        const quickCard = percentInput.closest(".quick-calc");
+        const mainExpr = percentInput.closest(".qc-expr");
+        const fitMainLine = () => {
+          if (!quickCard || !mainExpr) return;
+          quickCard.classList.remove("qc-split");
+          if (mainExpr.offsetHeight > percentInput.offsetHeight * 1.5) {
+            quickCard.classList.add("qc-split");
+          }
+        };
+        // Svært lange tall på smale skjermer: krymp teksten akkurat nok til at alt får plass
+        const quickCalc = quickCard?.querySelector(".qc-calc");
+        const fitWidth = () => {
+          if (!quickCard || !quickCalc) return;
+          quickCard.style.removeProperty("--qc-scale");
+          let scale = 1;
+          for (let i = 0; i < 4 && quickCalc.scrollWidth > quickCalc.clientWidth + 1; i += 1) {
+            scale = Math.max(0.55, scale * (quickCalc.clientWidth / quickCalc.scrollWidth) * 0.98);
+            quickCard.style.setProperty("--qc-scale", scale.toFixed(3));
+          }
+        };
+        const fitLayout = () => {
+          fitMainLine();
+          fitWidth();
+        };
+        window.addEventListener("resize", fitLayout);
 
         const update = () => {
           const percent = parseFloat(percentInput.value);
           const base = parseFloat(baseInput.value);
           const p = isNaN(percent) ? "…" : format(percent);
-          const b = isNaN(base) ? "tallet" : format(base);
-          set("quickPartLabel", `${p}\u00a0% av ${b}`);
-          set("quickMinusLabel", `${b} − ${p}\u00a0%`);
-          set("quickPlusLabel", `${b} + ${p}\u00a0%`);
+          const b = isNaN(base) ? "…" : format(base);
+          // Fast mellomrom etter fortegnet: brytes linjen, blir det oppstilt regning
+          set("quickMinusLabel", `${b} −\u00a0${p}\u00a0%`);
+          set("quickPlusLabel", `${b} +\u00a0${p}\u00a0%`);
           // Den lyse delen av ringen er «resten» bare når prosenten er 0–100
           const card = percentInput.closest(".quick-calc");
           card?.classList.toggle("qc-out-of-range", isNaN(percent) || percent < 0 || percent > 100);
@@ -4453,12 +4484,14 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           updateRing(percent);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));
-            return;
+          } else {
+            const part = (base * percent) / 100;
+            set("quickPart", format(part));
+            set("quickPlus", format(base + part));
+            set("quickMinus", format(base - part));
           }
-          const part = (base * percent) / 100;
-          set("quickPart", format(part));
-          set("quickPlus", format(base + part));
-          set("quickMinus", format(base - part));
+          // Måles etter at svarene er skrevet inn – de bestemmer hvor mye plass feltene får
+          fitLayout();
         };
         [percentInput, baseInput].forEach((input) => {
           input.addEventListener("input", update);

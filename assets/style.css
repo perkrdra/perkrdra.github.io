@@ -2692,36 +2692,34 @@ body[data-page-calculator] .search-replace {
   }
 }
 
-/* Linjene «1 200 + 25 % = 1 500» – likhetstegnene står under hverandre */
-
-/* For smalt til å stå ved siden av hverandre: linjene legges under */
-
-/* Bane og bue i samme grønne fargetone: lys bane, mørk fylt bue (3,8:1 mot kortet) */
-
-/* Ytre bue for det som er over 100 % (2 px luft til hovedringen) */
-
-
 /* ==========================================================
    Hurtigkalkulatoren
-   Spørsmål til venstre («[25] % av [1 200]»), svar til høyre.
-   Ringen binder svarene sammen: mørk del = svaret, lys del = resten.
-   Tre størrelser (28 / 20 / 16) og tykk skrift bare på svarene.
+   Tre regnestykker med likhetstegnene under hverandre:
+     [25] % av [1 200] =   300
+          1 200 − 25 % =   900
+          1 200 + 25 % = 1 500
+   Ringen viser prosenten: mørk del = svaret, lys del = resten.
+   To størrelser (28 / 20) og tykk skrift bare på svarene.
    ========================================================== */
 .quick-calc {
   --qc-large: 28px;
   --qc-medium: 20px;
-  --qc-small: 16px;
   --qc-dark: #17612f;
   --qc-light: #c8f5d3;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto;
+  grid-template-areas:
+    "title ring"
+    "calc  ring";
+  justify-content: start;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
+  column-gap: 48px;
+  row-gap: 14px;
   font-family: "Roboto", sans-serif;
   width: calc(90% - 40px);
   max-width: 760px;
   margin: 24px auto 0;
-  padding: 24px 28px;
+  padding: 24px 32px;
   border-radius: var(--card-radius, 40px);
   background-color: #f9a66c;
   box-shadow: rgba(0, 0, 0, 0.22) 0 18px 30px -18px,
@@ -2729,30 +2727,96 @@ body[data-page-calculator] .search-replace {
     rgba(10, 37, 64, 0.3) 0 -2px 2px 0 inset;
 }
 
-.qc-question {
-  min-width: 0;
-}
-
 .quick-calc h1.quick-calc-title {
+  grid-area: title;
   font-family: "Roboto", sans-serif;
   font-size: var(--qc-large);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: normal;
-  margin: 0 0 12px;
+  margin: 0;
   animation: none;
 }
 
-/* Spørsmålet som en setning med to «blanke» felt */
-.qc-sentence {
+/* Regnestykkene: uttrykk | = | svar | fargeforklaring */
+.qc-calc {
+  grid-area: calc;
+  display: grid;
+  /* Siste kolonne (fargeforklaringen) tar restplassen, så feltlinjen kan bruke hele bredden */
+  grid-template-columns: minmax(min-content, max-content) auto max-content minmax(12px, 1fr);
+  justify-content: start;
+  align-items: baseline;
+  /* Brytes et uttrykk over to linjer, står svaret på siste linje */
+  align-items: last baseline;
+  column-gap: 14px;
+  row-gap: 4px;
+  margin: 0;
+}
+
+.qc-eq {
+  display: contents;
+}
+
+/* Faste kolonner, så «=» alltid står under hverandre */
+.qc-expr { grid-column: 1; }
+.qc-equals { grid-column: 2; }
+.qc-result { grid-column: 3; }
+.qc-swatch { grid-column: 4; }
+
+.qc-expr {
+  justify-self: end;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-family: "Roboto", sans-serif;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px 8px;
   font-size: var(--qc-medium);
-  line-height: 1.2;
+  text-align: right;
+}
+
+/* --qc-scale settes bare når svært lange tall ikke får plass (se app.js) */
+.qc-eq:not(.qc-eq-main) .qc-expr,
+.qc-equals {
+  font-size: calc(var(--qc-medium) * var(--qc-scale, 1));
+}
+
+.qc-equals {
+  justify-self: center;
+  font-weight: 400;
+}
+
+.qc-result {
+  justify-self: end;
+  font-size: calc(var(--qc-medium) * var(--qc-scale, 1));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* De to små regnestykkene er ren tekst, høyrestilt mot likhetstegnet */
+.qc-eq:not(.qc-eq-main) .qc-expr {
+  display: block;
+}
+
+/* Hovedregnestykket: feltene står i selve regnestykket */
+.qc-eq-main > * {
+  margin-bottom: 8px;
+}
+
+/* Lange tall: feltene får hele linjen, og «= svar» står på linjen under –
+   fortsatt med likhetstegnet under de andre */
+.qc-split .qc-eq-main .qc-expr {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  justify-content: flex-start;
+  /* Feltlinjen skal ikke gjøre kolonnene bredere – den brytes heller */
+  contain: inline-size;
+  margin-bottom: 2px;
+}
+
+.qc-eq-main .qc-result {
+  font-size: calc(var(--qc-large) * var(--qc-scale, 1));
+  line-height: 1.1;
 }
 
 .quick-calc .qc-blank {
@@ -2778,52 +2842,10 @@ body[data-page-calculator] .search-replace {
   white-space: nowrap;
 }
 
-/* Svaret: ring + tre linjer med tallene på linje til høyre */
-.qc-answer {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex: none;
-}
-
-.qc-rows {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 20px;
-  row-gap: 6px;
-  align-items: baseline;
-  margin: 0;
-}
-
-.qc-row {
-  display: contents;
-}
-
-.qc-rows dt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--qc-small);
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.qc-rows dd {
-  margin: 0;
-  text-align: right;
-  font-size: var(--qc-medium);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.qc-row-main dd {
-  font-size: var(--qc-large);
-  line-height: 1.1;
-}
-
+/* Fargeforklaring til ringen, rett til høyre for svarene */
 .qc-swatch {
-  flex: none;
+  align-self: last baseline;
+  justify-self: start;
   width: 12px;
   height: 12px;
   border-radius: 3px;
@@ -2846,7 +2868,7 @@ body[data-page-calculator] .search-replace {
 
 /* Ringen */
 .quick-calc-ring {
-  flex: none;
+  grid-area: ring;
   width: 84px;
   height: 84px;
   overflow: visible;
@@ -2900,81 +2922,34 @@ body[data-page-calculator] .search-replace {
   }
 }
 
-/* Smalere skjermer: spørsmålet over, svaret under */
-@media (max-width: 860px) {
-  .quick-calc {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
-  }
-
-  .qc-answer {
-    justify-content: flex-start;
-  }
-}
-
+/* Mobil: ringen ved siden av overskriften, regnestykkene i full bredde.
+   Svært lange tall brytes inne i uttrykket, så svarene står på linje. */
 @media (max-width: 600px) {
   .quick-calc {
     --qc-large: 24px;
     --qc-medium: 18px;
-    --qc-small: 15px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title ring"
+      "calc  calc";
+    column-gap: 12px;
+    row-gap: 12px;
     width: 90%;
     margin: 16px auto 0;
     padding: 20px;
-    gap: 16px;
   }
 
-  .quick-calc h1.quick-calc-title {
-    margin-bottom: 10px;
+  .qc-calc {
+    column-gap: 10px;
   }
 
-  .qc-answer {
-    gap: 14px;
-  }
-
-  .qc-rows {
-    column-gap: 14px;
-    flex: 1 1 auto;
-  }
-
-  .qc-rows dt {
-    white-space: normal;
+  .quick-calc .qc-blank {
+    height: 42px;
   }
 
   .quick-calc-ring {
-    width: 72px;
-    height: 72px;
-  }
-}
-
-/* PC: setningen holdes på én linje; ved lange tall brytes heller forklaringene */
-@media (min-width: 861px) {
-  .quick-calc {
-    gap: 24px;
-  }
-
-  .qc-question {
-    flex: none;
-  }
-
-  .qc-sentence {
-    flex-wrap: nowrap;
-  }
-
-  .qc-answer {
-    flex: 0 1 auto;
-    min-width: 0;
-    gap: 16px;
-  }
-
-  .qc-rows dt {
-    white-space: normal;
-    max-width: 190px;
-  }
-
-  .quick-calc-ring {
-    width: 76px;
-    height: 76px;
+    width: 60px;
+    height: 60px;
   }
 }
 
