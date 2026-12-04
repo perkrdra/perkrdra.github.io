@@ -321,7 +321,16 @@
           missing: [],
         },
         oppgaver: {
-          visibleIds: ["hoderegning", "ofte-stilte-spørsmål", "prosent-quiz"],
+          visibleIds: [
+            "hva-er-prosent",
+            "tre-typer-prosentoppgaver",
+            "fire-måter-å-regne-prosent",
+            "prosentutfordringen",
+            "hoderegning",
+            "prosent-quiz",
+            "vanlige-feller",
+            "ofte-stilte-spørsmål",
+          ],
           missing: [],
         },
       };
@@ -348,7 +357,7 @@
     "allLabel": "Alle kalkulatorer for sparing og renter"
   },
   "oppgaver": {
-    "label": "Lær prosent",
+    "label": "Lær om prosent",
     "allLabel": "Alle oppgaver og forklaringer"
   }
 };
@@ -531,6 +540,11 @@
           "ofte-stilte-spørsmål",
           "prosent-quiz",
           "rpgSection",
+          "hva-er-prosent",
+          "tre-typer-prosentoppgaver",
+          "fire-måter-å-regne-prosent",
+          "prosentutfordringen",
+          "vanlige-feller",
         ]);
 
         if (!section || !pinnedGrid) {
@@ -4790,3 +4804,475 @@ function estimateWageTax(annualSalary, rules = WAGE_TAX_2026) {
     total: generalTax + socialSecurity + bracketTax,
   };
 }
+
+/* ==========================================================
+   Lær om prosent
+   ========================================================== */
+function learnFormat(value, decimals = 4) {
+  return formatPlain(value, decimals);
+}
+
+// Brøk for en prosent: 12,5 % = 125/1000 = 1/8
+function percentAsFraction(percent) {
+  const text = String(percent);
+  const decimals = text.includes('.') ? Math.min(text.split('.')[1].length, 4) : 0;
+  const scale = Math.pow(10, decimals);
+  const numerator = Math.round(percent * scale);
+  const denominator = 100 * scale;
+  const divisor = gcd(numerator, denominator) || 1;
+  return {
+    raw: `${numerator}/${denominator}`,
+    numerator: numerator / divisor,
+    denominator: denominator / divisor,
+    simplified: divisor > 1,
+  };
+}
+
+/* ---------- Hva er prosent? (hundrerutenett) ---------- */
+function initHundredGrid() {
+  const grid = document.getElementById('hundredGrid');
+  const input = document.getElementById('hundredPercent');
+  const slider = document.getElementById('hundredSlider');
+  if (!grid || !input || !slider) return;
+
+  const cells = Array.from({ length: 100 }, () => {
+    const cell = document.createElement('span');
+    cell.className = 'hundred-cell';
+    grid.append(cell);
+    return cell;
+  });
+
+  const everyday = (p) => {
+    const known = {
+      0: 'Ingenting av det hele',
+      10: 'Én av ti',
+      20: 'Én av fem',
+      25: 'Et kvarter er 25 % av en time',
+      50: 'Halvparten',
+      75: 'Tre kvarter er 75 % av en time',
+      100: 'Alt – det hele',
+      12.5: 'En åttedel',
+    };
+    if (known[p] !== undefined) return known[p];
+    if (p > 100) return `Mer enn det hele: ${learnFormat(p / 100)} ganger så mye`;
+    if (p < 0) return 'Mindre enn ingenting – brukes om nedgang';
+    if (Math.abs(p - 100 / 3) < 0.5) return 'Omtrent en tredjedel';
+    return `${learnFormat(p, 2)} øre av en krone`;
+  };
+
+  const render = (percent) => {
+    const valid = !isNaN(percent);
+    const p = valid ? percent : 0;
+    const shown = Math.min(Math.max(p, 0), 100);
+    const full = Math.floor(shown);
+    const partial = shown - full;
+    cells.forEach((cell, index) => {
+      cell.classList.toggle('is-filled', index < full);
+      cell.style.setProperty('--partial', index === full && partial > 0 ? `${partial * 100}%` : '0%');
+    });
+    const fraction = percentAsFraction(p);
+    document.getElementById('hundredOf').textContent = valid ? `${learnFormat(p, 2)} av 100` : '–';
+    document.getElementById('hundredFraction').textContent = !valid
+      ? '–'
+      : p === 0
+        ? '0/100 = 0'
+        : fraction.simplified
+        ? `${fraction.raw} = ${fraction.numerator}/${fraction.denominator}`
+        : fraction.raw;
+    document.getElementById('hundredDecimal').textContent = valid ? learnFormat(p / 100) : '–';
+    document.getElementById('hundredEveryday').textContent = valid ? everyday(p) : '–';
+    grid.setAttribute('aria-label', valid ? `${learnFormat(shown, 2)} av 100 ruter er fylt` : 'Ingen ruter er fylt');
+  };
+
+  input.addEventListener('input', () => {
+    const value = parseFloat(input.value);
+    if (!isNaN(value)) slider.value = String(Math.min(Math.max(Math.round(value), 0), 100));
+    render(value);
+  });
+  slider.addEventListener('input', () => {
+    input.value = slider.value;
+    render(Number(slider.value));
+  });
+  render(parseFloat(input.value));
+}
+
+/* ---------- Fire måter å regne ut prosent på ---------- */
+function initMethods() {
+  const percentInput = document.getElementById('methodPercent');
+  const baseInput = document.getElementById('methodBase');
+  if (!percentInput || !baseInput) return;
+
+  const list = (id, steps) => {
+    const element = document.getElementById(id);
+    element.replaceChildren(...steps.map((step) => {
+      const item = document.createElement('li');
+      item.textContent = step;
+      return item;
+    }));
+  };
+  const fitBlank = (input) => {
+    input.style.width = `calc(${Math.max(String(input.value || '').length, 2)}ch + 24px)`;
+  };
+
+  const render = () => {
+    fitBlank(percentInput);
+    fitBlank(baseInput);
+    const p = parseFloat(percentInput.value);
+    const n = parseFloat(baseInput.value);
+    const ids = ['methodOne', 'methodTen', 'methodDecimal', 'methodFraction'];
+    if (isNaN(p) || isNaN(n) || p < 0) {
+      ids.forEach((id) => list(id, [isNaN(p) || isNaN(n) ? 'Skriv inn prosent og tall.' : 'Bruk en prosent som er 0 eller mer.']));
+      document.getElementById('methodAnswerText').textContent = 'Svaret kommer her';
+      document.getElementById('methodAnswer').textContent = '';
+      return;
+    }
+    const P = learnFormat(p);
+    const N = learnFormat(n);
+    const answer = (n * p) / 100;
+    const one = n / 100;
+    const ten = n / 10;
+
+    list('methodOne', [
+      `Finn 1 %: ${N} / 100 = ${learnFormat(one)}`,
+      `Gang med ${P}: ${learnFormat(one)} × ${P} = ${learnFormat(answer)}`,
+    ]);
+
+    const tens = Math.floor(p / 10);
+    const rest = Math.round((p - tens * 10) * 10000) / 10000;
+    const tenSteps = [`Finn 10 %: ${N} / 10 = ${learnFormat(ten)}`];
+    const parts = [];
+    if (tens > 1) {
+      tenSteps.push(`${tens * 10} % er ${tens} × 10 %: ${tens} × ${learnFormat(ten)} = ${learnFormat(tens * ten)}`);
+    }
+    if (tens >= 1) parts.push(tens * ten);
+    if (rest === 5) {
+      tenSteps.push(`5 % er halvparten av 10 %: ${learnFormat(ten)} / 2 = ${learnFormat(ten / 2)}`);
+      parts.push(ten / 2);
+    } else if (rest > 0) {
+      tenSteps.push(`${learnFormat(rest)} % er ${learnFormat(rest)} × 1 %: ${learnFormat(rest)} × ${learnFormat(one)} = ${learnFormat(rest * one)}`);
+      parts.push(rest * one);
+    }
+    if (parts.length > 1) {
+      tenSteps.push(`Legg sammen: ${parts.map((v) => learnFormat(v)).join(' + ')} = ${learnFormat(answer)}`);
+    }
+    list('methodTen', tenSteps);
+
+    list('methodDecimal', [
+      `${P} % = ${P} / 100 = ${learnFormat(p / 100)}`,
+      `${N} × ${learnFormat(p / 100)} = ${learnFormat(answer)}`,
+    ]);
+
+    const f = percentAsFraction(p);
+    if (f.denominator === 1) {
+      list('methodFraction', [
+        `${P} % = ${f.raw} = ${f.numerator}`,
+        `${N} × ${f.numerator} = ${learnFormat(answer)}`,
+      ]);
+    } else {
+      list('methodFraction', [
+        f.simplified ? `${P} % = ${f.raw} = ${f.numerator}/${f.denominator}` : `${P} % = ${f.raw}`,
+        `Del på ${f.denominator}: ${N} / ${f.denominator} = ${learnFormat(n / f.denominator)}`,
+        `Gang med ${f.numerator}: ${learnFormat(n / f.denominator)} × ${f.numerator} = ${learnFormat(answer)}`,
+      ]);
+    }
+
+    document.getElementById('methodAnswerText').textContent = `${P} % av ${N} er`;
+    document.getElementById('methodAnswer').textContent = learnFormat(answer);
+  };
+
+  [percentInput, baseInput].forEach((input) => input.addEventListener('input', render));
+  render();
+}
+
+/* ---------- Prosentutfordringen ---------- */
+const percentGame = {
+  randomInt: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,
+  pick: (list) => list[Math.floor(Math.random() * list.length)],
+};
+
+function makePercentQuestion(level) {
+  const { randomInt, pick } = percentGame;
+  const f = (v) => learnFormat(v, 2);
+  const partHints = {
+    5: 'Finn 10 % (del på 10) og ta halvparten.',
+    10: 'Del på 10.',
+    20: 'Finn 10 % og doble.',
+    25: 'Del på 4.',
+    50: 'Del på 2.',
+    75: 'Finn 25 % (del på 4) og gang med 3.',
+    15: 'Finn 10 %, ta halvparten av det for 5 %, og legg sammen.',
+    30: 'Finn 10 % og gang med 3.',
+    35: 'Finn 10 % × 3 og legg til 5 % (halvparten av 10 %).',
+    40: 'Finn 10 % og gang med 4.',
+    60: 'Finn 10 % og gang med 6.',
+    12.5: '12,5 % er en åttedel: del på 8.',
+    2.5: 'Finn 10 %, del på 4.',
+    120: 'Ta hele tallet og legg til 20 %.',
+  };
+  const part = (p, n) => ({
+    text: `Hva er ${f(p)} % av ${f(n)}?`,
+    answer: (n * p) / 100,
+    unit: '',
+    hint: partHints[p] || `Del på 100 og gang med ${f(p)}.`,
+    explanation: `${f(n)} × ${f(p)} / 100 = ${f((n * p) / 100)}.`,
+  });
+
+  const types = {
+    1: [
+      () => part(pick([5, 10, 20, 25, 50, 75]), 20 * randomInt(1, 20)),
+      () => {
+        const b = pick([10, 20, 25, 50]);
+        const a = randomInt(1, b - 1);
+        const q = (a / b) * 100;
+        return {
+          text: `Hvor mange prosent er ${a} av ${b}?`,
+          answer: q,
+          unit: '%',
+          hint: `Gjør om til hundredeler: ${a}/${b} = ?/100. Gang teller og nevner med ${100 / b}.`,
+          explanation: `${a} / ${b} × 100 = ${f(q)} %.`,
+        };
+      },
+    ],
+    2: [
+      () => part(pick([15, 30, 35, 40, 60, 12.5, 2.5, 120]), 40 * randomInt(1, 25)),
+      () => {
+        const b = pick([40, 80, 200, 400]);
+        const q = pick([5, 10, 12.5, 15, 20, 25, 30, 40, 60, 75]);
+        const a = (b * q) / 100;
+        return {
+          text: `Hvor mange prosent er ${f(a)} av ${f(b)}?`,
+          answer: q,
+          unit: '%',
+          hint: 'Del delen på det hele, og gang med 100.',
+          explanation: `${f(a)} / ${f(b)} × 100 = ${f(q)} %.`,
+        };
+      },
+      () => {
+        const p = pick([10, 15, 20, 25, 30]);
+        const n = 20 * randomInt(5, 50);
+        const up = Math.random() < 0.5;
+        const result = n * (1 + (up ? p : -p) / 100);
+        return {
+          text: up
+            ? `En vare koster ${f(n)} kr og blir ${p} % dyrere. Hva blir den nye prisen?`
+            : `En vare koster ${f(n)} kr og settes ned med ${p} %. Hva blir den nye prisen?`,
+          answer: result,
+          unit: 'kr',
+          hint: up ? `Gang med ${f(1 + p / 100)}.` : `Det blir igjen ${100 - p} %: gang med ${f(1 - p / 100)}.`,
+          explanation: `${f(n)} × ${f(1 + (up ? p : -p) / 100)} = ${f(result)} kr.`,
+        };
+      },
+    ],
+    3: [
+      () => {
+        const p = pick([10, 20, 25, 40, 50]);
+        const original = 20 * randomInt(5, 60);
+        const after = original * (1 - p / 100);
+        return {
+          text: `Etter ${p} % rabatt koster en vare ${f(after)} kr. Hva kostet den før rabatten?`,
+          answer: original,
+          unit: 'kr',
+          hint: `${f(after)} kr er ${100 - p} % av den gamle prisen. Del på ${f(1 - p / 100)}.`,
+          explanation: `${f(after)} / ${f(1 - p / 100)} = ${f(original)} kr.`,
+        };
+      },
+      () => {
+        const from = 20 * randomInt(5, 50);
+        const q = pick([5, 10, 15, 20, 25, 30, 40, 50, -10, -20, -25, -40]);
+        const to = from * (1 + q / 100);
+        return {
+          text: q > 0
+            ? `Prisen går fra ${f(from)} kr til ${f(to)} kr. Hvor mange prosent økte den?`
+            : `Prisen går fra ${f(from)} kr til ${f(to)} kr. Hvor mange prosent ble den satt ned?`,
+          answer: Math.abs(q),
+          unit: '%',
+          hint: 'Finn forskjellen, og del den på startprisen.',
+          explanation: `${f(Math.abs(to - from))} / ${f(from)} × 100 = ${f(Math.abs(q))} %.`,
+        };
+      },
+      () => {
+        const p = pick([10, 20, 25, 50]);
+        const q = pick([20, 40, 60, 80]);
+        return {
+          text: `Hva er ${p} % av ${q} %?`,
+          answer: (p * q) / 100,
+          unit: '%',
+          hint: `Regn ${p} % av tallet ${q}.`,
+          explanation: `${q} × ${p} / 100 = ${f((p * q) / 100)} %.`,
+        };
+      },
+      () => {
+        const p = pick([10, 20, 50]);
+        const total = ((1 + p / 100) * (1 - p / 100) - 1) * 100;
+        return {
+          text: `En verdi går først ${p} % opp og så ${p} % ned. Hvor mange prosent har den endret seg totalt? (Bruk minus for nedgang.)`,
+          answer: total,
+          unit: '%',
+          hint: `Gang vekstfaktorene: ${f(1 + p / 100)} × ${f(1 - p / 100)}.`,
+          explanation: `${f(1 + p / 100)} × ${f(1 - p / 100)} = ${f(1 + total / 100)}, altså ${f(total)} %.`,
+        };
+      },
+      () => {
+        const original = 40 * randomInt(2, 50);
+        const withVat = original * 1.25;
+        return {
+          text: `En vare koster ${f(withVat)} kr med 25 % MVA. Hva er prisen uten MVA?`,
+          answer: original,
+          unit: 'kr',
+          hint: 'Ikke trekk fra 25 % – del på 1,25.',
+          explanation: `${f(withVat)} / 1,25 = ${f(original)} kr.`,
+        };
+      },
+    ],
+  };
+  return pick(types[level])();
+}
+
+function initPercentGame() {
+  const card = document.getElementById('prosentutfordringen');
+  const form = document.getElementById('gameForm');
+  if (!card || !form) return;
+
+  const els = {
+    question: document.getElementById('gameQuestion'),
+    answer: document.getElementById('gameAnswer'),
+    unitLabel: document.getElementById('gameUnitLabel'),
+    submit: document.getElementById('gameSubmit'),
+    hint: document.getElementById('gameHint'),
+    feedback: document.getElementById('gameFeedback'),
+    streak: document.getElementById('gameStreak'),
+    best: document.getElementById('gameBest'),
+    correct: document.getElementById('gameCorrect'),
+    stars: document.getElementById('gameStars'),
+    board: card.querySelector('.game-board'),
+    levels: Array.from(card.querySelectorAll('.game-level')),
+  };
+  const praise = ['Riktig!', 'Rett i blinken!', 'Knallbra!', 'Helt riktig!', 'Sterkt!', 'Sånn ja!'];
+  const state = { level: 1, streak: 0, correct: 0, total: 0, answered: false, question: null };
+
+  const bestKey = (level) => `prosentutfordringen-rekord-${level}`;
+  const readBest = (level) => {
+    try {
+      return Number(localStorage.getItem(bestKey(level))) || 0;
+    } catch {
+      return 0;
+    }
+  };
+  const saveBest = (level, value) => {
+    try {
+      localStorage.setItem(bestKey(level), String(value));
+    } catch {
+      // Rekorden gjelder da bare denne økten.
+    }
+  };
+  const setButtonText = (button, text) => {
+    const heading = button.querySelector('h4');
+    (heading || button).textContent = text;
+  };
+  const starCount = (streak) => (streak >= 10 ? 3 : streak >= 6 ? 2 : streak >= 3 ? 1 : 0);
+  const flash = (className) => {
+    els.board.classList.remove('is-correct', 'is-wrong');
+    void els.board.offsetWidth;
+    els.board.classList.add(className);
+  };
+
+  const renderStats = () => {
+    els.streak.textContent = String(state.streak);
+    els.best.textContent = String(readBest(state.level));
+    els.correct.textContent = `${state.correct} av ${state.total}`;
+    const stars = starCount(state.streak);
+    els.stars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    els.stars.setAttribute('aria-label', `${stars} av 3 stjerner`);
+  };
+
+  const nextQuestion = () => {
+    state.question = makePercentQuestion(state.level);
+    state.answered = false;
+    els.question.textContent = state.question.text;
+    els.unitLabel.textContent = state.question.unit ? `Ditt svar (${state.question.unit})` : 'Ditt svar';
+    els.answer.value = '';
+    els.feedback.textContent = '';
+    els.feedback.className = 'game-feedback';
+    els.board.classList.remove('is-correct', 'is-wrong');
+    setButtonText(els.submit, 'Svar');
+    els.hint.disabled = false;
+  };
+
+  const check = () => {
+    const raw = els.answer.value.trim();
+    if (!raw) {
+      els.feedback.textContent = 'Skriv inn et svar først.';
+      els.feedback.className = 'game-feedback';
+      els.answer.focus();
+      return;
+    }
+    const given = parseFloat(raw);
+    const right = !isNaN(given) && Math.abs(given - state.question.answer) < 0.011;
+    state.total += 1;
+    state.answered = true;
+    if (right) {
+      state.correct += 1;
+      state.streak += 1;
+      if (state.streak > readBest(state.level)) saveBest(state.level, state.streak);
+      const milestone = {
+        3: ' 3 på rad – første stjerne! ⭐',
+        6: ' 6 på rad – to stjerner! ⭐⭐',
+        10: ' 10 på rad – alle tre stjernene! Klar for neste nivå? ⭐⭐⭐',
+      }[state.streak] || (state.streak > 1 ? ` ${state.streak} på rad 🔥` : '');
+      els.feedback.textContent = percentGame.pick(praise) + milestone;
+      els.feedback.className = 'game-feedback is-correct';
+      flash('is-correct');
+    } else {
+      state.streak = 0;
+      els.feedback.textContent = `Ikke helt. Riktig svar er ${learnFormat(state.question.answer, 2)}${state.question.unit ? ' ' + state.question.unit : ''}.`;
+      const formula = document.createElement('span');
+      formula.className = 'game-formula';
+      // Hold tall og operander samlet; tillat linjeskift bare etter «=» og «,»
+      formula.textContent = state.question.explanation.replace(/(?<![,=]) /g, '\u00a0');
+      els.feedback.appendChild(formula);
+      els.feedback.className = 'game-feedback is-wrong';
+      flash('is-wrong');
+    }
+    setButtonText(els.submit, 'Neste oppgave');
+    els.hint.disabled = true;
+    renderStats();
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (state.answered) {
+      nextQuestion();
+      els.answer.focus();
+    } else {
+      check();
+    }
+  });
+  els.hint.addEventListener('click', () => {
+    if (state.answered || !state.question) return;
+    els.feedback.textContent = `Hint: ${state.question.hint}`;
+    els.feedback.className = 'game-feedback is-hint';
+    els.answer.focus();
+  });
+  els.levels.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.level = Number(button.dataset.level);
+      state.streak = 0;
+      state.correct = 0;
+      state.total = 0;
+      els.levels.forEach((b) => {
+        const active = b === button;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      nextQuestion();
+      renderStats();
+    });
+  });
+
+  nextQuestion();
+  renderStats();
+}
+
+document.addEventListener('DOMContentLoaded', initHundredGrid);
+document.addEventListener('DOMContentLoaded', initMethods);
+document.addEventListener('DOMContentLoaded', initPercentGame);

@@ -418,5 +418,26 @@
       "Husleie og mange avtaler justeres årlig etter konsumprisindeksen. Hent KPI-tallene for de to tidspunktene fra SSB, så regner kalkulatoren ut ny pris og endring i prosent."
     ],
     "formula": "Justert pris = opprinnelig pris × KPI ny / KPI gammel."
+  },
+  {
+    "id": "hva-er-prosent",
+    "ids": [
+      "hva-er-prosent",
+      "tre-typer-prosentoppgaver",
+      "fire-måter-å-regne-prosent",
+      "prosentutfordringen",
+      "hoderegning",
+      "prosent-quiz",
+      "vanlige-feller",
+      "ofte-stilte-spørsmål"
+    ],
+    "slug": "lar-om-prosent",
+    "title": "Lær prosentregning – enkelt forklart, med oppgaver og triks",
+    "h1": "Lær om prosent",
+    "description": "Lær prosentregning steg for steg: hva prosent er, de tre typene prosentoppgaver, fire måter å regne på, hoderegningstriks, vanlige feller og en prosentutfordring der du kan øve.",
+    "intro": [
+      "Her lærer du prosentregning fra bunnen av. Start med hva prosent egentlig er, se hvordan de tre typene prosentoppgaver henger sammen, og finn regnemetoden som passer deg best.",
+      "Når du er klar, kan du øve i Prosentutfordringen og se hvor mange du klarer på rad – eller teste deg selv på de vanligste fellene."
+    ]
   }
 ]

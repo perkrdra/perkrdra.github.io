@@ -39,7 +39,7 @@ HUB_LABELS = {
     "prosent": "Prosent",
     "lonn-skatt": "Lønn og skatt",
     "sparing-renter": "Sparing og renter",
-    "oppgaver": "Lær prosent",
+    "oppgaver": "Lær om prosent",
 }
 
 SEO_START = "<!-- SEO:START"
@@ -111,8 +111,11 @@ def extract_calculator_item(text: str, calculator_id: str) -> str:
     )
     if not match:
         raise ValueError(f"Fant ikke kalkulatoren {calculator_id} i index.html")
-    item_start = text.rindex('<div class="item">', 0, match.start())
-    return extract_balanced_div(text, item_start)
+    # Kortet ligger i nærmeste <div class="item …"> før kalkulatoren (f.eks. «item item-wide»)
+    starts = [m.start() for m in re.finditer(r'<div class="item(?: [^"]*)?">', text[: match.start()])]
+    if not starts:
+        raise ValueError(f"Fant ikke kortet rundt {calculator_id}")
+    return extract_balanced_div(text, starts[-1])
 
 
 def menu_links(text: str) -> list[dict]:
@@ -134,12 +137,28 @@ def faq_items(text: str) -> list[tuple[str, str]]:
     return [(html.unescape(q.strip()), html.unescape(a.strip())) for q, a in items]
 
 
+def single_pages(pages: list[dict]) -> dict:
+    """Sider med én kalkulator, slått opp på kalkulatorens id."""
+    return {p["id"]: p for p in pages if "ids" not in p}
+
+
+def href_for(cid: str, pages: list[dict]) -> str | None:
+    """Lenke til en kalkulator: egen side, eller anker på en samleside."""
+    single = single_pages(pages).get(cid)
+    if single:
+        return f"/{single['slug']}/"
+    for p in pages:
+        if cid in p.get("ids", []):
+            return f"/{p['slug']}/#{cid}"
+    return None
+
+
 def page_url(page: dict) -> str:
     return f"{SITE_URL}/{page['slug']}/"
 
 
 def build_index_section(pages: list[dict], links: list[dict]) -> str:
-    by_id = {p["id"]: p for p in pages}
+    by_id = single_pages(pages)
     out = [
         '    <section class="calculator-index" aria-labelledby="calculatorIndexHeading">',
         '      <h2 id="calculatorIndexHeading">Alle kalkulatorer</h2>',
@@ -154,7 +173,7 @@ def build_index_section(pages: list[dict], links: list[dict]) -> str:
         out.append("          <ul>")
         for link in hub_links:
             page = by_id.get(link["id"])
-            href = f"/{page['slug']}/" if page else f"#{link['id']}"
+            href = href_for(link["id"], pages) or f"#{link['id']}"
             name = page["h1"] if page else link["label"]
             out.append(f'            <li><a href="{esc(href)}">{esc(name)}</a></li>')
         out.append("          </ul>")
@@ -212,7 +231,7 @@ def slice_between(text: str, start: str, end: str, include_end: bool = False) ->
 
 
 def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) -> str:
-    by_id = {p["id"]: p for p in pages}
+    by_id = single_pages(pages)
     hub = next((l["hub"] for l in links if l["id"] == page["id"]), "prosent")
     hub_label = HUB_LABELS.get(hub, "Prosent")
     url = page_url(page)
@@ -247,8 +266,7 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
     header = header.replace('<a href="#top" class="corner-logo" aria-label="Til toppen">', '<a href="/" class="corner-logo" aria-label="Til forsiden">')
 
     def rewrite_link(m: re.Match) -> str:
-        target = by_id.get(m.group(1))
-        return f'<a href="/{target["slug"]}/"' if target else f'<a href="/#{m.group(1)}"'
+        return f'<a href="{href_for(m.group(1), pages) or "/#" + m.group(1)}"'
 
     header = re.sub(r'<a href="#([^"]+)"', rewrite_link, header)
 
@@ -315,6 +333,93 @@ def build_page(source: str, page: dict, pages: list[dict], links: list[dict]) ->
     return head + body
 
 
+def build_section_page(source: str, page: dict, pages: list[dict], links: list[dict]) -> str:
+    """Side med flere kort, for eksempel «Lær om prosent»."""
+    hub = next((l["hub"] for l in links if l["id"] == page["ids"][0]), "oppgaver")
+    hub_label = HUB_LABELS.get(hub, "Lær om prosent")
+    url = page_url(page)
+    title = f"{page['title']} | {SITE_NAME}"
+
+    head = slice_between(source, "<!DOCTYPE html>", "  <body")
+    structured = [
+        {
+            "@context": "https://schema.org",
+            "@type": "LearningResource",
+            "name": page["h1"],
+            "url": url,
+            "description": page["description"],
+            "inLanguage": "nb-NO",
+            "learningResourceType": ["forklaring", "interaktiv øving"],
+            "educationalLevel": "Grunnskole og videregående",
+            "teaches": "Prosentregning",
+            "isAccessibleForFree": True,
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Prosentkalkulator", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": page["h1"], "item": url},
+            ],
+        },
+    ]
+    head = replace_between(head, SEO_START, SEO_END, head_block(title, page["description"], url, structured))
+
+    header = slice_between(source, '    <div class="search-replace">', '    <section class="quick-calc"')
+    header = header.replace('<a href="#top" class="corner-logo" aria-label="Til toppen">', '<a href="/" class="corner-logo" aria-label="Til forsiden">')
+    header = re.sub(r'<a href="#([^"]+)"', lambda m: f'<a href="{href_for(m.group(1), pages) or "/#" + m.group(1)}"', header)
+
+    items = "\n\n      ".join(extract_calculator_item(source, cid) for cid in page["ids"])
+    intro = "\n".join(f"        <p>{esc(p)}</p>" for p in page.get("intro", []))
+
+    calculators = [l for l in links if l["hub"] == "prosent" and l["id"] in single_pages(pages)][:8]
+    related_html = "\n".join(
+        f'            <li><a href="{href_for(l["id"], pages)}">{esc(single_pages(pages)[l["id"]]["h1"])}</a></li>'
+        for l in calculators
+    )
+
+    ad = slice_between(source, '    <div class="bottom-ad-slot">', "    </script>", include_end=True)
+    footer = slice_between(source, '    <footer class="site-footer">', "</footer>", include_end=True)
+
+    body = f"""  <body id="top" data-page-calculator="{esc(page['ids'][0])}">
+    <canvas id="lamp-anim" class="lamp-anim" aria-hidden="true"></canvas>
+{header}
+    <nav class="breadcrumbs" aria-label="Brødsmuler">
+      <a href="/">Prosentkalkulator</a> <span aria-hidden="true">›</span> <span aria-current="page">{esc(hub_label)}</span>
+    </nav>
+
+    <main class="container page-main section-page">
+      <header class="page-intro">
+        <h1 class="page-title">{esc(page['h1'])}</h1>
+{intro}
+      </header>
+
+      <div class="item1 page-calculator section-items">
+      {items}
+      </div>
+
+      <section class="related-calculators" aria-labelledby="relatedHeading">
+        <h2 id="relatedHeading">Bruk det du har lært</h2>
+        <ul>
+{related_html}
+        </ul>
+        <p class="all-calculators-link"><a href="/">Til prosentkalkulatoren på forsiden</a></p>
+      </section>
+    </main>
+
+{ad}
+
+{footer}
+
+    <button class="to-top" onclick="scrollToTop()">Til toppen</button>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
+"""
+    return head + body
+
+
 def build_sitemap(pages: list[dict]) -> str:
     today = _dt.date.today().isoformat()
     urls = [(f"{SITE_URL}/", "1.0")]
@@ -351,7 +456,8 @@ def main() -> None:
     for page in pages:
         out = ROOT / page["slug"] / "index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(build_page(source, page, pages, links), encoding="utf-8")
+        builder = build_section_page if "ids" in page else build_page
+        out.write_text(builder(source, page, pages, links), encoding="utf-8")
 
     (ROOT / "sitemap.xml").write_text(build_sitemap(pages), encoding="utf-8")
     print(f"Bygget forside, {len(pages)} kalkulatorsider og sitemap.xml")

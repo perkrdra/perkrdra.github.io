@@ -154,7 +154,7 @@
           <button type="button" class="hub-button active" data-hub="prosent" aria-pressed="true"><h4>Prosent</h4></button>
           <button type="button" class="hub-button" data-hub="lonn-skatt" aria-pressed="false"><h4>Lønn og skatt</h4></button>
           <button type="button" class="hub-button" data-hub="sparing-renter" aria-pressed="false"><h4>Sparing og renter</h4></button>
-          <button type="button" class="hub-button" data-hub="oppgaver" aria-pressed="false"><h4>Lær prosent</h4></button>
+          <button type="button" class="hub-button" data-hub="oppgaver" aria-pressed="false"><h4>Lær om prosent</h4></button>
         </nav>
         <div class="nav-search" role="search" aria-label="Søk i alle kalkulatorer">
           <label for="calculatorSearch" class="sr-only">Søk i alle kalkulatorer</label>
@@ -212,9 +212,14 @@
           <a href="#effektiv-rente-kalkulator" data-hub="sparing-renter" data-search="effektiv rente nominell rente Effektiv rente kalkulator "><span class="menu-link-title">Effektiv rente</span></a>
           <a href="#inflasjonskalkulator" data-hub="sparing-renter" data-search="inflasjon prisstigning kjøpekraft Inflasjonskalkulator "><span class="menu-link-title">Inflasjon</span></a>
           <a href="#prisjustering-kpi" data-hub="sparing-renter" data-search="kpi prisjustering konsumprisindeks Prisjustering KPI "><span class="menu-link-title">Prisjustering med KPI</span></a>
+          <a href="#hva-er-prosent" data-hub="oppgaver" data-search="hva er prosent hundredeler brøk desimal lære forklaring "><span class="menu-link-title">Hva er prosent?</span></a>
+          <a href="#tre-typer-prosentoppgaver" data-hub="oppgaver" data-search="prosenttrekant del hele formel oppgaver lære "><span class="menu-link-title">Tre typer prosentoppgaver</span></a>
+          <a href="#fire-måter-å-regne-prosent" data-hub="oppgaver" data-search="metode utregning 1 % 10 % brøk desimal lære "><span class="menu-link-title">Fire måter å regne på</span></a>
+          <a href="#prosentutfordringen" data-hub="oppgaver" data-search="spill øving oppgaver trening utfordring "><span class="menu-link-title">Prosentutfordringen</span></a>
           <a href="#hoderegning" data-hub="oppgaver" data-search="hoderegning matte Hoderegning "><span class="menu-link-title">Hoderegning</span></a>
           <a href="#ofte-stilte-spørsmål" data-hub="oppgaver" data-search=" Ofte stilte spørsmål "><span class="menu-link-title">Vanlige spørsmål</span></a>
           <a href="#prosent-quiz" data-hub="oppgaver" data-search="prosent quiz oppgaver Prosent-quiz "><span class="menu-link-title">Prosent-quiz</span></a>
+          <a href="#vanlige-feller" data-hub="oppgaver" data-search="feil feller sant usant prosentpoeng rabatt mva "><span class="menu-link-title">Vanlige feller</span></a>
         </div>
       </div>
     </nav>
@@ -1837,6 +1842,126 @@
     </div>
 
     <div class="container info-grid">
+      <div class="item item-wide">
+        <div class="calculator learn-card" id="hva-er-prosent">
+          <h2>Hva er prosent?</h2>
+          <p class="learn-lead">Prosent betyr «av hundre». Tenk deg noe som er delt i 100 like deler – prosenten forteller hvor mange av delene det gjelder.</p>
+          <div class="hundred">
+            <div class="hundred-grid" id="hundredGrid" role="img" aria-label="25 av 100 ruter er fylt"></div>
+            <div class="hundred-controls">
+              <label class="field"><span class="field-label">Velg en prosent</span><input type="number" id="hundredPercent" value="25" /></label>
+              <input type="range" id="hundredSlider" class="hundred-slider" min="0" max="100" step="1" value="25" aria-label="Velg prosent med glidebryter" />
+              <dl class="hundred-facts">
+                <div><dt>Av hundre</dt><dd id="hundredOf">25 av 100</dd></div>
+                <div><dt>Brøk</dt><dd id="hundredFraction">25/100 = 1/4</dd></div>
+                <div><dt>Desimaltall</dt><dd id="hundredDecimal">0,25</dd></div>
+                <div><dt>I hverdagen</dt><dd id="hundredEveryday">Et kvarter er 25 % av en time</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item item-wide">
+        <div class="calculator learn-card" id="tre-typer-prosentoppgaver">
+          <h2>De tre typene prosentoppgaver</h2>
+          <p class="learn-lead">Nesten all prosentregning handler om tre tall: <strong>delen</strong>, <strong>prosenten</strong> og <strong>det hele</strong>. Kjenner du to av dem, kan du finne det tredje.</p>
+          <div class="learn-triangle-wrap">
+            <svg class="learn-triangle" viewBox="0 0 200 150" role="img" aria-labelledby="triangleTitle">
+              <title id="triangleTitle">Prosenttrekanten: delen er prosenten ganget med det hele</title>
+              <polygon points="100,8 192,142 8,142" />
+              <line x1="54" y1="75" x2="146" y2="75" />
+              <line x1="100" y1="75" x2="100" y2="142" />
+              <text x="100" y="56" text-anchor="middle">Del</text>
+              <text x="66" y="118" text-anchor="middle" class="triangle-small">Prosent</text>
+              <text x="138" y="118" text-anchor="middle">Hele</text>
+            </svg>
+            <p class="learn-note"><strong>Prosenttrekanten:</strong> Dekk til tallet du leter etter. Står de to andre ved siden av hverandre, ganger du. Står de over hverandre, deler du. Husk å bruke prosenten som desimaltall (20 % = 0,20).</p>
+          </div>
+          <div class="learn-types">
+            <article class="learn-type">
+              <h3>Finn delen</h3>
+              <p class="learn-question">Hva er 20 % av 450?</p>
+              <p class="learn-formula">del = hele × prosent / 100</p>
+              <p>450 × 20 / 100 = <strong>90</strong></p>
+              <a href="/prosent-av-et-tall/">Prosent av et tall →</a>
+            </article>
+            <article class="learn-type">
+              <h3>Finn prosenten</h3>
+              <p class="learn-question">Hvor mange prosent er 90 av 450?</p>
+              <p class="learn-formula">prosent = del / hele × 100</p>
+              <p>90 / 450 × 100 = <strong>20 %</strong></p>
+              <a href="/hvor-mange-prosent/">Hvor mange prosent →</a>
+            </article>
+            <article class="learn-type">
+              <h3>Finn det hele</h3>
+              <p class="learn-question">90 er 20 % av hvilket tall?</p>
+              <p class="learn-formula">hele = del / prosent × 100</p>
+              <p>90 / 20 × 100 = <strong>450</strong></p>
+              <a href="/omvendt-prosent/">Omvendt prosent →</a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="item item-wide">
+        <div class="calculator learn-card" id="fire-måter-å-regne-prosent">
+          <h2>Fire måter å regne ut prosent på</h2>
+          <p class="learn-lead">Samme oppgave kan løses på flere måter. Velg tallene selv og se hvilken metode du liker best.</p>
+          <p class="learn-sentence">Hva er <input class="learn-blank" type="number" id="methodPercent" value="15" aria-label="Prosent" /> % av <input class="learn-blank" type="number" id="methodBase" value="240" aria-label="Tall" />?</p>
+          <div class="methods">
+            <article class="method">
+              <h3>Via 1 %</h3>
+              <ol id="methodOne"></ol>
+              <p class="method-tip">Fungerer alltid.</p>
+            </article>
+            <article class="method">
+              <h3>Via 10 %</h3>
+              <ol id="methodTen"></ol>
+              <p class="method-tip">Raskest i hodet.</p>
+            </article>
+            <article class="method">
+              <h3>Som desimaltall</h3>
+              <ol id="methodDecimal"></ol>
+              <p class="method-tip">Raskest på kalkulator.</p>
+            </article>
+            <article class="method">
+              <h3>Som brøk</h3>
+              <ol id="methodFraction"></ol>
+              <p class="method-tip">Smart med 10, 20, 25 og 50 %.</p>
+            </article>
+          </div>
+          <p class="method-answer" aria-live="polite">Alle fire gir samme svar: <span id="methodAnswerText">15 % av 240 er</span> <strong id="methodAnswer">36</strong></p>
+        </div>
+      </div>
+
+      <div class="item item-wide">
+        <div class="calculator learn-card game" id="prosentutfordringen">
+          <h2>Prosentutfordringen</h2>
+          <p class="learn-lead">Hvor mange klarer du på rad? Velg nivå, svar så raskt du kan, og bruk hintet hvis du står fast.</p>
+          <div class="game-levels" role="group" aria-label="Velg nivå">
+            <button type="button" class="game-level active" data-level="1" aria-pressed="true"><h4>Lett</h4></button>
+            <button type="button" class="game-level" data-level="2" aria-pressed="false"><h4>Middels</h4></button>
+            <button type="button" class="game-level" data-level="3" aria-pressed="false"><h4>Vanskelig</h4></button>
+          </div>
+          <div class="game-board">
+            <p class="game-question" id="gameQuestion">Hva er 10 % av 80?</p>
+            <form class="game-form" id="gameForm" autocomplete="off">
+              <label class="field game-field"><span class="field-label" id="gameUnitLabel">Ditt svar</span><input type="number" id="gameAnswer" /></label>
+              <button type="submit" class="game-submit" id="gameSubmit"><h4>Svar</h4></button>
+              <button type="button" class="game-secondary" id="gameHint"><h4>Vis hint</h4></button>
+            </form>
+            <p class="game-feedback" id="gameFeedback" role="status" aria-live="polite"></p>
+          </div>
+          <dl class="game-stats">
+            <div><dt>På rad</dt><dd id="gameStreak">0</dd></div>
+            <div><dt>Rekord</dt><dd id="gameBest">0</dd></div>
+            <div><dt>Riktige</dt><dd id="gameCorrect">0 av 0</dd></div>
+            <div><dt>Stjerner</dt><dd class="game-stars" id="gameStars" aria-label="0 av 3 stjerner">☆☆☆</dd></div>
+          </dl>
+        </div>
+      </div>
+
       <div class="item">
         <div class="calculator" id="hoderegning" aria-labelledby="approachHeading approachTitle" aria-describedby="approachSummary">
           <h2 id="approachHeading">Hoderegning</h2>
@@ -1851,53 +1976,6 @@
             <button type="button" onclick="nextApproach()"><h4>Neste</h4></button>
             <button type="button" onclick="shuffleApproach()"><h4>Overrask</h4></button>
           </div>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="calculator" id="ofte-stilte-spørsmål">
-          <h2>Ofte stilte spørsmål</h2>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>Hvordan finner jeg hele tallet fra prosent?</summary>
-              <div class="faq-body">Del prisen inkl. prosent på (1 + prosent/100). Eksempel: 625 kr med 25% MVA → 625 / 1.25 = 500 kr.</div>
-            </details>
-            <details class="faq-item">
-              <summary>Hva er forskjell på prosent og prosentpoeng?</summary>
-              <div class="faq-body">Prosentpoeng er absolutt forskjell mellom to prosenter. Fra 20% til 27% er 7 prosentpoeng, men 35% relativ økning.</div>
-            </details>
-            <details class="faq-item">
-              <summary>Hvordan regner jeg MVA begge veier?</summary>
-              <div class="faq-body">Legg til: beløp × (1 + sats). Trekk fra: beløp / (1 + sats). For 12%: ×1.12 eller /1.12.</div>
-            </details>
-            <details class="faq-item">
-              <summary>Hva er effektiv rabatt ved flere rabatter?</summary>
-              <div class="faq-body">Rabatter ganger hverandre. 30% og så 20% gir pris 0.7 × 0.8 = 0.56 → samlet rabatt 44%.</div>
-            </details>
-            <details class="faq-item">
-              <summary>Hvordan konverterer jeg prosent til brøk og desimal?</summary>
-              <div class="faq-body">Del på 100 for desimal. Skriv som brøk og forkort: 12,5% = 0,125 = 1/8.</div>
-            </details>
-            <details class="faq-item">
-              <summary>Hvordan regner jeg effektiv årlig rente fra nominell?</summary>
-              <div class="faq-body">Bruk (1 + r/n)^(n) − 1. Eksempel: 12% nominell mnd: (1 + 0,12/12)^12 − 1 ≈ 12,68%.</div>
-            </details>
-            <details class="faq-item">
-              <summary>Hvordan håndterer jeg to påfølgende nedganger?</summary>
-              <div class="faq-body">Ganger faktorene. Ned 10% og så 5%: 0,9 × 0,95 = 0,855 → samlet ned 14,5%.</div>
-            </details>
-            <details class="faq-item faq-extra hidden">
-              <summary>Hvordan runder jeg av prosent på en god måte?</summary>
-              <div class="faq-body">Vis 1–2 desimaler for små prosenter, hele tall for store. Bruk konsistent regler: f.eks. 0,5 runder opp.</div>
-            </details>
-            <details class="faq-item faq-extra hidden">
-              <summary>Hvordan finner jeg vekstrate gitt start og slutt?</summary>
-              <div class="faq-body">Bruk CAGR: (slutt/start)^(1/år) − 1. Eksempel: 120 til 150 på 3 år → (150/120)^(1/3) − 1 ≈ 7,7% per år.</div>
-            </details>
-          </div>
-          <button type="button" class="faq-read-more" id="faqToggle" data-expanded="false">
-            <h4>Se flere</h4>
-          </button>
         </div>
       </div>
 
@@ -2212,6 +2290,86 @@
           </form>
         </div>
       </div>
+
+      <div class="item">
+        <div class="calculator learn-card" id="vanlige-feller">
+          <h2>Vanlige feller</h2>
+          <p class="learn-lead">Stemmer disse? Tenk deg om før du åpner svaret.</p>
+          <div class="traps">
+            <details class="trap">
+              <summary><span class="trap-claim">Først 10 % opp, så 10 % ned – da er du tilbake der du startet.</span><span class="trap-cta">Sant eller usant?</span></summary>
+              <p><strong>Usant.</strong> 100 + 10 % = 110, men 110 − 10 % = 99. Nedgangen regnes av et større tall, så du ender 1 % under start.</p>
+            </details>
+            <details class="trap">
+              <summary><span class="trap-claim">Når renten går fra 4 % til 5 %, har den økt med 1 %.</span><span class="trap-cta">Sant eller usant?</span></summary>
+              <p><strong>Usant.</strong> Den har økt med 1 <em>prosentpoeng</em>, men med 25 <em>prosent</em> (1 er en firedel av 4).</p>
+            </details>
+            <details class="trap">
+              <summary><span class="trap-claim">20 % rabatt og så 30 % rabatt er det samme som 50 % rabatt.</span><span class="trap-cta">Sant eller usant?</span></summary>
+              <p><strong>Usant.</strong> Rabattene ganges: 0,80 × 0,70 = 0,56. Du betaler 56 %, så den samlede rabatten er 44 %.</p>
+            </details>
+            <details class="trap">
+              <summary><span class="trap-claim">Pris uten MVA finner du ved å trekke 25 % fra prisen med MVA.</span><span class="trap-cta">Sant eller usant?</span></summary>
+              <p><strong>Usant.</strong> 1 250 kr − 25 % = 937,50 kr, men riktig er 1 250 / 1,25 = 1 000 kr. MVA-en ble lagt på 1 000 kr, ikke på 1 250 kr.</p>
+            </details>
+            <details class="trap">
+              <summary><span class="trap-claim">Halverer du et tall og så dobler det, er du tilbake der du startet.</span><span class="trap-cta">Sant eller usant?</span></summary>
+              <p><strong>Sant.</strong> −50 % og så +100 %: 0,5 × 2 = 1. Legg merke til at det trengs 100 % opp for å hente inn 50 % ned.</p>
+            </details>
+            <details class="trap">
+              <summary><span class="trap-claim">15 % av 80 er det samme som 80 % av 15.</span><span class="trap-cta">Sant eller usant?</span></summary>
+              <p><strong>Sant.</strong> Begge er 15 × 80 / 100 = 12. Bytt rekkefølge når det blir enklere – 50 % av 18 er lettere enn 18 % av 50.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="calculator" id="ofte-stilte-spørsmål">
+          <h2>Ofte stilte spørsmål</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Hvordan finner jeg hele tallet fra prosent?</summary>
+              <div class="faq-body">Del prisen inkl. prosent på (1 + prosent/100). Eksempel: 625 kr med 25% MVA → 625 / 1.25 = 500 kr.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Hva er forskjell på prosent og prosentpoeng?</summary>
+              <div class="faq-body">Prosentpoeng er absolutt forskjell mellom to prosenter. Fra 20% til 27% er 7 prosentpoeng, men 35% relativ økning.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Hvordan regner jeg MVA begge veier?</summary>
+              <div class="faq-body">Legg til: beløp × (1 + sats). Trekk fra: beløp / (1 + sats). For 12%: ×1.12 eller /1.12.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Hva er effektiv rabatt ved flere rabatter?</summary>
+              <div class="faq-body">Rabatter ganger hverandre. 30% og så 20% gir pris 0.7 × 0.8 = 0.56 → samlet rabatt 44%.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Hvordan konverterer jeg prosent til brøk og desimal?</summary>
+              <div class="faq-body">Del på 100 for desimal. Skriv som brøk og forkort: 12,5% = 0,125 = 1/8.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Hvordan regner jeg effektiv årlig rente fra nominell?</summary>
+              <div class="faq-body">Bruk (1 + r/n)^(n) − 1. Eksempel: 12% nominell mnd: (1 + 0,12/12)^12 − 1 ≈ 12,68%.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Hvordan håndterer jeg to påfølgende nedganger?</summary>
+              <div class="faq-body">Ganger faktorene. Ned 10% og så 5%: 0,9 × 0,95 = 0,855 → samlet ned 14,5%.</div>
+            </details>
+            <details class="faq-item faq-extra hidden">
+              <summary>Hvordan runder jeg av prosent på en god måte?</summary>
+              <div class="faq-body">Vis 1–2 desimaler for små prosenter, hele tall for store. Bruk konsistent regler: f.eks. 0,5 runder opp.</div>
+            </details>
+            <details class="faq-item faq-extra hidden">
+              <summary>Hvordan finner jeg vekstrate gitt start og slutt?</summary>
+              <div class="faq-body">Bruk CAGR: (slutt/start)^(1/år) − 1. Eksempel: 120 til 150 på 3 år → (150/120)^(1/3) − 1 ≈ 7,7% per år.</div>
+            </details>
+          </div>
+          <button type="button" class="faq-read-more" id="faqToggle" data-expanded="false">
+            <h4>Se flere</h4>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="bottom-ad-slot">
@@ -2373,11 +2531,16 @@
           </ul>
         </div>
         <div class="calculator-index-group">
-          <h3>Lær prosent</h3>
+          <h3>Lær om prosent</h3>
           <ul>
-            <li><a href="#hoderegning">Hoderegning</a></li>
-            <li><a href="#ofte-stilte-spørsmål">Vanlige spørsmål</a></li>
-            <li><a href="#prosent-quiz">Prosent-quiz</a></li>
+            <li><a href="/lar-om-prosent/#hva-er-prosent">Hva er prosent?</a></li>
+            <li><a href="/lar-om-prosent/#tre-typer-prosentoppgaver">Tre typer prosentoppgaver</a></li>
+            <li><a href="/lar-om-prosent/#fire-måter-å-regne-prosent">Fire måter å regne på</a></li>
+            <li><a href="/lar-om-prosent/#prosentutfordringen">Prosentutfordringen</a></li>
+            <li><a href="/lar-om-prosent/#hoderegning">Hoderegning</a></li>
+            <li><a href="/lar-om-prosent/#ofte-stilte-spørsmål">Vanlige spørsmål</a></li>
+            <li><a href="/lar-om-prosent/#prosent-quiz">Prosent-quiz</a></li>
+            <li><a href="/lar-om-prosent/#vanlige-feller">Vanlige feller</a></li>
           </ul>
         </div>
       </div>

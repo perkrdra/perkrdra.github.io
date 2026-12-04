@@ -2977,3 +2977,496 @@ body[data-page-calculator] .search-replace {
     height: 76px;
   }
 }
+
+/* ==========================================================
+   Lær om prosent
+   ========================================================== */
+.info-grid > .item-wide {
+  grid-column: 1 / -1;
+}
+
+.learn-card {
+  --learn-dark: #17612f;
+  --learn-light: #c8f5d3;
+  --learn-soft: rgba(255, 232, 139, 0.5);
+  font-family: "Roboto", sans-serif;
+}
+
+.learn-card p,
+.learn-card li {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.learn-card .learn-lead {
+  margin: 0 0 16px;
+  max-width: 62ch;
+}
+
+.learn-card h3 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+/* Hva er prosent? */
+.hundred {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.hundred-grid {
+  --cell: 24px;
+  display: grid;
+  grid-template-columns: repeat(10, var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: 3px;
+  flex: none;
+}
+
+.hundred-cell {
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--learn-dark) var(--partial, 0%), var(--learn-light) var(--partial, 0%));
+  transition: background-color 120ms ease;
+}
+
+.hundred-cell.is-filled {
+  background: var(--learn-dark);
+}
+
+.hundred-controls {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hundred-controls .field {
+  max-width: 200px;
+}
+
+.hundred-slider {
+  width: 100%;
+  accent-color: var(--learn-dark);
+  margin: 0;
+}
+
+.hundred-facts,
+.game-stats {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.hundred-facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--learn-soft);
+}
+
+.hundred-facts dt,
+.game-stats dt {
+  font-size: 14px;
+}
+
+.hundred-facts dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Tre typer */
+.learn-triangle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.learn-triangle {
+  flex: none;
+  width: 170px;
+  height: auto;
+}
+
+.learn-triangle polygon {
+  fill: #ffe88b;
+  stroke: #000;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.learn-triangle line {
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.learn-triangle text {
+  font-family: "Roboto", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.learn-card .learn-note {
+  margin: 0;
+}
+
+.learn-types,
+.methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.learn-type,
+.method {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--learn-soft);
+}
+
+.learn-type p {
+  margin: 0 0 6px;
+}
+
+.learn-card .learn-question {
+  font-style: italic;
+}
+
+.learn-card .learn-formula {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #ffe88b;
+  font-size: 15px;
+}
+
+.learn-type a {
+  color: #000;
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+
+/* Fire måter */
+.learn-card .learn-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.learn-card .learn-blank {
+  width: calc(4ch + 24px);
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ffe88b;
+  font-family: "Roboto", sans-serif;
+  font-size: 20px;
+  text-align: center;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
+}
+
+.method ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.method li {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.learn-card .method-tip {
+  margin: 8px 0 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.learn-card .method-answer {
+  margin: 16px 0 0;
+  font-size: 18px;
+}
+
+.method-answer strong {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Prosentutfordringen */
+.game-levels {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.game-levels .game-level {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 42px;
+  margin: 0;
+  background: #ffe88b;
+}
+
+.game-levels .game-level.active {
+  background: #95f0a9;
+}
+
+.game-board {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--learn-soft);
+  border-left: 5px solid transparent;
+}
+
+.game-board.is-correct {
+  border-left-color: var(--learn-dark);
+  animation: game-pop 320ms ease;
+}
+
+.game-board.is-wrong {
+  border-left-color: #b3261e;
+  animation: game-shake 320ms ease;
+}
+
+@keyframes game-pop {
+  50% { transform: scale(1.015); }
+}
+
+@keyframes game-shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.learn-card .game-question {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.game-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.game-form .game-field {
+  flex: 0 1 200px;
+  max-width: 200px;
+}
+
+.game-form button {
+  height: 40px;
+  margin: 0;
+}
+
+.game-form .game-secondary {
+  background: #ffe88b;
+}
+
+.game-form .game-secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.learn-card .game-feedback {
+  min-height: 24px;
+  margin: 12px 0 0;
+}
+
+.learn-card .game-feedback.is-correct {
+  color: var(--learn-dark);
+  font-weight: 500;
+}
+
+.learn-card .game-feedback.is-wrong {
+  color: #7a1712;
+}
+
+.game-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 14px;
+}
+
+.game-stats > div {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--learn-soft);
+}
+
+.game-stats dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.game-stats .game-stars {
+  color: var(--learn-dark);
+  letter-spacing: 2px;
+}
+
+/* Vanlige feller */
+.traps {
+  display: grid;
+  gap: 10px;
+}
+
+details.trap {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--learn-soft);
+}
+
+details.trap > summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.trap > summary::-webkit-details-marker {
+  display: none;
+}
+
+.trap-claim {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.trap-cta {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+details.trap[open] .trap-cta {
+  display: none;
+}
+
+details.trap p {
+  margin: 8px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-board.is-correct,
+  .game-board.is-wrong {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hundred {
+    gap: 18px;
+  }
+
+  .hundred-grid {
+    --cell: calc((100% - 27px) / 10);
+    width: 100%;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .hundred-cell {
+    aspect-ratio: 1;
+  }
+
+  .learn-triangle-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .learn-triangle {
+    width: 150px;
+  }
+
+  .learn-card .learn-sentence,
+  .learn-card .game-question {
+    font-size: 18px;
+  }
+
+  .learn-card .learn-blank {
+    font-size: 18px;
+  }
+
+  .game-form .game-field {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .game-form button {
+    flex: 1 1 0;
+  }
+
+  .game-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.learn-triangle text.triangle-small {
+  font-size: 14px;
+}
+
+/* Samleside (Lær om prosent) */
+.page-intro {
+  padding: 4px 4px 8px;
+}
+
+.page-intro h1.page-title {
+  font-family: "Roboto", sans-serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: normal;
+  margin: 0 0 12px;
+  animation: none;
+}
+
+.page-intro p {
+  font-family: "Roboto", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0 0 10px;
+  max-width: 62ch;
+}
+
+@media (max-width: 600px) {
+  .page-intro h1.page-title {
+    font-size: 28px;
+  }
+}
+
+.hundred-facts > div {
+  flex-wrap: wrap;
+}
+
+.hundred-facts dt {
+  white-space: nowrap;
+}
+
+.game-form button h4 {
+  white-space: nowrap;
+}
+
+.learn-card .game-formula {
+  display: block;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
