@@ -4389,41 +4389,47 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
         const set = (id, text) => {
           document.getElementById(id).textContent = text;
         };
-        // Ringmåleren: fylt bue = prosenten av helheten. Over 100 % blir ringen
-        // full, og det overskytende vises som en tynn ytre bue. Negative
-        // prosenter tegnes motsatt vei.
-        const ring = document.getElementById("quickRing");
-        const ringFill = document.getElementById("quickRingFill");
-        const ringExtra = document.getElementById("quickRingExtra");
-        const ringLabel = document.getElementById("quickRingLabel");
-        const ringTitle = document.getElementById("quickRingTitle");
-        const updateRing = (percent) => {
-          if (!ring) return;
+        // Hundrerutenettet: 100 ruter er det hele, én rute er 1 %.
+        // Mørke ruter = svaret, lyse ruter = resten. Over 100 % er alle rutene
+        // fylt, og det overskytende står på en lapp midt på. Negative prosenter
+        // vises som tomme, innrammede ruter.
+        const grid = document.getElementById("quickGrid");
+        const gridExtra = document.getElementById("quickGridExtra");
+        const cells = grid
+          ? Array.from({ length: 100 }, () => {
+              const cell = document.createElement("span");
+              cell.className = "qc-cell";
+              grid.insertBefore(cell, gridExtra);
+              return cell;
+            })
+          : [];
+        const updateGrid = (percent) => {
+          if (!grid) return;
           const valid = !isNaN(percent);
+          const negative = valid && percent < 0;
           const size = valid ? Math.abs(percent) : 0;
-          const main = Math.min(size, 100);
-          const extra = Math.min(Math.max(size - 100, 0), 100);
-          ringFill.setAttribute("stroke-dasharray", `${main} 100`);
-          ringExtra.setAttribute("stroke-dasharray", `${extra} 100`);
-          ringFill.style.opacity = main > 0 ? "1" : "0";
-          ringExtra.style.opacity = extra > 0 ? "1" : "0";
-          ring.classList.toggle("is-negative", valid && percent < 0);
-          const text = valid ? `${format(percent)}\u00a0%` : "–";
-          ringLabel.textContent = text;
-          // Krymp skriften til teksten får plass inni ringen (indre diameter 37, 2 px luft)
-          let fontSize = 12;
-          ringLabel.style.fontSize = `${fontSize}px`;
-          try {
-            while (ringLabel.getBBox().width > 33 && fontSize > 6) {
-              fontSize -= 0.5;
-              ringLabel.style.fontSize = `${fontSize}px`;
-            }
-          } catch (error) {
-            // getBBox kan feile hvis ringen ikke vises; da beholdes standardstørrelsen.
+          const shown = Math.min(size, 100);
+          // Negative prosenter: hele, innrammede ruter (ingen delvis fylte)
+          const full = negative ? Math.ceil(shown) : Math.floor(shown);
+          const partial = negative ? 0 : shown - full;
+          cells.forEach((cell, index) => {
+            cell.classList.toggle("is-filled", index < full);
+            cell.style.setProperty("--partial", index === full && partial > 0 ? `${partial * 100}%` : "0%");
+          });
+          grid.classList.toggle("is-negative", negative);
+          const extra = size > 100;
+          if (gridExtra) {
+            gridExtra.hidden = !extra;
+            gridExtra.textContent = extra ? `+\u00a0${format(size - 100)}\u00a0%` : "";
           }
-          ringTitle.textContent = valid
-            ? (size > 100 ? `${format(percent)} %: mer enn hele tallet` : `${format(percent)} % av helheten`)
-            : "Skriv inn en prosent";
+          grid.setAttribute(
+            "aria-label",
+            !valid
+              ? "Skriv inn en prosent"
+              : extra
+                ? `Alle 100 ruter er fylt, og ${format(size - 100)} % til`
+                : `${format(shown)} av 100 ruter er ${negative ? "trukket fra" : "fylt"}`
+          );
         };
 
         // Feltene er «blanke» i en setning: akkurat så brede som innholdet
@@ -4479,9 +4485,10 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
           // Den lyse delen av ringen er «resten» bare når prosenten er 0–100
           const card = percentInput.closest(".quick-calc");
           card?.classList.toggle("qc-out-of-range", isNaN(percent) || percent < 0 || percent > 100);
+          card?.classList.toggle("qc-negative", percent < 0);
           fitBlank(percentInput);
           fitBlank(baseInput);
-          updateRing(percent);
+          updateGrid(percent);
           if (isNaN(percent) || isNaN(base)) {
             ["quickPart", "quickPlus", "quickMinus"].forEach((id) => set(id, "–"));
           } else {
@@ -4517,7 +4524,7 @@ document.addEventListener('DOMContentLoaded', initHelpTypewriter);
             keepSelection = false;
           });
         });
-        // Ringens tekst måles bare når kortet vises; mål på nytt når kategorien byttes.
+        // Plassen måles bare når kortet vises; mål på nytt når kategorien byttes.
         document.addEventListener("hubFilterChanged", () => requestAnimationFrame(update));
         update();
       }

@@ -248,13 +248,9 @@
         </p>
       </div>
 
-      <svg class="quick-calc-ring" id="quickRing" viewBox="0 0 64 64" width="84" height="84" role="img" aria-labelledby="quickRingTitle">
-        <title id="quickRingTitle">25 % av helheten</title>
-        <circle class="ring-track" cx="32" cy="32" r="22" />
-        <circle class="ring-fill" id="quickRingFill" cx="32" cy="32" r="22" pathLength="100" stroke-dasharray="25 100" />
-        <circle class="ring-extra" id="quickRingExtra" cx="32" cy="32" r="29" pathLength="100" stroke-dasharray="0 100" />
-        <text class="ring-label" id="quickRingLabel" x="32" y="32" text-anchor="middle" dominant-baseline="central">25 %</text>
-      </svg>
+      <div class="qc-grid" id="quickGrid" role="img" aria-label="25 av 100 ruter er fylt">
+        <span class="qc-grid-extra" id="quickGridExtra" hidden></span>
+      </div>
     </section>
 
     <section class="pinned-calculators" id="pinnedCalculatorsSection" aria-label="Festede kalkulatorer" hidden>
