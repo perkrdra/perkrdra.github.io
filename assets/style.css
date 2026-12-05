@@ -2711,9 +2711,10 @@ body[data-page-calculator] .search-replace {
   grid-template-areas:
     "title visual"
     "calc  visual";
-  justify-content: start;
+  /* Innholdet midtstilles i kortet, så det ikke blir tom plass bare til høyre */
+  justify-content: center;
   align-items: center;
-  column-gap: 48px;
+  column-gap: 64px;
   row-gap: 14px;
   font-family: "Roboto", sans-serif;
   width: calc(90% - 40px);
@@ -2913,6 +2914,23 @@ body[data-page-calculator] .search-replace {
 
 .qc-grid-extra[hidden] {
   display: none;
+}
+
+/* Store skjermer: litt større tall og ruter, så kortet ikke virker tomt */
+@media (min-width: 1400px) {
+  .quick-calc {
+    --qc-large: 32px;
+    --qc-medium: 22px;
+    padding: 28px 40px;
+  }
+
+  .quick-calc .qc-blank {
+    height: 48px;
+  }
+
+  .qc-grid {
+    --cell: 14px;
+  }
 }
 
 /* Mobil: rutenettet ved siden av overskriften, regnestykkene i full bredde.
